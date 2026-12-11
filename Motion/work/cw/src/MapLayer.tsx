@@ -55,6 +55,9 @@ export const MapLayer: React.FC = () => {
         <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `translateY(40px) rotateX(0deg)`}}>
           <svg width={W} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
             <defs>
+              <clipPath id="clipS">{fills.filter(f => SECEDE[f.id] !== undefined).map(f => <path key={f.id} d={f.d} />)}</clipPath>
+              <clipPath id="clipN">{fills.filter(f => NORTH.includes(f.id)).map(f => <path key={f.id} d={f.d} />)}</clipPath>
+              <clipPath id="clipO">{fills.filter(f => SECEDE[f.id] === undefined && !NORTH.includes(f.id)).map(f => <path key={f.id} d={f.d} />)}</clipPath>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6 / s} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             </defs>
             <g transform={`translate(${W / 2},900) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
@@ -64,6 +67,10 @@ export const MapLayer: React.FC = () => {
                 </g>
               ))}
               {fills.map(f => <path key={f.id} d={f.d} fill={f.f} stroke={C.bg} strokeWidth={1.2 / s} strokeLinejoin="round" transform={`translate(0,${dyOf(f.id)})`} />)}
+              {[['clipS', gap], ['clipN', -gap * 0.5], ['clipO', 0]].map(([id, dy]: any) => (
+                <g key={id} transform={`translate(0,${dy})`}>
+                  <image href={staticFile('relief.jpg')} x={0} y={0} width={975} height={610} clipPath={`url(#${id})`} style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" />
+                </g>))}
               {hl && fills.filter(f => ['45','28','12','01','13','22','48','51','05','37','47'].includes(f.id)).map(f => <path key={'h' + f.id} d={f.d} fill="none" stroke={C.accent} strokeWidth={3.5 / s} filter="url(#glow)" opacity={interpolate(t, [60, 61, 63.5, 64.5], [0, 1, 1, 0])} />)}
               {PATHS.map((p, i) => {
                 if (t < p.from || t > p.to + 0.6) return null;
