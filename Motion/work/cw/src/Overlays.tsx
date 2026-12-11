@@ -2,9 +2,11 @@ import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
 import {C, FONT, PORTRAITS} from './theme';
 import {PILLS, CALLS, Call, PLATES} from './data';
-import words from './words.json';
+import words from './audio-words.json';
+import {oldT} from './warp';
 
-const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {t: f / fps, f, fps}; };
+const useT = () => { const fr = useCurrentFrame(); const {fps} = useVideoConfig(); const t = oldT(fr / fps); return {t, f: t * fps, fps}; };
+const useRealT = () => { const fr = useCurrentFrame(); const {fps} = useVideoConfig(); return {t: fr / fps}; };
 const pop = (f: number, fps: number, start: number) => spring({frame: f - start * fps, fps, config: {damping: 13, stiffness: 160, mass: 0.7}});
 
 export const Pill: React.FC = () => {
@@ -44,7 +46,7 @@ const CHUNKS: Wd[][] = (() => {
 const bare = (w: string) => w.replace(/[.,:?!]+$/, '');
 const CHUNK_OF = CHUNKS.flatMap((c, ci) => c.map((_, wi) => [ci, wi]));
 export const Subtitles: React.FC = () => {
-  const {t} = useT();
+  const {t} = useRealT();
   // индекс последнего слова, которое уже началось (без «опережений» и перекрытий — состояние меняется только на границах слов)
   let gi = -1;
   for (let i = WORDS.length - 1; i >= 0; i--) { if (t >= WORDS[i].s) { gi = i; break; } }

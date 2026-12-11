@@ -1,3 +1,4 @@
+import {oldT} from './warp';
 import React, {createContext, useContext} from 'react';
 import {interpolate, interpolateColors, Easing, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
 import {STATES, project} from './geo';
@@ -41,7 +42,7 @@ function pointAt(pts: [number, number][], p: number): {d: string; x: number; y: 
 export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = oldT(frame / fps);
   const cam = camAt(t);
   const s = BASE * cam.z;
   const layers = 0;
