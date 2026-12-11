@@ -79,7 +79,7 @@ export const CALLS: Call[] = [
   {k: 'card', from: 106, to: 112.5, name: 'ШЕРМАН', text: 'ЖЖЁТ СКЛАДЫ, МОСТЫ И ЖЕЛЕЗНЫЕ ДОРОГИ', portrait: 'sherman', who: 'Ш'},
   {k: 'stamp', from: 116.2, to: 120.2, text: 'РИЧМОНД ПАЛ', y: 640, rot: -5},
   {k: 'card', from: 121.2, to: 126.5, name: 'АППОМАТТОКС', text: 'ЛИ СДАЁТСЯ ГРАНТУ', portrait: 'lee', who: 'Л'},
-  {k: 'card', from: 127.2, to: 131, name: 'ДЖОН БУТ', text: 'СТРЕЛЯЕТ В ЛИНКОЛЬНА', portrait: 'lincoln', who: 'Л', y: 640},
+  {k: 'card', from: 127.2, to: 131, name: 'ТЕАТР ФОРДА · 1865', text: 'ДЖОН БУТ СТРЕЛЯЕТ В ЛИНКОЛЬНА', portrait: 'lincoln', who: 'Л', y: 640},
   {k: 'counter', from: 131, to: 135, n: 620000, text: 'ПОГИБШИХ', y: 540},
 ];
 export type Path = {fire?: boolean; from: number; to: number; pts: [number, number][]; color: string; dur: number; arrow?: boolean; w?: number};

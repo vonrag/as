@@ -5,4 +5,4 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // портреты скачаны? (меняется вручную после загрузки файлов в public/portraits)
-export const PORTRAITS: Record<string, boolean> = {lincoln: false, lee: false, grant: false, sherman: false};
+export const PORTRAITS: Record<string, boolean> = {lincoln: true, lee: true, grant: true, sherman: true};
