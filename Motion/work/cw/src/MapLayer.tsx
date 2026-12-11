@@ -4,7 +4,8 @@ import {STATES, project} from './geo';
 import {CAM, PATHS, MARKERS, stateKeys} from './data';
 import {C, W, FONT} from './theme';
 
-const BASE = W / 975; // карта по ширине кадра
+const BASE = W / 975;
+export const S_BASE = BASE; // карта по ширине кадра
 export const Cam = createContext({s: BASE});
 const ease = Easing.bezier(0.45, 0, 0.15, 1);
 
@@ -43,13 +44,13 @@ export const MapLayer: React.FC = () => {
   const t = frame / fps;
   const cam = camAt(t);
   const s = BASE * cam.z;
-  const layers = cam.ext > 0.5 ? Math.round(cam.ext / 1.5) : 0;
+  const layers = 0;
   const fills = STATES.map(st => ({id: st.id, d: st.d, f: colorOf(st.id, t)}));
   const hl = t > 60 && t < 64.5;
   return (
     <Cam.Provider value={{s}}>
-      <div style={{position: 'absolute', inset: 0, perspective: 1900, perspectiveOrigin: '50% 50%'}}>
-        <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `translateY(40px) rotateX(${cam.tilt}deg)`}}>
+      <div style={{position: 'absolute', inset: 0, perspective: 1900, perspectiveOrigin: '50% 50%', opacity: 1 - Math.min(1, Math.max(0, (cam.tilt - 0.5) / 4.5))}}>
+        <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `translateY(40px) rotateX(0deg)`}}>
           <svg width={W} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
             <defs>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6 / s} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>

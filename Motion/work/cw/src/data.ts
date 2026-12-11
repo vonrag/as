@@ -28,7 +28,7 @@ export const SOUTH = Object.keys(SECEDE);
 
 export type Cam = {t: number; at: [number, number]; z: number; tilt?: number; ext?: number};
 export const CAM: Cam[] = [
-  {t: 0, at: [-96, 38], z: 1.2, tilt: 52, ext: 30}, {t: 5, at: [-90, 36], z: 1.05, tilt: 40, ext: 30}, {t: 10, at: [-92, 37], z: 1.1, tilt: 0, ext: 0},
+  {t: 0, at: [-98, 36], z: 0.92, tilt: 55, ext: 34}, {t: 5, at: [-92, 36], z: 0.98, tilt: 42, ext: 34}, {t: 10, at: [-92, 37], z: 1.1, tilt: 0, ext: 0},
   {t: 12, at: [-92, 37], z: 1.1}, {t: 15, at: [-82, 34], z: 2.1}, {t: 20, at: [-86, 33], z: 1.6}, {t: 24, at: [-84, 34], z: 1.5},
   {t: 26, at: [-79.87, 32.75], z: 4.5}, {t: 29, at: [-79.87, 32.75], z: 4.3}, {t: 30.5, at: [-80, 34], z: 2.0},
   {t: 32, at: [-79, 31], z: 1.9}, {t: 36, at: [-88, 29], z: 1.5}, {t: 38.5, at: [-77.5, 38.8], z: 4.0}, {t: 41.5, at: [-77.5, 38.8], z: 4.0},
@@ -36,8 +36,10 @@ export const CAM: Cam[] = [
   {t: 58, at: [-77.7, 39.5], z: 4.0}, {t: 60.5, at: [-90, 34], z: 1.4}, {t: 65, at: [-84, 40], z: 1.5},
   {t: 66, at: [-78, 39.3], z: 2.8, tilt: 12}, {t: 72, at: [-77.3, 39.8], z: 5, tilt: 12}, {t: 82, at: [-77.3, 39.8], z: 4.6, tilt: 12},
   {t: 85, at: [-90, 34], z: 2.2, tilt: 10}, {t: 90, at: [-90.5, 33], z: 2.6, tilt: 10}, {t: 94, at: [-92, 34], z: 1.4, tilt: 0},
-  {t: 95, at: [-84, 34], z: 1.6, tilt: 20}, {t: 99, at: [-84.39, 33.75], z: 3.5, tilt: 35, ext: 6}, {t: 106, at: [-82.5, 32.8], z: 3.5, tilt: 38, ext: 6},
-  {t: 112, at: [-81.1, 32.08], z: 4, tilt: 36, ext: 6}, {t: 115, at: [-84, 34], z: 1.4, tilt: 0, ext: 0},
+  {t: 95, at: [-84, 34], z: 1.6, tilt: 20}, {t: 99, at: [-84.39, 33.75], z: 3.2, tilt: 42, ext: 16}, {t: 101.5, at: [-83.9, 33.5], z: 4.4, tilt: 56, ext: 16},
+  {t: 104, at: [-83.0, 33.2], z: 3.0, tilt: 38, ext: 16}, {t: 106.5, at: [-82.3, 32.9], z: 4.6, tilt: 58, ext: 16},
+  {t: 109, at: [-81.8, 32.5], z: 3.2, tilt: 44, ext: 16}, {t: 111.5, at: [-81.1, 32.08], z: 4.8, tilt: 52, ext: 16}, {t: 113.5, at: [-82.5, 32.5], z: 2.2, tilt: 30, ext: 12},
+  {t: 115, at: [-84, 34], z: 1.4, tilt: 0, ext: 0},
   {t: 116, at: [-78, 37.5], z: 3.2}, {t: 121, at: [-78.8, 37.4], z: 5}, {t: 126, at: [-82, 37], z: 1.4}, {t: 131, at: [-96, 38], z: 1.0},
   {t: 135, at: [-96, 38], z: 0.95, tilt: 32, ext: 22}, {t: 150, at: [-94, 38], z: 1.0, tilt: 32, ext: 22},
 ];
@@ -80,13 +82,13 @@ export const CALLS: Call[] = [
   {k: 'card', from: 127.2, to: 131, name: 'ДЖОН БУТ', text: 'СТРЕЛЯЕТ В ЛИНКОЛЬНА', portrait: 'lincoln', who: 'Л', y: 640},
   {k: 'counter', from: 131, to: 135, n: 620000, text: 'ПОГИБШИХ', y: 540},
 ];
-export type Path = {from: number; to: number; pts: [number, number][]; color: string; dur: number; arrow?: boolean; w?: number};
+export type Path = {fire?: boolean; from: number; to: number; pts: [number, number][]; color: string; dur: number; arrow?: boolean; w?: number};
 export const PATHS: Path[] = [
   {from: 31, to: 38, pts: BLOCKADE, color: '#FFC531', dur: 4.5, w: 5},
   {from: 40, to: 45, pts: RETREAT, color: '#2F63C4', dur: 1.2, arrow: true, w: 5},
   {from: 66, to: 82, pts: LEE_NORTH, color: '#C8372D', dur: 5, arrow: true, w: 6},
   {from: 84, to: 95, pts: MISSISSIPPI, color: '#6FC3FF', dur: 4, w: 6},
-  {from: 99, to: 116, pts: MARCH, color: '#FFC531', dur: 11, arrow: true, w: 6},
+  {from: 99, to: 116, pts: MARCH, color: '#FFC531', dur: 11, arrow: true, w: 6, fire: true},
 ];
 export type Marker = {from: number; to: number; at: [number, number]; label: string; color?: string};
 export const MARKERS: Marker[] = [

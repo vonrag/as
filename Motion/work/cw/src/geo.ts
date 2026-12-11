@@ -7,6 +7,8 @@ export const project = (lon: number, lat: number): [number, number] => (proj([lo
 
 const gen = geoPath();
 const SKIP = new Set(['02', '15', '72', '78']); // Аляска, Гавайи и т.п.
+const FEATS: any[] = (feature(statesTopo as any, (statesTopo as any).objects.states) as any).features.filter((f: any) => !SKIP.has(String(f.id).padStart(2, '0')));
+export const FEATURES = FEATS.map((f: any) => ({id: String(f.id).padStart(2, '0'), geom: f.geometry}));
 export const STATES: {id: string; d: string}[] = (feature(statesTopo as any, (statesTopo as any).objects.states) as any).features
   .filter((f: any) => !SKIP.has(String(f.id).padStart(2, '0')))
   .map((f: any) => ({id: String(f.id).padStart(2, '0'), d: gen(f) as string}));
