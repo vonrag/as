@@ -28,7 +28,7 @@ export const SOUTH = Object.keys(SECEDE);
 
 export type Cam = {t: number; at: [number, number]; z: number; tilt?: number; ext?: number};
 export const CAM: Cam[] = [
-  {t: 0, at: [-98, 36], z: 0.92, tilt: 55, ext: 34}, {t: 5, at: [-92, 36], z: 0.98, tilt: 42, ext: 34}, {t: 10, at: [-92, 37], z: 1.1, tilt: 0, ext: 0},
+  {t: 0, at: [-96, 37], z: 0.88}, {t: 3, at: [-95, 37], z: 1.0}, {t: 6, at: [-93, 36], z: 1.12}, {t: 10, at: [-92, 37], z: 1.1},
   {t: 12, at: [-92, 37], z: 1.1}, {t: 15, at: [-82, 34], z: 2.1}, {t: 20, at: [-86, 33], z: 1.6}, {t: 24, at: [-84, 34], z: 1.5},
   {t: 26, at: [-79.87, 32.75], z: 4.5}, {t: 29, at: [-79.87, 32.75], z: 4.3}, {t: 30.5, at: [-80, 34], z: 2.0},
   {t: 32, at: [-79, 31], z: 1.9}, {t: 36, at: [-88, 29], z: 1.5}, {t: 38.5, at: [-77.5, 38.8], z: 4.0}, {t: 41.5, at: [-77.5, 38.8], z: 4.0},

@@ -1,7 +1,7 @@
 import React, {createContext, useContext} from 'react';
 import {interpolate, interpolateColors, Easing, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
 import {STATES, project} from './geo';
-import {CAM, PATHS, MARKERS, stateKeys} from './data';
+import {CAM, PATHS, MARKERS, stateKeys, SECEDE, NORTH} from './data';
 import {C, W, FONT} from './theme';
 
 const BASE = W / 975;
@@ -16,7 +16,7 @@ export function camAt(t: number) {
   const p = b.t === a.t ? 0 : ease(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))));
   const pa = project(a.at[0], a.at[1]), pb = project(b.at[0], b.at[1]);
   const l = (x: number, y: number) => x + (y - x) * p;
-  return {cx: l(pa[0], pb[0]), cy: l(pa[1], pb[1]), z: l(a.z, b.z), tilt: l(a.tilt || 0, b.tilt || 0), ext: l(a.ext || 0, b.ext || 0)};
+  return {cx: l(pa[0], pb[0]), cy: l(pa[1], pb[1]), z: l(a.z, b.z), tilt: 0, ext: 0};
 }
 const keysCache: Record<string, [number, string][]> = {};
 function colorOf(id: string, t: number) {
@@ -47,6 +47,8 @@ export const MapLayer: React.FC = () => {
   const layers = 0;
   const fills = STATES.map(st => ({id: st.id, d: st.d, f: colorOf(st.id, t)}));
   const hl = t > 60 && t < 64.5;
+  const gap = 46 * Easing.bezier(0.3, 0, 0.2, 1)(interpolate(t, [1.4, 3.0], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * (1 - Easing.inOut(Easing.cubic)(interpolate(t, [6.2, 8.8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})));
+  const dyOf = (id: string) => (SECEDE[id] !== undefined ? gap : NORTH.includes(id) ? -gap * 0.5 : 0);
   return (
     <Cam.Provider value={{s}}>
       <div style={{position: 'absolute', inset: 0, perspective: 1900, perspectiveOrigin: '50% 50%', opacity: 1 - Math.min(1, Math.max(0, (cam.tilt - 0.5) / 4.5))}}>
@@ -61,7 +63,7 @@ export const MapLayer: React.FC = () => {
                   {fills.map(f => <path key={f.id} d={f.d} fill="#0A1A3A" stroke="#16335F" strokeWidth={1.2 / s} />)}
                 </g>
               ))}
-              {fills.map(f => <path key={f.id} d={f.d} fill={f.f} stroke={C.bg} strokeWidth={1.2 / s} strokeLinejoin="round" />)}
+              {fills.map(f => <path key={f.id} d={f.d} fill={f.f} stroke={C.bg} strokeWidth={1.2 / s} strokeLinejoin="round" transform={`translate(0,${dyOf(f.id)})`} />)}
               {hl && fills.filter(f => ['45','28','12','01','13','22','48','51','05','37','47'].includes(f.id)).map(f => <path key={'h' + f.id} d={f.d} fill="none" stroke={C.accent} strokeWidth={3.5 / s} filter="url(#glow)" opacity={interpolate(t, [60, 61, 63.5, 64.5], [0, 1, 1, 0])} />)}
               {PATHS.map((p, i) => {
                 if (t < p.from || t > p.to + 0.6) return null;
@@ -75,6 +77,18 @@ export const MapLayer: React.FC = () => {
                     {p.arrow && <polygon points={`${ah},0 ${-ah * 0.7},${-ah * 0.75} ${-ah * 0.7},${ah * 0.75}`} fill={p.color} transform={`translate(${q.x},${q.y}) rotate(${q.ang * 180 / Math.PI})`} />}
                   </g>
                 );
+              })}
+              {PATHS.filter(p => p.fire && t > p.from && t < p.to + 2).map((p, i) => {
+                const pr = ease(Math.min(1, (t - p.from) / p.dur)); const n = Math.floor(pr * 18); const fade = Math.min(1, (p.to + 2 - t) / 1.5);
+                return (<g key={'f' + i} opacity={fade}>{Array.from({length: n}).map((_, k) => {
+                  const q = pointAt(p.pts, k / 18); const fl = 0.75 + 0.25 * Math.sin(t * 11 + k * 2.1);
+                  const ox = ((k % 3) - 1) * 9 / s, oy = (((k + 1) % 3) - 1) * 9 / s - (4 + 5 * Math.abs(Math.sin(t * 4 + k))) / s;
+                  return (<g key={k} transform={`translate(${q.x + ox},${q.y + oy})`}>
+                    <circle r={22 * fl / s} fill="#FF6A1A" opacity={0.28} />
+                    <circle r={11 * fl / s} fill="#FF6A1A" opacity={0.9} />
+                    <circle r={5 * fl / s} fill="#FFE08A" />
+                  </g>);
+                })}</g>);
               })}
               {MARKERS.map((m, i) => {
                 if (t < m.from || t > m.to) return null;
