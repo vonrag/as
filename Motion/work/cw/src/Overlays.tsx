@@ -34,21 +34,30 @@ const CHUNKS: Wd[][] = (() => {
   WORDS.forEach(w => {
     cur.push(w);
     const len = cur.reduce((a, c) => a + c.w.length, 0);
-    if (cur.length >= 2 || len > 17 || /[.?!:,]$/.test(w.w)) { out.push(cur); cur = []; }
+    const short = w.w.replace(/[.,:?!]+$/, '').length <= 3 && !/[.?!:,]$/.test(w.w);
+    if (!short && (cur.length >= 2 || len > 17 || /[.?!:,]$/.test(w.w))) { out.push(cur); cur = []; }
+    else if (cur.length >= 3) { out.push(cur); cur = []; }
   });
   if (cur.length) out.push(cur);
   return out;
 })();
+const bare = (w: string) => w.replace(/[.,:?!]+$/, '');
+const CHUNK_OF = CHUNKS.flatMap((c, ci) => c.map((_, wi) => [ci, wi]));
 export const Subtitles: React.FC = () => {
   const {t} = useT();
-  const ch = CHUNKS.find(c => t >= c[0].s - 0.05 && t < c[c.length - 1].e + 0.15);
-  if (!ch) return null;
+  // индекс последнего слова, которое уже началось (без «опережений» и перекрытий — состояние меняется только на границах слов)
+  let gi = -1;
+  for (let i = WORDS.length - 1; i >= 0; i--) { if (t >= WORDS[i].s) { gi = i; break; } }
+  if (gi < 0 || t >= WORDS[gi].e + 0.25) return null;
+  const [ci, wi] = CHUNK_OF[gi];
+  const ch = CHUNKS[ci];
   return (
     <div style={{position: 'absolute', top: 1330, left: 60, right: 60, display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap'}}>
       {ch.map((w, i) => {
-        const active = t >= w.s && t < w.e + 0.02;
+        // активное слово + короткие слова («и», «на», «к») подсвечиваются вместе со следующим — иначе мерцают
+        const active = i === wi || (bare(w.w).length <= 3 && i + 1 === wi);
         return (
-          <span key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: 66, textTransform: 'uppercase', color: active ? C.accent : '#fff', textShadow: '0 4px 18px rgba(0,0,0,.9), 0 0 3px #000', borderBottom: `7px solid ${active ? C.accent : 'transparent'}`, lineHeight: 1.1}}>{w.w.replace(/[.,:?!]+$/, '')}</span>
+          <span key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: 66, textTransform: 'uppercase', color: active ? C.accent : '#fff', textShadow: '0 4px 18px rgba(0,0,0,.9), 0 0 3px #000', borderBottom: `7px solid ${active ? C.accent : 'transparent'}`, lineHeight: 1.1}}>{bare(w.w)}</span>
         );
       })}
     </div>
