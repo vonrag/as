@@ -71,6 +71,7 @@ export const MapLayer: React.FC = () => {
                 <g key={id} transform={`translate(0,${dy})`}>
                   <image href={staticFile('relief.jpg')} x={0} y={0} width={975} height={610} clipPath={`url(#${id})`} style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" />
                 </g>))}
+              {t > 13.8 && t < 25.6 && fills.filter(f => SECEDE[f.id] !== undefined && t > SECEDE[f.id] - 0.05 && t < SECEDE[f.id] + 1).map(f => <path key={'s' + f.id} d={f.d} fill="none" stroke={C.accent} strokeWidth={4.5 / s} filter="url(#glow)" opacity={interpolate(t, [SECEDE[f.id] - 0.05, SECEDE[f.id] + 0.15, SECEDE[f.id] + 1], [0, 1, 0])} />)}
               {hl && fills.filter(f => ['45','28','12','01','13','22','48','51','05','37','47'].includes(f.id)).map(f => <path key={'h' + f.id} d={f.d} fill="none" stroke={C.accent} strokeWidth={3.5 / s} filter="url(#glow)" opacity={interpolate(t, [60, 61, 63.5, 64.5], [0, 1, 1, 0])} />)}
               {PATHS.map((p, i) => {
                 if (t < p.from || t > p.to + 0.6) return null;

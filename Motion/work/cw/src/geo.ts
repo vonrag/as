@@ -26,3 +26,4 @@ export const MISSISSIPPI: [number, number][] = [[-89.2, 37.0], [-89.9, 35.2], [-
 export const MARCH: [number, number][] = [[-84.39, 33.75], [-83.5, 33.3], [-82.6, 33.0], [-81.8, 32.5], [-81.1, 32.08]];
 export const LEE_NORTH: [number, number][] = [[-78.6, 38.2], [-78.0, 39.0], [-77.6, 39.5], [-77.23, 39.83]];
 export const RETREAT: [number, number][] = [[-77.5, 38.81], [-77.35, 38.88], [-77.04, 38.9]];
+export const GRANT: [number, number][] = [[-77.9, 38.5], [-77.7, 38.3], [-77.5, 38.1], [-77.3, 37.65], [-77.4, 37.2]];
