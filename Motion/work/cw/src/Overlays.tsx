@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
 import {C, FONT, PORTRAITS} from './theme';
-import {PILLS, CALLS, Call} from './data';
+import {PILLS, CALLS, Call, PLATES} from './data';
 import words from './words.json';
 
 const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {t: f / fps, f, fps}; };
@@ -120,6 +120,26 @@ export const Finale: React.FC = () => {
           <div key={n} style={{display: 'flex', alignItems: 'center', gap: 18, background: C.north, borderRadius: 50, padding: '14px 44px 14px 18px', fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', transform: `scale(${0.6 + 0.4 * k})`, opacity: Math.min(1, k), boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>
             <span style={{width: 62, height: 62, borderRadius: 31, background: '#fff', color: C.north, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</span>{txt}
           </div>))}
+      </div>
+    </div>
+  );
+};
+
+export const Plates: React.FC = () => {
+  const {t, f, fps} = useT();
+  const p = PLATES.find(x => t >= x.from && t < x.to);
+  if (!p) return null;
+  const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}});
+  const out = Math.min(1, (p.to - t) / 0.25);
+  const k = (t - p.from) / (p.to - p.from);
+  const zoom = 1.04 + 0.08 * k;
+  return (
+    <div style={{position: 'absolute', top: 440, left: 0, right: 150, display: 'flex', justifyContent: 'center', opacity: Math.min(1, sp * 1.4) * out, transform: `translateY(${(1 - sp) * 50}px) rotate(${p.rot}deg) scale(${0.88 + 0.12 * Math.min(1, sp)})`}}>
+      <div style={{background: '#EDEBE4', padding: '14px 14px 0', borderRadius: 6, boxShadow: '0 24px 70px rgba(0,0,0,.65)', width: 800}}>
+        <div style={{width: 772, height: 470, overflow: 'hidden', background: '#000'}}>
+          <Img src={staticFile(`photos/${p.img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 40%', transform: `scale(${zoom})`}} />
+        </div>
+        <div style={{padding: '12px 4px 14px', fontFamily: FONT, fontWeight: 800, fontSize: 26, color: '#1B2233', letterSpacing: 0.5}}>{p.cap}</div>
       </div>
     </div>
   );
