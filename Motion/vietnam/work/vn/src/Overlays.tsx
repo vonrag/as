@@ -2,7 +2,7 @@ import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
 import {C, FONT, PORTRAITS, PHOTOS} from './theme';
 import {PILLS, CALLS, Call, PLATES} from './data';
-import words from './words.json';
+import words from './audio-words.json';
 import {oldT} from './warp';
 
 const useT = () => { const fr = useCurrentFrame(); const {fps} = useVideoConfig(); const t = oldT(fr / fps); return {t, f: t * fps, fps}; };
