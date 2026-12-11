@@ -1,0 +1,117 @@
+import React from 'react';
+import {interpolate, spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
+import {C, FONT, PORTRAITS} from './theme';
+import {PILLS, CALLS, Call} from './data';
+import words from './words.json';
+
+const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {t: f / fps, f, fps}; };
+const pop = (f: number, fps: number, start: number) => spring({frame: f - start * fps, fps, config: {damping: 13, stiffness: 160, mass: 0.7}});
+
+export const Pill: React.FC = () => {
+  const {t, f, fps} = useT();
+  const p = PILLS.find(x => t >= x.from && t < x.to);
+  if (!p) return null;
+  const s = pop(f, fps, p.from);
+  const out = interpolate(t, [p.to - 0.2, p.to], [1, 0], {extrapolateLeft: 'clamp'});
+  return (
+    <div style={{position: 'absolute', top: 280, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * s})`, opacity: Math.min(1, s) * out}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, background: '#E9ECF2', borderRadius: 60, padding: '16px 40px', boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>
+        <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 54, color: '#0B1220'}}>{p.main}</span>
+        <span style={{display: 'flex', flexDirection: 'column', lineHeight: 1.05}}>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 22, color: '#0B1220'}}>{p.year}</span>
+          <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 22, color: C.south}}>{p.sub}</span>
+        </span>
+      </div>
+    </div>
+  );
+};
+
+// субтитры по 1–3 слова, активное слово жёлтое с подчёркиванием
+type Wd = {w: string; s: number; e: number};
+const WORDS = words as Wd[];
+const CHUNKS: Wd[][] = (() => {
+  const out: Wd[][] = []; let cur: Wd[] = [];
+  WORDS.forEach(w => {
+    cur.push(w);
+    const len = cur.reduce((a, c) => a + c.w.length, 0);
+    if (cur.length >= 2 || len > 17 || /[.?!:,]$/.test(w.w)) { out.push(cur); cur = []; }
+  });
+  if (cur.length) out.push(cur);
+  return out;
+})();
+export const Subtitles: React.FC = () => {
+  const {t} = useT();
+  const ch = CHUNKS.find(c => t >= c[0].s - 0.05 && t < c[c.length - 1].e + 0.15);
+  if (!ch) return null;
+  return (
+    <div style={{position: 'absolute', top: 1330, left: 60, right: 60, display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap'}}>
+      {ch.map((w, i) => {
+        const active = t >= w.s && t < w.e + 0.02;
+        return (
+          <span key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: 66, textTransform: 'uppercase', color: active ? C.accent : '#fff', textShadow: '0 4px 18px rgba(0,0,0,.9), 0 0 3px #000', borderBottom: `7px solid ${active ? C.accent : 'transparent'}`, lineHeight: 1.1}}>{w.w.replace(/[.,:?!]+$/, '')}</span>
+        );
+      })}
+    </div>
+  );
+};
+
+const Counter: React.FC<{c: Extract<Call, {k: 'counter'}>}> = ({c}) => {
+  const {t, f, fps} = useT();
+  const s = pop(f, fps, c.from);
+  const p = Math.min(1, (t - c.from) / 1.3), e = 1 - Math.pow(1 - p, 3);
+  const n = Math.round(c.n * e).toLocaleString('ru-RU').replace(/,/g, ' ');
+  const o = Math.min(1, (c.to - t) / 0.3);
+  return (
+    <div style={{position: 'absolute', top: c.y ?? 560, left: 0, right: 0, textAlign: 'center', transform: `scale(${0.6 + 0.4 * s})`, opacity: o}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 168, color: C.accent, textShadow: '0 8px 40px rgba(0,0,0,.8), 0 0 30px rgba(255,197,49,.35)'}}>{c.plus ? '≈' : ''}{n}</div>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 52, color: '#fff', textShadow: '0 4px 20px #000', marginTop: -6}}>{c.text}</div>
+    </div>
+  );
+};
+const Stamp: React.FC<{c: Extract<Call, {k: 'stamp'}>}> = ({c}) => {
+  const {t, f, fps} = useT();
+  const s = spring({frame: f - c.from * fps, fps, config: {damping: 9, stiffness: 220, mass: 0.6}});
+  const col = c.color || C.south;
+  return (
+    <div style={{position: 'absolute', top: c.y ?? 640, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: Math.min(1, (c.to - t) / 0.25)}}>
+      <div style={{transform: `rotate(${c.rot ?? -5}deg) scale(${1.9 - 0.9 * Math.min(1, s)})`, border: `10px solid ${col}`, borderRadius: 14, padding: '10px 36px', background: 'rgba(11,18,32,.55)', fontFamily: FONT, fontWeight: 900, fontSize: 74, color: col, letterSpacing: 2, boxShadow: `0 0 0 3px rgba(0,0,0,.4), inset 0 0 20px ${col}33`, textAlign: 'center', maxWidth: 940}}>{c.text}</div>
+    </div>
+  );
+};
+const Card: React.FC<{c: Extract<Call, {k: 'card'}>}> = ({c}) => {
+  const {t, f, fps} = useT();
+  const s = pop(f, fps, c.from);
+  const has = c.portrait && PORTRAITS[c.portrait];
+  return (
+    <div style={{position: 'absolute', top: c.y ?? 560, left: 80, right: 150, display: 'flex', alignItems: 'center', gap: 28, transform: `translateY(${(1 - s) * 40}px)`, opacity: Math.min(1, s) * Math.min(1, (c.to - t) / 0.25)}}>
+      <div style={{width: 150, height: 150, borderRadius: 75, border: `7px solid ${C.north}`, overflow: 'hidden', flex: 'none', background: '#1B2740', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        {has ? <Img src={staticFile(`portraits/${c.portrait}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)'}} /> : <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#fff'}}>{c.who}</span>}
+      </div>
+      <div style={{flex: 1, background: 'rgba(8,12,22,.88)', borderRadius: 22, padding: '20px 28px', boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 40, color: '#fff', lineHeight: 1.12}}>{c.text}</div>
+        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 28, color: C.accent, marginTop: 8}}>{c.name}</div>
+      </div>
+    </div>
+  );
+};
+export const Callouts: React.FC = () => {
+  const {t} = useT();
+  return <>{CALLS.map((c, i) => t >= c.from && t < c.to ? (c.k === 'counter' ? <Counter key={i} c={c} /> : c.k === 'stamp' ? <Stamp key={i} c={c} /> : <Card key={i} c={c} />) : null)}</>;
+};
+
+export const Finale: React.FC = () => {
+  const {t, f, fps} = useT();
+  if (t < 135) return null;
+  const a = pop(f, fps, 135.2), b = pop(f, fps, 137.2), c = pop(f, fps, 138.4);
+  return (
+    <div style={{position: 'absolute', top: 300, left: 50, right: 110, textAlign: 'center'}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 108, color: '#fff', lineHeight: 1.05, textShadow: '0 6px 30px #000', transform: `scale(${0.8 + 0.2 * a})`, opacity: Math.min(1, a)}}>ГДЕ ЮГ <span style={{color: C.accent}}>ПРОИГРАЛ?</span></div>
+      <div style={{marginTop: 34, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22}}>
+        {[['1', 'ГЕТТИСБЕРГ', b], ['2', 'ВИКСБЕРГ', c]].map(([n, txt, k]: any) => (
+          <div key={n} style={{display: 'flex', alignItems: 'center', gap: 18, background: C.north, borderRadius: 50, padding: '14px 44px 14px 18px', fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', transform: `scale(${0.6 + 0.4 * k})`, opacity: Math.min(1, k), boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>
+            <span style={{width: 62, height: 62, borderRadius: 31, background: '#fff', color: C.north, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</span>{txt}
+          </div>))}
+      </div>
+    </div>
+  );
+};
