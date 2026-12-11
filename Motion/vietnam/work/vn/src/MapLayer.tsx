@@ -21,7 +21,7 @@ export function camAt(t: number) {
   const z = l(a.z, b.z), sc = BASE * z;
   const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
   const cx = clamp(l(pa[0], pb[0]), W / 2 / sc, MAP_W - W / 2 / sc);
-  const cy = clamp(l(pa[1], pb[1]), 860 / sc, MAP_H - 1000 / sc);
+  const cy = clamp(l(pa[1], pb[1]), 945 / sc, MAP_H - 1000 / sc);
   return {cx, cy, z, tilt: 0, ext: 0};
 }
 function pointAt(pts: [number, number][], p: number): {d: string; x: number; y: number; ang: number} {
