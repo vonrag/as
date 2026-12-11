@@ -49,7 +49,7 @@ export const MapLayer: React.FC = () => {
   const vn = COUNTRIES.find(c => c.id === 'vn')!;
   const others = COUNTRIES.filter(c => c.id !== 'vn');
   // раскол Вьетнама по 17-й параллели: расходится в блоке 2 и закрывается
-  const gap = 56 * Easing.bezier(0.3, 0, 0.2, 1)(interpolate(t, [14, 16.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * (1 - Easing.inOut(Easing.cubic)(interpolate(t, [22, 25], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})));
+  const gap = 56 * Easing.bezier(0.3, 0, 0.2, 1)(interpolate(t, [14, 16.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * (1 - Easing.inOut(Easing.cubic)(interpolate(t, [26, 29], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})));
   const dyN = -gap / 2, dyS = gap / 2;
   // цвета: серый → красный/синий (вспышка в 1.4 с); флуд красным на Юг в блоке 7
   const split = interpolate(t, [1.4, 2.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -58,7 +58,7 @@ export const MapLayer: React.FC = () => {
   const flood = Easing.inOut(Easing.cubic)(interpolate(t, [133, 141], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const dim = 1 - 0.45 * interpolate(t, [105, 107, 124, 126], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const nbr = (id: string) => (id === 'la' || id === 'kh' ? C.neutral : C.other);
-  const showLine = t > 21 && t < 42;
+  const showLine = t > 19.5 && t < 40;
   return (
     <Cam.Provider value={{s}}>
       <div style={{position: 'absolute', inset: 0}}>
@@ -89,14 +89,14 @@ export const MapLayer: React.FC = () => {
               <image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipO)" style={{mixBlendMode: 'overlay'}} opacity={0.95 * dim} preserveAspectRatio="none" />
               <g transform={`translate(0,${dyN})`}><image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipNV)" style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" /></g>
               <g transform={`translate(0,${dyS})`}><image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipSV)" style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" /></g>
-              {showLine && <line x1={0} x2={MAP_W} y1={Y17} y2={Y17} stroke="#fff" strokeWidth={2.5 / s} strokeDasharray={`${10 / s} ${8 / s}`} opacity={interpolate(t, [21, 23, 40, 42], [0, 0.9, 0.9, 0])} />}
+              {showLine && <line x1={0} x2={MAP_W} y1={Y17} y2={Y17} stroke="#fff" strokeWidth={2.2 / s} opacity={interpolate(t, [19.6, 21.2, 38, 40], [0, 0.6, 0.6, 0])} />}
               {t > TET_START - 0.1 && t < TET_END + 6 && TET_CITIES.map((c, i) => {
                 const [x, y] = project(c[0], c[1]);
                 const lt = t - (TET_START + (i % 6) * 0.06);
                 if (lt < 0) return null;
                 const pulse = (lt * 0.9) % 1, fade = interpolate(t, [TET_END, TET_END + 5], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
                 return (<g key={'r' + i} transform={`translate(${x},${y})`} opacity={fade * Math.min(1, lt * 4)}>
-                  <circle r={(8 + pulse * 46) / s} fill="none" stroke={C.south} strokeWidth={4 / s} opacity={1 - pulse} />
+                  <circle r={(8 + pulse * 46) / s} fill="none" stroke={C.south} strokeWidth={4 / s} opacity={Math.min(1, pulse * 6) * (1 - pulse)} />
                   <circle r={9 / s} fill="#FF4B3E" stroke="#fff" strokeWidth={2 / s} />
                 </g>);
               })}
@@ -127,16 +127,18 @@ export const MapLayer: React.FC = () => {
               })}
               {MARKERS.map((m, i) => {
                 if (t < m.from || t > m.to) return null;
-                const [x, y] = project(m.at[0], m.at[1]);
-                const a = Math.min(1, (t - m.from) / 0.4) * Math.min(1, (m.to - t) / 0.4);
-                const pulse = ((t - m.from) * 1.2) % 1;
+                const [x, y0] = project(m.at[0], m.at[1]);
+                const y = y0 + (y0 < Y17 ? dyN : dyS);
+                const a = Easing.out(Easing.cubic)(Math.min(1, (t - m.from) / 0.5)) * Math.min(1, (m.to - t) / 0.5);
+                const ph = ((t - m.from) * 0.8) % 1; // кольцо: плавно нарастает и гаснет, без резкого сброса
+                const ringA = Math.min(1, ph * 6) * (1 - ph) * 0.8;
                 const col = m.color || '#FFFFFF';
                 return (
                   <g key={i} opacity={a} transform={`translate(${x},${y})`}>
-                    <circle r={(10 + pulse * 40) / s} fill="none" stroke={col} strokeWidth={3 / s} opacity={1 - pulse} />
+                    <circle r={(10 + ph * 34) / s} fill="none" stroke={col} strokeWidth={3 / s} opacity={ringA} />
                     <circle r={7 / s} fill={col} stroke={C.bg} strokeWidth={2 / s} />
                     <g transform={`translate(0,${-26 / s}) scale(${1 / s})`}>
-                      <rect x={-(m.label.length * 9.5 + 16)} y={-30} width={m.label.length * 19 + 32} height={38} rx={8} fill="#000" opacity={0.78} transform="translate(0,0)" />
+                      <rect x={-(m.label.length * 9.5 + 16)} y={-30} width={m.label.length * 19 + 32} height={38} rx={8} fill="#05080F" opacity={0.92} />
                       <text x={0} y={-3} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={24} fill="#fff">{m.label}</text>
                     </g>
                   </g>

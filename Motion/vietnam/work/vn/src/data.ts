@@ -62,8 +62,8 @@ export const PATHS: Path[] = [
 ];
 export type Marker = {from: number; to: number; at: [number, number]; label: string; color?: string};
 export const MARKERS: Marker[] = [
-  {from: 12.5, to: 19.5, at: CITY.dienbienphu, label: 'ДЬЕНБЬЕНФУ', color: C.accent},
-  {from: 22, to: 29, at: CITY.dmz, label: '17-Я ПАРАЛЛЕЛЬ', color: '#FFFFFF'},
+  {from: 18.6, to: 23, at: CITY.dienbienphu, label: 'ДЬЕНБЬЕНФУ', color: C.accent},
+  {from: 20, to: 29, at: CITY.dmz, label: '17-Я ПАРАЛЛЕЛЬ', color: '#FFFFFF'},
   {from: 30.5, to: 40, at: CITY.tonkin, label: 'ТОНКИНСКИЙ ЗАЛИВ', color: C.accent},
   {from: 47, to: 55, at: CITY.danang, label: 'ДАНАНГ', color: '#FFFFFF'},
   {from: 84, to: 99, at: CITY.hue, label: 'ХЮЭ', color: C.south}, {from: 86, to: 104, at: CITY.saigon, label: 'САЙГОН', color: C.south},
