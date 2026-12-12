@@ -49,6 +49,10 @@ function pointAt(pts: [number, number][], p: number): {d: string; x: number; y: 
   return {d, x, y, ang};
 }
 
+const LABELS: {t: string; at: [number, number]; ussr?: boolean}[] = [
+  {t: 'ИРАН', at: [59.3, 31.5]}, {t: 'ПАКИСТАН', at: [69.2, 28.9]}, {t: 'КИТАЙ', at: [75.0, 37.6]},
+  {t: 'СССР · ТУРКМЕНИЯ', at: [60.6, 39.2], ussr: true}, {t: 'СССР · УЗБЕКИСТАН', at: [66.6, 40.2], ussr: true}, {t: 'СССР · ТАДЖИКИСТАН', at: [70.3, 39.0], ussr: true},
+];
 export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -91,6 +95,11 @@ export const MapLayer: React.FC = () => {
                 <rect x={0} y={0} width={MAP_W} height={MAP_H} fill="#245C3F" opacity={flood} />
               </g>
               <image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipAll)" style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" />
+              {/* границы сопредельных стран (открытые данные Natural Earth через world-atlas) */}
+              {COUNTRIES.map(c => <path key={'b' + c.id} d={c.d} fill="none" stroke="#B7C6E6" strokeOpacity={0.55} strokeWidth={1.8 / s} strokeLinejoin="round" />)}
+              {LABELS.map((l, i) => { const [x, y] = project(l.at[0], l.at[1]); return (
+                <text key={'l' + i} transform={`translate(${x},${y}) scale(${1 / s})`} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={l.ussr ? 21 : 24} letterSpacing={3}
+                  fill={l.ussr ? '#E7A3AA' : '#C9D4EE'} fillOpacity={0.8} stroke="#05080F" strokeOpacity={0.7} strokeWidth={4} paintOrder="stroke">{l.t}</text>); })}
               {PATHS.map((p, i) => {
                 if (t < p.from || t > p.to + 0.6) return null;
                 const pr = Math.min(1, (t - p.from) / p.dur), o = interpolate(t, [p.to, p.to + 0.6], [1, 0], {extrapolateLeft: 'clamp'});
