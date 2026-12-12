@@ -1,4 +1,4 @@
-import {oldT} from './warp';
+import {oldT, oldTSmooth} from './warp';
 import React, {createContext, useContext} from 'react';
 import {interpolate, interpolateColors, Easing, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
 import {COUNTRIES, project, Y17, MAP_W, MAP_H} from './geo';
@@ -25,18 +25,15 @@ function camRaw(t: number) {
 }
 // сглаживание камеры: треугольное окно ±0.9 с по (cx, cy, ln z): переходы растягиваются, углы на стыках исчезают
 export function camAt(t: number) {
-  const R = 0.9, N = 12;
+  const R = 1.4, N = 14;
   let sw = 0, ax = 0, ay = 0, lz = 0;
   for (let k = -N; k <= N; k++) {
     const w = 1 - Math.abs(k) / (N + 1), c = camRaw(Math.max(0, t + (k / N) * R));
-    sw += w; ax += c.cx * w; ay += c.cy * w; lz += c.lz * w;
+    const sc = BASE * Math.exp(c.lz);
+    const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
+    sw += w; ax += clamp(c.cx, W / 2 / sc, MAP_W - W / 2 / sc) * w; ay += clamp(c.cy, 945 / sc, MAP_H - 1000 / sc) * w; lz += c.lz * w;
   }
-  ax /= sw; ay /= sw;
-  const z = Math.exp(lz / sw), sc = BASE * z;
-  const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
-  const cx = clamp(ax, W / 2 / sc, MAP_W - W / 2 / sc);
-  const cy = clamp(ay, 945 / sc, MAP_H - 1000 / sc);
-  return {cx, cy, z, tilt: 0, ext: 0};
+  return {cx: ax / sw, cy: ay / sw, z: Math.exp(lz / sw), tilt: 0, ext: 0};
 }
 function pointAt(pts: [number, number][], p: number): {d: string; x: number; y: number; ang: number} {
   const P = pts.map(q => project(q[0], q[1]));
@@ -57,7 +54,7 @@ export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = oldT(frame / fps);
-  const cam = camAt(t);
+  const cam = camAt(oldTSmooth(frame / fps));
   const s = BASE * cam.z;
   const E = (a: number, b: number, v: number) => Easing.inOut(Easing.cubic)(interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) * (v);
   const vn = COUNTRIES.find(c => c.id === 'vn')!;

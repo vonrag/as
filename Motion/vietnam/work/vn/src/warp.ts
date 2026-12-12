@@ -10,3 +10,10 @@ export const oldT = (t: number): number => {
   const [a, b] = P[lo], [c, d] = P[hi];
   return b + (d - b) * (t - a) / (c - a);
 };
+
+/** Сглаженная версия: для камеры. Скорость камеры не «дёргается» на границах слов (наклон оригинальной деформации меняется скачками). */
+export const oldTSmooth = (t: number, R = 2.0, N = 16): number => {
+  let sw = 0, acc = 0;
+  for (let k = -N; k <= N; k++) { const w = 1 - Math.abs(k) / (N + 1); acc += w * oldT(Math.max(0, t + (k / N) * R)); sw += w; }
+  return acc / sw;
+};
