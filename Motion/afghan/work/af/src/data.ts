@@ -52,7 +52,7 @@ export const CALLS: Call[] = [
   {k: 'stamp', from: 25, to: 29, text: 'ДВОРЕЦ АМИНА', y: 1050, rot: -4},
   {k: 'card', from: 44, to: 52, name: 'ГОРНЫЕ ДОРОГИ', text: 'ДНЁМ КОЛОННА ПРОХОДИТ, НОЧЬЮ ДОРОГА СНОВА ЧУЖАЯ', y: 1040, who: '?'},
   {k: 'counter', from: 62, to: 70, n: 9, text: 'ШТУРМОВ ДОЛИНЫ ЗА 5 ЛЕТ', y: 560},
-  {k: 'counter', from: 82, to: 89, n: 5000000, text: 'БЕЖЕНЦЕВ В ПАКИСТАН И ИРАН', y: 560, plus: true},
+  {k: 'counter', from: 82, to: 89, n: 5000000, text: 'БЕЖЕНЦЕВ В ПАКИСТАН И ИРАН', y: 1010, plus: true},
   {k: 'stamp', from: 103.5, to: 108, text: 'ВЕРТОЛЁТЫ ПАДАЮТ', y: 640, rot: 4},
   {k: 'counter', from: 113, to: 117, n: 100000, text: 'СОВЕТСКИХ ВОЕННЫХ', y: 560, plus: true},
   {k: 'counter', from: 117, to: 121, n: 15000, text: 'ПОГИБЛО', y: 560, plus: true},
