@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "tts": {
+      "commit": "779f30af588ebf4dd17fc0acaa590ae147a0d3f5",
+      "computedHash": "1d40aa00711c0468cad754d01d63382d6a3ebefdf18132fa45cdef28e1383bc8",
+      "skillPath": "skills/tts/SKILL.md",
+      "source": "noizai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
