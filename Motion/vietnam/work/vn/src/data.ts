@@ -1,8 +1,8 @@
 import {C} from './theme';
-import {CITY, TRAIL, DANANG_LAND, WITHDRAW, FINAL_PUSH} from './geo';
+import {CITY, TRAIL, DANANG_LAND, WITHDRAW, FINAL_PUSH, project} from './geo';
 
 export type Cam = {t: number; at: [number, number]; z: number};
-export const CAM: Cam[] = [
+const CAM_RAW: Cam[] = [
   {t: 0, at: [107, 15], z: 1.35}, {t: 3, at: [106.8, 15.5], z: 1.45}, {t: 10, at: [106.5, 15.5], z: 1.6},
   {t: 12, at: [106.5, 15.5], z: 1.6}, {t: 13.5, at: [103.5, 21], z: 3.0}, {t: 18, at: [104.2, 20.8], z: 3.2},
   {t: 20, at: [107.5, 15], z: 1.7}, {t: 24, at: [107, 17], z: 2.3}, {t: 28, at: [107, 17], z: 2.6},
@@ -15,6 +15,30 @@ export const CAM: Cam[] = [
   {t: 127, at: [107.5, 12.5], z: 2.0}, {t: 134, at: [107.3, 12], z: 1.9}, {t: 140, at: [106.9, 10.9], z: 3.2},
   {t: 145, at: [107, 14.5], z: 1.6}, {t: 155, at: [107, 14.5], z: 1.5},
 ];
+
+
+// Ограничение скорости камеры: плавные, длинные приближения и отдаления (как в референсе).
+// Момент ПРИБЫТИЯ в точку не меняется (он привязан к событию), а старт движения сдвигается раньше.
+const ZOOM_RATE = 0.12;  // ln(z)/с
+const PAN_RATE = 150;    // пикселей экрана/с
+const MIN_GAP = 0.15;
+function retime(src: Cam[]): Cam[] {
+  const out: Cam[] = src.map(c => ({...c}));
+  for (let i = out.length - 1; i >= 1; i--) {
+    const a = out[i - 1], b = out[i];
+    const pa = project(a.at[0], a.at[1]), pb = project(b.at[0], b.at[1]);
+    const dz = Math.abs(Math.log(b.z / a.z));
+    const pan = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) * 1.108 * Math.sqrt(a.z * b.z);
+    const need = Math.max(dz / ZOOM_RATE, pan / PAN_RATE);
+    if (b.t - a.t < need) {
+      a.t = Math.max(0, b.t - need);
+      // сдвигаем предыдущие точки (обычно «удержание» плана) раньше, чтобы не пересекаться
+      for (let j = i - 2; j >= 0; j--) { if (out[j].t > out[j + 1].t - MIN_GAP) out[j].t = Math.max(0, out[j + 1].t - MIN_GAP); else break; }
+    }
+  }
+  return out;
+}
+export const CAM: Cam[] = retime(CAM_RAW);
 
 export const PILLS: {from: number; to: number; main: string; year: string; sub: string}[] = [
   {from: 12, to: 20, main: 'МАЙ', year: '1954', sub: 'ДЬЕНБЬЕНФУ'}, {from: 20, to: 30, main: 'ИЮЛЬ', year: '1954', sub: 'ЖЕНЕВА'},
