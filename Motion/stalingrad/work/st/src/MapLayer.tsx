@@ -65,7 +65,7 @@ function lin(tl: [number, number][], t: number) {
   return tl[tl.length - 1][1];
 }
 const LABELS: {t: string; at: [number, number]; small?: boolean}[] = [
-  {t: 'ВОЛГА', at: [46.9, 50.4]}, {t: 'ДОН', at: [40.6, 50.5]}, {t: 'УКРАИНА', at: [35.6, 49.8]}, {t: 'КАЗАХСТАН', at: [50.2, 49.0]}, {t: 'ТУРЦИЯ', at: [38.4, 42.6]},
+  {t: 'ВОЛГА', at: [46.9, 50.4]}, {t: 'ДОН', at: [40.6, 50.5]}, {t: 'УКРАИНА', at: [35.6, 49.8]}, {t: 'КАЗАХСТАН', at: [50.2, 49.0]},
 ];
 
 export const MapLayer: React.FC = () => {
