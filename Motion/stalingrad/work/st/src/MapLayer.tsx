@@ -1,7 +1,8 @@
 import {oldT, oldTSmooth} from './warp';
 import React, {createContext, useContext} from 'react';
 import {interpolate, interpolateColors, Easing, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
-import {COUNTRIES, SOVIET, VOLGA, DON, FL, FRONTS, CITY_LATS, CITY_E, CITY_W, POCKET, project, MAP_W, MAP_H} from './geo';
+import rivers from './rivers.json';
+import {COUNTRIES, SOVIET, FL, FRONTS, CITY_LATS, CITY_E, CITY_W, POCKET, project, MAP_W, MAP_H} from './geo';
 import {CAM, PATHS, MARKERS, FRONT_TL, CITY_TL} from './data';
 import {C, W, FONT} from './theme';
 
@@ -100,6 +101,7 @@ export const MapLayer: React.FC = () => {
         <div style={{position: 'absolute', inset: 0, transform: `translateY(40px)`}}>
           <svg width={W} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
             <defs>
+              <clipPath id="clipLand">{COUNTRIES.map(c => <path key={c.id} d={c.d} />)}</clipPath>
               <clipPath id="clipSov">{COUNTRIES.filter(c => ids(c.id)).map(c => <path key={c.id} d={c.d} />)}</clipPath>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={5 / s} result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             </defs>
@@ -111,8 +113,8 @@ export const MapLayer: React.FC = () => {
               </g>
               <path d={frontLine} fill="none" stroke={frontCol} strokeWidth={3 / s} strokeLinejoin="round" filter="url(#glow)" opacity={0.95} clipPath="url(#clipSov)" />
               {potK > 0 && <ellipse cx={pc[0]} cy={pc[1]} rx={prx} ry={pry} fill="none" stroke={frontCol} strokeWidth={3 / s} filter="url(#glow)" />}
-              <path d={'M' + VOLGA.map(q => project(q[0], q[1]).join(',')).join(' L')} fill="none" stroke="#4C86C6" strokeWidth={3.2 / s} strokeLinejoin="round" opacity={0.9} />
-              <path d={'M' + DON.map(q => project(q[0], q[1]).join(',')).join(' L')} fill="none" stroke="#4C86C6" strokeWidth={2.2 / s} strokeLinejoin="round" opacity={0.75} />
+              <image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipLand)" style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" />
+              {(rivers as {n: string; w: number; d: string}[]).map((r, i) => <path key={'r' + i} d={r.d} fill="none" stroke="#5E9BD8" strokeWidth={(1.4 + r.w * 0.5) / s} strokeLinejoin="round" strokeLinecap="round" opacity={0.9} />)}
               {showCity && (
                 <g opacity={Math.min(1, (cam.z - 2.6) / 1.5)}>
                   <path d={'M' + [...cityPoly, ...cityPolyE].map(p => p.join(',')).join(' L') + ' Z'} fill="#B84030" stroke="#05080F" strokeWidth={1.2 / s} />
