@@ -11,17 +11,31 @@ export const S_BASE = BASE; // карта по ширине кадра
 export const Cam = createContext({s: BASE});
 const ease = Easing.bezier(0.45, 0, 0.15, 1);
 
-export function camAt(t: number) {
+function camRaw(t: number) {
   let i = 0;
   while (i < CAM.length - 1 && CAM[i + 1].t <= t) i++;
   const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-  const p = b.t === a.t ? 0 : ease(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))));
+  const u = b.t === a.t ? 0 : Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)));
+  const pz = u * u * u * (u * (u * 6 - 15) + 10); // smootherstep: нулевая скорость и ускорение на концах
+  const z = a.z * Math.pow(b.z / a.z, pz);
+  // центр движется «в экранных координатах»: при приближении плавно «въезжает» в цель, а не скачет
+  const q = Math.abs(1 / b.z - 1 / a.z) < 1e-6 ? pz : (1 / z - 1 / a.z) / (1 / b.z - 1 / a.z);
   const pa = project(a.at[0], a.at[1]), pb = project(b.at[0], b.at[1]);
-  const l = (x: number, y: number) => x + (y - x) * p;
-  const z = l(a.z, b.z), sc = BASE * z;
+  return {cx: pa[0] + (pb[0] - pa[0]) * q, cy: pa[1] + (pb[1] - pa[1]) * q, lz: Math.log(z)};
+}
+// сглаживание камеры: треугольное окно ±0.9 с по (cx, cy, ln z): переходы растягиваются, углы на стыках исчезают
+export function camAt(t: number) {
+  const R = 0.9, N = 12;
+  let sw = 0, ax = 0, ay = 0, lz = 0;
+  for (let k = -N; k <= N; k++) {
+    const w = 1 - Math.abs(k) / (N + 1), c = camRaw(Math.max(0, t + (k / N) * R));
+    sw += w; ax += c.cx * w; ay += c.cy * w; lz += c.lz * w;
+  }
+  ax /= sw; ay /= sw;
+  const z = Math.exp(lz / sw), sc = BASE * z;
   const clamp = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
-  const cx = clamp(l(pa[0], pb[0]), W / 2 / sc, MAP_W - W / 2 / sc);
-  const cy = clamp(l(pa[1], pb[1]), 945 / sc, MAP_H - 1000 / sc);
+  const cx = clamp(ax, W / 2 / sc, MAP_W - W / 2 / sc);
+  const cy = clamp(ay, 945 / sc, MAP_H - 1000 / sc);
   return {cx, cy, z, tilt: 0, ext: 0};
 }
 function pointAt(pts: [number, number][], p: number): {d: string; x: number; y: number; ang: number} {
