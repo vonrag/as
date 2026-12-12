@@ -5,4 +5,4 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 export const PORTRAITS: Record<string, boolean> = {gorbachev: true, yeltsin: true};
-export const PHOTOS: Record<string, boolean> = {chernobyl: true, baltic: true, berlin: true, tanks: true, 'yeltsin-tank': true, belovezha: true, flag: true};
+export const PHOTOS: Record<string, boolean> = {chernobyl: true, baltic: true, berlin: true, tanks: true, 'yeltsin-tank': true, belovezha: true, flag: true, vilnius: true};
