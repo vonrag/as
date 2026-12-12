@@ -1,6 +1,6 @@
 import json,re,difflib,sys
 sc='/tmp/claude-0/s/165051780729/scratchpad/'
-S=json.load(open('src/words.json')); A=json.load(open(sc+'asr_vn.json'))
+S=json.load(open('src/words.json')); A=json.load(open(sc+'asr_ru.json'))
 norm=lambda w:re.sub(r'[^0-9a-zа-яё]','',w.lower().replace('ё','е'))
 a=[norm(x['w']) for x in S]; b=[norm(x['w']) for x in A]
 sm=difflib.SequenceMatcher(None,a,b,autojunk=False)
