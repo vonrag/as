@@ -79,7 +79,6 @@ export const PLATES: Plate[] = [
   {from: 29.5, to: 35.5, img: 'chernobyl', cap: 'ЧЕРНОБЫЛЬСКАЯ АЭС · 1986', rot: -1.3},
   {from: 62, to: 67.5, img: 'baltic', cap: 'БАЛТИЙСКИЙ ПУТЬ · 23 АВГУСТА 1989', rot: 1.3},
   {from: 69.5, to: 74.5, img: 'berlin', cap: 'ПАДЕНИЕ БЕРЛИНСКОЙ СТЕНЫ · НОЯБРЬ 1989', rot: -1.3},
-  {from: 83, to: 88, img: 'vilnius', cap: 'ВИЛЬНЮС · ЯНВАРЬ 1991', rot: 1.4},
   {from: 108.5, to: 114.5, img: 'tanks', cap: 'ТАНКИ В МОСКВЕ · АВГУСТ 1991', rot: -1.2},
   {from: 118.5, to: 120.5, img: 'yeltsin-tank', cap: 'ЕЛЬЦИН У БЕЛОГО ДОМА · АВГУСТ 1991', rot: 1.3},
   {from: 133, to: 137.5, img: 'belovezha', cap: 'БЕЛОВЕЖЬЕ · 8 ДЕКАБРЯ 1991', rot: -1.3},
