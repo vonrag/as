@@ -2,3 +2,4 @@ preview/
 *.wav
 __pycache__/
 Motion/afghan/work/af/node_modules
+Motion/afghan/work/af/out/
