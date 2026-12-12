@@ -52,12 +52,11 @@ export const CALLS: Call[] = [
   {k: 'stamp', from: 25, to: 29, text: 'ДВОРЕЦ АМИНА', y: 1050, rot: -4},
   {k: 'card', from: 44, to: 52, name: 'ГОРНЫЕ ДОРОГИ', text: 'ДНЁМ КОЛОННА ПРОХОДИТ, НОЧЬЮ ДОРОГА СНОВА ЧУЖАЯ', y: 1040, who: '?'},
   {k: 'counter', from: 62, to: 70, n: 9, text: 'ШТУРМОВ ДОЛИНЫ ЗА 5 ЛЕТ', y: 560},
-  {k: 'counter', from: 82, to: 89, n: 5000000, text: 'БЕЖЕНЦЕВ В ПАКИСТАН И ИРАН', y: 1010, plus: true},
-  {k: 'stamp', from: 103.5, to: 108, text: 'ВЕРТОЛЁТЫ ПАДАЮТ', y: 640, rot: 4},
+  {k: 'counter', from: 82, to: 86.2, n: 5000000, text: 'БЕЖЕНЦЕВ В ПАКИСТАН И ИРАН', y: 1010, plus: true},
   {k: 'counter', from: 113, to: 117, n: 100000, text: 'СОВЕТСКИХ ВОЕННЫХ', y: 560, plus: true},
   {k: 'counter', from: 117, to: 121, n: 15000, text: 'ПОГИБЛО', y: 560, plus: true},
   {k: 'card', from: 121, to: 125, name: 'ПОТЕРИ АФГАНЦЕВ', text: 'СОТНИ ТЫСЯЧ', y: 1040, who: '?'},
-  {k: 'stamp', from: 138, to: 141.8, text: '1992 · РЕЖИМ ПАЛ', y: 1050, rot: -4},
+  {k: 'stamp', from: 143.2, to: 148, text: '1992 · РЕЖИМ ПАЛ', y: 1050, rot: -4},
   {k: 'stamp', from: 127, to: 131, text: 'ЖЕНЕВА · АПРЕЛЬ 1988', y: 1050, rot: -4, color: C.accent},
 ];
 export type Path = {fire?: boolean; from: number; to: number; pts: [number, number][]; color: string; dur: number; arrow?: boolean; w?: number};
@@ -86,8 +85,11 @@ export const MARKERS: Marker[] = [
 
 export type Plate = {pos?: string; from: number; to: number; img: string; cap: string; rot: number};
 export const PLATES: Plate[] = [
-  {from: 18, to: 23, img: 'convoy', cap: 'КОЛОННЫ ВХОДЯТ В АФГАНИСТАН · 1979', rot: -1.4},
-  {from: 80, to: 86, img: 'refugees', cap: 'БЕЖЕНЦЫ · 1980-Е', rot: 1.3},
-  {from: 97, to: 103, img: 'stinger', cap: '«СТИНГЕР»', rot: -1.2},
-  {from: 134, to: 140, img: 'gromov', cap: '15 ФЕВРАЛЯ 1989 · МОСТ ЧЕРЕЗ АМУДАРЬЮ', rot: 1.3},
+  {from: 17.1, to: 23.4, img: 'convoy', cap: 'КОЛОННЫ ВХОДЯТ В АФГАНИСТАН · 1979', rot: -1.4},
+  {from: 86.4, to: 95.4, img: 'refugees', cap: 'АФГАНСКИЕ БЕЖЕНЦЫ', rot: 1.3, pos: '50% 50%'},
+  {from: 96.8, to: 100.3, img: 'stinger', cap: '«СТИНГЕР»', rot: -1.2, pos: '50% 25%'},
+  {from: 100.3, to: 104.2, img: 'heli', cap: 'СОВЕТСКИЙ ВЕРТОЛЁТ В ГОРАХ', rot: 1.2, pos: '50% 45%'},
+  {from: 104.2, to: 109.7, img: 'downed', cap: 'СБИТЫЙ ВЕРТОЛЁТ', rot: -1.3, pos: '50% 55%'},
+  {from: 133.4, to: 137.8, img: 'leaving', cap: 'ВЫВОД ВОЙСК · 1989', rot: 1.2},
+  {from: 138.0, to: 142.2, img: 'gromov', cap: 'ГРОМОВ НА МОСТУ · 15 ФЕВРАЛЯ 1989', rot: -1.3},
 ];
