@@ -1,6 +1,7 @@
 import {oldT, oldTSmooth} from './warp';
 import React, {createContext, useContext} from 'react';
 import {interpolate, interpolateColors, Easing, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
+import {CityDetail} from './CityDetail';
 import rivers from './rivers.json';
 import {COUNTRIES, SOVIET, FL, FRONTS, CITY_LATS, CITY_E, CITY_W, POCKET, project, MAP_W, MAP_H} from './geo';
 import {CAM, PATHS, MARKERS, FRONT_TL, CITY_TL} from './data';
@@ -118,7 +119,8 @@ export const MapLayer: React.FC = () => {
               {showCity && (
                 <g opacity={Math.min(1, (cam.z - 2.6) / 1.5)}>
                   <path d={'M' + [...cityPoly, ...cityPolyE].map(p => p.join(',')).join(' L') + ' Z'} fill="#B84030" stroke="#05080F" strokeWidth={1.2 / s} />
-                  <path d={'M' + [...gerCityW, ...gerCity.slice().reverse()].map(p => p.join(',')).join(' L') + ' Z'} fill="#394255" stroke={frontCol} strokeWidth={1.8 / s} />
+                  <CityDetail s={s} z={cam.z} />
+                  <path d={'M' + [...gerCityW, ...gerCity.slice().reverse()].map(p => p.join(',')).join(' L') + ' Z'} fill="#394255" fillOpacity={0.82} stroke={frontCol} strokeWidth={1.8 / s} />
                 </g>
               )}
               {LABELS.map((l, i) => { const [x, y] = project(l.at[0], l.at[1]); return (
