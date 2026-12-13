@@ -63,7 +63,7 @@ export type Call =
   | {k: 'stamp'; from: number; to: number; text: string; y?: number; rot?: number; color?: string}
   | {k: 'card'; from: number; to: number; who?: string; name: string; text: string; y?: number; portrait?: string};
 export const CALLS: Call[] = [
-  {k: 'stamp', from: 3.0, to: 6.0, text: 'ВТОРЖЕНИЕ', y: 640, rot: -5, color: '#5AB1E8'},
+  {k: 'stamp', from: 3.0, to: 6.0, text: 'ВТОРЖЕНИЕ', y: 1050, rot: -5, color: '#5AB1E8'},
   {k: 'stamp', from: 6.4, to: 8.9, text: 'ЗА ОДИН ДЕНЬ', y: 640, rot: 4},
   {k: 'counter', from: 9.4, to: 12.9, n: 12000, text: 'КМ ОТ ВЕЛИКОБРИТАНИИ', y: 560},
   {k: 'counter', from: 13.3, to: 16.9, n: 74, text: 'ДНЯ ДО КАПИТУЛЯЦИИ', y: 560},
@@ -76,12 +76,12 @@ export const CALLS: Call[] = [
   {k: 'card', from: 53.8, to: 58.6, name: 'ТЭТЧЕР · ПРЕМЬЕР-МИНИСТР', text: 'ОТПРАВЛЯЕТ ФЛОТ', y: 1040, who: 'Т'},
   {k: 'counter', from: 58.8, to: 62.0, n: 100, text: 'КОРАБЛЕЙ ВЫШЛИ В МОРЕ', y: 560, plus: true},
   {k: 'stamp', from: 66.0, to: 69.4, text: 'ГЕОРГИЯ ВЗЯТА', y: 640, rot: -4},
-  {k: 'stamp', from: 74.2, to: 77.0, text: 'КРЕЙСЕР ПОТОПЛЕН', y: 640, rot: 4},
+  {k: 'stamp', from: 72.6, to: 77.0, text: 'КРЕЙСЕР ПОТОПЛЕН', y: 1050, rot: 4},
   {k: 'counter', from: 77.2, to: 80.6, n: 323, text: 'ПОГИБЛИ', y: 560},
-  {k: 'stamp', from: 84.0, to: 87.4, text: 'РАКЕТА «ЭКЗОСЕТ»', y: 640, rot: -4},
+  {k: 'stamp', from: 84.0, to: 87.4, text: 'РАКЕТА «ЭКЗОСЕТ»', y: 1050, rot: -4},
   {k: 'stamp', from: 93.4, to: 96.8, text: 'БОМБЫ НЕ ВЗРЫВАЮТСЯ', y: 640, rot: 4, color: '#FFFFFF'},
-  {k: 'stamp', from: 97.3, to: 100.4, text: 'ВЫСАДКА · 21 МАЯ', y: 640, rot: -4},
-  {k: 'stamp', from: 110.4, to: 113.4, text: 'КАПИТУЛЯЦИЯ', y: 640, rot: 4, color: '#5AB1E8'},
+  {k: 'stamp', from: 97.3, to: 100.4, text: 'ВЫСАДКА · 21 МАЯ', y: 1050, rot: -4},
+  {k: 'stamp', from: 110.4, to: 113.4, text: 'КАПИТУЛЯЦИЯ', y: 1050, rot: 4, color: '#5AB1E8'},
   {k: 'counter', from: 115.2, to: 117.7, n: 649, text: 'АРГЕНТИНЦЕВ ПОГИБЛО', y: 560},
   {k: 'counter', from: 117.8, to: 120.1, n: 255, text: 'БРИТАНЦЕВ', y: 560},
   {k: 'counter', from: 120.2, to: 122.8, n: 3, text: 'ЖИТЕЛЯ ОСТРОВОВ', y: 560},
@@ -116,4 +116,14 @@ export const MARKERS: Marker[] = [
   {from: 108.2, to: 118, at: PL.stanley, label: 'ПОРТ-СТЭНЛИ', color: '#FFFFFF'},
 ];
 export type Plate = {pos?: string; from: number; to: number; img: string; cap: string; rot: number};
-export const PLATES: Plate[] = [];
+export const PLATES: Plate[] = [
+  {from: 0.9, to: 6.2, img: 'landing', cap: 'АРГЕНТИНЦЫ В ПОРТ-СТЭНЛИ · 1982', rot: -1.3},
+  {from: 22.4, to: 27.2, img: 'islands', cap: 'ФОЛКЛЕНДСКИЕ ОСТРОВА', rot: 1.2, pos: '50% 60%'},
+  {from: 33.6, to: 38.4, img: 'galtieri', cap: 'ГАЛЬТЬЕРИ · ГЛАВА ХУНТЫ', rot: -1.2, pos: '50% 18%'},
+  {from: 42.5, to: 46.8, img: 'marines', cap: 'БРИТАНСКИЕ МОРПЕХИ', rot: 1.3, pos: '50% 40%'},
+  {from: 53.8, to: 58.6, img: 'thatcher', cap: 'МАРГАРЕТ ТЭТЧЕР', rot: -1.2, pos: '50% 35%'},
+  {from: 72.6, to: 77.0, img: 'belgrano', cap: 'КРЕЙСЕР «ГЕНЕРАЛ БЕЛЬГРАНО» ТОНЕТ', rot: 1.2, pos: '50% 45%'},
+  {from: 85.0, to: 89.2, img: 'sheffield', cap: 'ЭСМИНЕЦ «ШЕФФИЛД» В ОГНЕ', rot: -1.3, pos: '50% 45%'},
+  {from: 97.4, to: 101.6, img: 'sancarlos', cap: 'ВЫСАДКА В САН-КАРЛОСЕ', rot: 1.2, pos: '50% 50%'},
+  {from: 110.6, to: 115.0, img: 'surrender', cap: 'АРГЕНТИНЦЫ СДАЮТСЯ · ИЮНЬ 1982', rot: -1.2, pos: '50% 45%'},
+];
