@@ -103,7 +103,7 @@ export const MARKERS: Marker[] = [
 ];
 export type Plate = {pos?: string; from: number; to: number; img: string; cap: string; rot: number};
 export const PLATES: Plate[] = [
-  {from: 0.4, to: 3.1, img: 'ruins', cap: 'СТАЛИНГРАД В РАЗВАЛИНАХ · 1942', rot: -1.3},
+  {from: 0.9, to: 3.1, img: 'ruins', cap: 'СТАЛИНГРАД В РАЗВАЛИНАХ · 1942', rot: -1.3},
   {from: 14.2, to: 19.3, img: 'tanks', cap: 'ЛЕТО 1942 · НАСТУПЛЕНИЕ НА ЮГЕ', rot: 1.3},
   {from: 29.7, to: 35.3, img: 'bombing', cap: 'БОМБЁЖКА СТАЛИНГРАДА · АВГУСТ 1942', rot: -1.2, pos: '50% 35%'},
   {from: 35.6, to: 40.1, img: 'paulus', cap: 'ПАУЛЮС · 6-Я АРМИЯ', rot: 1.2, pos: '50% 30%'},

@@ -15,7 +15,7 @@ export const Pill: React.FC = () => {
   const s = pop(f, fps, 0.1);
   if (t >= 125.8) return null;
   return (
-    <div style={{position: 'absolute', top: 280, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * s})`, opacity: Math.min(1, s)}}>
+    <div style={{position: 'absolute', top: 280, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: 'none', opacity: 1}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16, background: '#E9ECF2', borderRadius: 60, padding: '16px 40px', boxShadow: '0 10px 40px rgba(0,0,0,.5)', minWidth: 420, justifyContent: 'center'}}>
         <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 54, color: '#0B1220'}}>{d.text}</span>
         <span style={{display: 'flex', flexDirection: 'column', lineHeight: 1.05}}>
@@ -135,7 +135,7 @@ export const Plates: React.FC = () => {
   const k = (t - p.from) / (p.to - p.from);
   const zoom = 1.04 + 0.08 * k;
   return (
-    <div style={{position: 'absolute', top: 440, left: 0, right: 150, display: 'flex', justifyContent: 'center', opacity: Math.min(1, sp * 1.4) * out, transform: `translateY(${(1 - sp) * 50}px) rotate(${p.rot}deg) scale(${0.88 + 0.12 * Math.min(1, sp)})`}}>
+    <div style={{position: 'absolute', top: 440, left: 0, right: 150, display: 'flex', justifyContent: 'center', opacity: Math.min(1, sp * 3) * out, transform: `translateY(${(1 - sp) * 50}px) rotate(${p.rot}deg) scale(${0.88 + 0.12 * Math.min(1, sp)})`}}>
       <div style={{background: '#EDEBE4', padding: '14px 14px 0', borderRadius: 6, boxShadow: '0 24px 70px rgba(0,0,0,.65)', width: 800}}>
         <div style={{width: 772, height: 480, overflow: 'hidden', background: '#000'}}>
           {PHOTOS[p.img] ? <Img src={staticFile(`photos/${p.img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos || '50% 40%', transform: `scale(${zoom})`}} /> : <div style={{width: '100%', height: '100%', background: 'linear-gradient(135deg,#3a3f4a,#1b1f27)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 44, color: 'rgba(255,255,255,.35)', textAlign: 'center', padding: 40}}>ЗДЕСЬ БУДЕТ ФОТО</div>}
