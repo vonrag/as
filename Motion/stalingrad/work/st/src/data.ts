@@ -67,7 +67,7 @@ export const CALLS: Call[] = [
   {k: 'stamp', from: 26.9, to: 29.6, text: 'НАЧАЛО БИТВЫ', y: 640, rot: -4, color: C.accent},
   {k: 'stamp', from: 33.9, to: 37.5, text: 'НЕМЦЫ У ВОЛГИ', y: 1050, rot: 4},
   {k: 'card', from: 40.2, to: 47.5, name: '62-Я АРМИЯ · ЧУЙКОВ', text: 'ОБОРОНА НА УЗКОЙ ПОЛОСЕ У ВОЛГИ', y: 1040, who: '62'},
-  {k: 'stamp', from: 47.0, to: 51.0, text: 'ЗА КАЖДЫЙ ДОМ', y: 640, rot: 4},
+  {k: 'stamp', from: 47.6, to: 51.0, text: 'ЗА КАЖДЫЙ ДОМ', y: 1050, rot: 4},
   {k: 'card', from: 58.4, to: 64.5, name: 'ФЛАНГИ ВЕРМАХТА', text: 'РУМЫНЫ · ИТАЛЬЯНЦЫ · ВЕНГРЫ', y: 1040, who: '?'},
   {k: 'stamp', from: 66.9, to: 70.5, text: 'ОПЕРАЦИЯ «УРАН»', y: 640, rot: -4},
   {k: 'stamp', from: 76.8, to: 78.8, text: 'КОЛЬЦО ЗАМКНУТО', y: 640, rot: 4},
@@ -102,4 +102,16 @@ export const MARKERS: Marker[] = [
   {from: 87.6, to: 95, at: CITY.kotelnikovo, label: 'КОТЕЛЬНИКОВО', color: GR},
 ];
 export type Plate = {pos?: string; from: number; to: number; img: string; cap: string; rot: number};
-export const PLATES: Plate[] = [];
+export const PLATES: Plate[] = [
+  {from: 0.4, to: 3.1, img: 'ruins', cap: 'СТАЛИНГРАД В РАЗВАЛИНАХ · 1942', rot: -1.3},
+  {from: 14.2, to: 19.3, img: 'tanks', cap: 'ЛЕТО 1942 · НАСТУПЛЕНИЕ НА ЮГЕ', rot: 1.3},
+  {from: 29.7, to: 35.3, img: 'bombing', cap: 'БОМБЁЖКА СТАЛИНГРАДА · АВГУСТ 1942', rot: -1.2, pos: '50% 35%'},
+  {from: 35.6, to: 40.1, img: 'paulus', cap: 'ПАУЛЮС · 6-Я АРМИЯ', rot: 1.2, pos: '50% 30%'},
+  {from: 40.3, to: 44.0, img: 'chuikov', cap: 'ЧУЙКОВ · 62-Я АРМИЯ', rot: -1.2, pos: '50% 25%'},
+  {from: 44.1, to: 50.9, img: 'factory', cap: 'БОИ В ЦЕХАХ', rot: 1.3, pos: '50% 50%'},
+  {from: 51.2, to: 54.8, img: 'crossing', cap: 'ПЕРЕПРАВА ЧЕРЕЗ ВОЛГУ', rot: -1.2, pos: '50% 45%'},
+  {from: 62.0, to: 66.8, img: 'artillery', cap: 'АРТИЛЛЕРИЯ ГОТОВИТ «УРАН»', rot: 1.2, pos: '50% 45%'},
+  {from: 71.0, to: 76.6, img: 'prisoners', cap: 'ПЛЕННЫЕ ПОСЛЕ «УРАНА»', rot: -1.3, pos: '50% 35%'},
+  {from: 97.2, to: 101.3, img: 'paulus', cap: 'ПАУЛЮС · ФЕЛЬДМАРШАЛ', rot: 1.2, pos: '50% 30%'},
+  {from: 118.2, to: 123.8, img: 'column', cap: 'КОЛОННА ПЛЕННЫХ · 1943', rot: -1.2, pos: '50% 50%'},
+];
