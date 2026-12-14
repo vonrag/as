@@ -133,7 +133,7 @@ export const CALLS: Call[] = [
   {k: 'counter', from: 50.8, to: 53.2, n: -40, text: 'ГРАДУСОВ · МОРОЗ', y: 560, suf: '°'},
   {k: 'stamp', from: 54.4, to: 58.0, text: 'КОЛОННЫ — НА ДЕСЯТКИ КМ', y: 640, rot: -3, color: RED},
   {k: 'stamp', from: 59.0, to: 62.7, text: 'ЛЫЖНИКИ В БЕЛОМ', y: 1050, rot: 3, color: '#FFFFFF'},
-  {k: 'stamp', from: 65.2, to: 67.3, text: '«МОТТИ»', y: 640, rot: -4, color: C.accent},
+  {k: 'stamp', from: 65.2, to: 67.1, text: '«МОТТИ»', y: 640, rot: -4, color: C.accent},
   {k: 'counter', from: 67.7, to: 70.8, n: 2, text: 'ДИВИЗИИ РАЗГРОМЛЕНЫ', y: 1030},
   // ── мир на стороне Финляндии ──
   {k: 'stamp', from: 71.0, to: 72.6, text: 'МИР — НА СТОРОНЕ ФИНЛЯНДИИ', y: 640, rot: 3, color: '#FFFFFF'},
@@ -153,7 +153,7 @@ export const CALLS: Call[] = [
   {k: 'stamp', from: 114.3, to: 116.7, text: 'МИР · 12 МАРТА 1940', y: 1050, rot: -4, color: C.accent},
   // ── условия мира ──
   {k: 'stamp', from: 117.0, to: 119.7, text: 'БОЛЬШЕ, ЧЕМ ТРЕБОВАЛ', y: 640, rot: 3, color: RED},
-  {k: 'counter', from: 125.2, to: 128.1, n: 10, text: 'ТЕРРИТОРИИ ФИНЛЯНДИИ', y: 560, plus: true, suf: '%'},
+  {k: 'counter', from: 125.2, to: 127.8, n: 10, text: 'ТЕРРИТОРИИ ФИНЛЯНДИИ', y: 560, plus: true, suf: '%'},
   {k: 'counter', from: 128.0, to: 131.5, n: 422000, text: 'ЧЕЛОВЕК — БЕЗ ДОМА', y: 1030},
   {k: 'stamp', from: 132.7, to: 135.6, text: 'ФИНЛЯНДИЯ — НЕЗАВИСИМА', y: 640, rot: -3, color: '#FFFFFF'},
   {k: 'stamp', from: 134.7, to: 137.7, text: '«ПРАВИТЕЛЬСТВО» ЗАБЫТО', y: 1050, rot: 3, color: C.accent},

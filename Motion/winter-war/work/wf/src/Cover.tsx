@@ -17,7 +17,7 @@ export const Cover: React.FC = () => {
       <div style={{position: 'absolute', top: 235, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 60, color: '#fff', textShadow: shadow, letterSpacing: 1, whiteSpace: 'nowrap'}}>ПОБЕДИТЬ — И ПРОИГРАТЬ?</div>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 66, color: C.accent, textShadow: shadow, lineHeight: 1.1, letterSpacing: 1, whiteSpace: 'nowrap', marginTop: 14}}>СОВЕТСКО-ФИНЛЯНДСКАЯ</div>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 250, color: C.accent, textShadow: shadow, lineHeight: 0.98, letterSpacing: 2}}>ВОЙНА</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 250, color: C.accent, textShadow: shadow, lineHeight: 0.98, letterSpacing: 2, marginTop: 30}}>ВОЙНА</div>
         <div style={{display: 'inline-block', marginTop: 22, background: C.south, borderRadius: 60, padding: '12px 44px', fontFamily: FONT, fontWeight: 900, fontSize: 52, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)'}}>105 ДНЕЙ ВОЙНЫ</div>
       </div>
       <div style={{position: 'absolute', bottom: 250, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 46, color: '#fff', textShadow: shadow, letterSpacing: 3}}>ИСТОРИЯ НА КАРТЕ · 1939–1940</div>
