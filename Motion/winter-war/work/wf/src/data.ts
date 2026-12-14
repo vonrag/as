@@ -154,7 +154,7 @@ export const CALLS: Call[] = [
   // ── условия мира ──
   {k: 'stamp', from: 117.0, to: 119.7, text: 'БОЛЬШЕ, ЧЕМ ТРЕБОВАЛ', y: 640, rot: 3, color: RED},
   {k: 'counter', from: 125.2, to: 127.8, n: 10, text: 'ТЕРРИТОРИИ ФИНЛЯНДИИ', y: 560, plus: true, suf: '%'},
-  {k: 'counter', from: 128.0, to: 131.5, n: 422000, text: 'ЧЕЛОВЕК — БЕЗ ДОМА', y: 1030},
+  {k: 'counter', from: 128.0, to: 131.5, n: 422000, text: 'ЧЕЛОВЕК — БЕЗ ДОМА', y: 700},
   {k: 'stamp', from: 132.7, to: 135.6, text: 'ФИНЛЯНДИЯ — НЕЗАВИСИМА', y: 640, rot: -3, color: '#FFFFFF'},
   {k: 'stamp', from: 134.7, to: 137.7, text: '«ПРАВИТЕЛЬСТВО» ЗАБЫТО', y: 1050, rot: 3, color: C.accent},
   // ── цена ──
@@ -233,16 +233,15 @@ export const MARKERS: Marker[] = [
 ];
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 export const PLATES: Plate[] = [
-  {from: 4.4, to: 7.4, img: 'cross', cap: 'КРАСНАЯ АРМИЯ ПЕРЕХОДИТ ГРАНИЦУ · 1939', rot: -1.3, pos: '50% 50%'},
+  {from: 4.4, to: 7.4, img: 'cross', cap: 'КРАСНАЯ АРМИЯ В ФИНЛЯНДИИ · 1939', rot: -1.3, pos: '50% 68%'},
   {from: 27.5, to: 31.7, img: 'stalin', cap: 'И. В. СТАЛИН · 1939', rot: 1.2, fit: 'contain'},
-  {from: 35.0, to: 39.7, img: 'tanks', cap: 'КОЛОННА СОВЕТСКИХ ТАНКОВ Т-26 · 1939', rot: -1.2, pos: '50% 50%'},
-  {from: 58.8, to: 62.8, img: 'skiers', cap: 'ФИНСКИЕ ЛЫЖНИКИ В МАСКХАЛАТАХ', rot: 1.3, pos: '50% 50%'},
-  {from: 67.2, to: 70.8, img: 'raate', cap: 'РАЗБИТАЯ КОЛОННА · РААТСКАЯ ДОРОГА · 1940', rot: -1.3, pos: '50% 50%'},
-  {from: 72.8, to: 76.7, img: 'league', cap: 'ЛИГА НАЦИЙ · ЖЕНЕВА · ДЕКАБРЬ 1939', rot: 1.2, pos: '50% 50%'},
-  {from: 89.4, to: 94.2, img: 'guns', cap: 'СОВЕТСКАЯ АРТИЛЛЕРИЯ · ФЕВРАЛЬ 1940', rot: -1.2, pos: '50% 50%'},
-  {from: 112.7, to: 116.7, img: 'treaty', cap: 'ПОДПИСАНИЕ МОСКОВСКОГО ДОГОВОРА · 12 МАРТА 1940', rot: 1.3, pos: '50% 50%'},
-  {from: 127.8, to: 131.5, img: 'refugees', cap: 'БЕЖЕНЦЫ ИЗ ФИНСКОЙ КАРЕЛИИ · 1940', rot: -1.2, pos: '50% 50%', shift: 800},
-  {from: 156.0, to: 159.9, img: 'german', cap: 'ГЕРМАНСКИЕ ВОЙСКА У ГРАНИЦЫ СССР · 22 ИЮНЯ 1941', rot: 1.2, pos: '50% 50%'},
+  {from: 35.0, to: 39.7, img: 'tanks', cap: 'СОВЕТСКИЕ ТАНКИ Т-26 · 1939', rot: -1.2, pos: '50% 60%'},
+  {from: 58.8, to: 62.8, img: 'skiers', cap: 'БОЙЦЫ В БЕЛЫХ МАСКХАЛАТАХ · ЗИМА 1939–40', rot: 1.3, pos: '50% 60%'},
+  {from: 67.2, to: 70.8, img: 'raate', cap: 'РАЗБИТАЯ КОЛОННА · РААТСКАЯ ДОРОГА · 1940', rot: -1.3, pos: '50% 55%'},
+  {from: 72.8, to: 76.7, img: 'league', cap: 'АССАМБЛЕЯ ЛИГИ НАЦИЙ · ЖЕНЕВА', rot: 1.2, pos: '50% 50%'},
+  {from: 89.4, to: 94.2, img: 'guns', cap: 'СОВЕТСКАЯ АРТИЛЛЕРИЯ · 1940', rot: -1.2, pos: '50% 50%'},
+  {from: 112.7, to: 116.7, img: 'treaty', cap: 'ПОДПИСАНИЕ МОСКОВСКОГО ДОГОВОРА · 12 МАРТА 1940', rot: 1.3, fit: 'contain'},
+  {from: 156.0, to: 159.9, img: 'german', cap: 'ГЕРМАНСКИЕ ВОЙСКА У ГРАНИЦЫ СССР · 22 ИЮНЯ 1941', rot: 1.2, fit: 'contain'},
 ];
 
 // пока на экране фото-плашка, камера сдвигается: действие карты уходит в свободную полосу под субтитрами (px, плавная огибающая).

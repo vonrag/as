@@ -7,12 +7,39 @@ import numpy as np
 
 src, out = sys.argv[1], sys.argv[2]
 
-CROP = {}   # ручные обрезки (left, top, right, bottom), если на снимке остались кнопки/значки
+CROP = {'league': (34, 0, 0, 0)}   # ручные обрезки (left, top, right, bottom): значок «Google Lens» слева внизу
+# закраска водяного знака архива на ровном фоне: (x0, y0, x1, y1, порог яркости) — тёмные пиксели ниже порога внутри
+# прямоугольника заменяются сглаженным фоном вокруг (только «светлые» источники), плюс лёгкое зерно
+INPAINT = {'skiers': (350, 254, 431, 293, 226)}
 KEYS = ['cross', 'stalin', 'tanks', 'skiers', 'raate', 'league', 'guns', 'treaty', 'refugees', 'german']
 
 def is_frame(line):
     m, s = line.mean(), line.std()
     return 30 <= m <= 56 and s < 3.0
+
+def gblur(arr, sigma):
+    r = int(3 * sigma)
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
+    p = np.pad(arr, ((r, r), (r, r)), mode='edge')
+    tmp = np.apply_along_axis(lambda v: np.convolve(v, k, mode='valid'), 0, p)
+    return np.apply_along_axis(lambda v: np.convolve(v, k, mode='valid'), 1, tmp)
+
+def inpaint(im, box):
+    x0, y0, x1, y1, thr = box
+    a = np.asarray(im).astype(np.float32)
+    g = a.mean(axis=2)
+    mask = np.zeros(g.shape, bool)
+    mask[y0:y1, x0:x1] = g[y0:y1, x0:x1] < thr
+    mask = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
+    mask[:y0, :] = False
+    keep = ((~mask) & (g > thr - 21)).astype(np.float32)
+    den = gblur(keep, 6)
+    out = a.copy()
+    noise = np.random.default_rng(5).normal(0, 2.5, size=g.shape).astype(np.float32)
+    for c in range(3):
+        fill = gblur(a[..., c] * keep, 6) / np.maximum(den, 1e-3) + noise
+        out[..., c] = np.where(mask, fill, a[..., c])
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
 def strip(a):
     g = a.astype(float).mean(axis=2)
@@ -31,6 +58,8 @@ for k in KEYS:
     p = os.path.join(src, k + '.png')
     if not os.path.exists(p): continue
     im = Image.open(p).convert('RGB')
+    if k in INPAINT:
+        im = inpaint(im, INPAINT[k])
     if k in CROP:
         cl, ct, cr, cb = CROP[k]
         im = im.crop((cl, ct, im.width - cr, im.height - cb))

@@ -7,4 +7,4 @@ export const C = {
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // включается вручную после загрузки файлов в public/photos
 export const PORTRAITS: Record<string, boolean> = {};
-export const PHOTOS: Record<string, boolean> = {cross: false, stalin: false, tanks: false, skiers: false, raate: false, league: false, guns: false, treaty: false, refugees: false, german: false};
+export const PHOTOS: Record<string, boolean> = {cross: true, stalin: true, tanks: true, skiers: true, raate: true, league: true, guns: true, treaty: true, german: true};
