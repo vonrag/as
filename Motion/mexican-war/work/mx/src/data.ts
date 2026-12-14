@@ -230,7 +230,7 @@ export const PATHS: Path[] = [
 ];
 // «зона контроля» вдоль маршрута: тонкий светящийся шлейф (в единицах карты), идёт до подписания договора
 export const TRAILS: {from: number; to: number; dur: number; pts: LL[]; w: number}[] = [
-  {from: 83.8, to: 94.0, dur: 8.6, pts: SCOTT, w: 4.6},
+  {from: 83.8, to: 94.0, dur: 8.6, pts: SCOTT, w: 3.8},
 ];
 // кольцо вокруг захваченной столицы; радиус в км
 export const RINGS: {from: number; to: number; at: LL; km: number; color: string}[] = [
