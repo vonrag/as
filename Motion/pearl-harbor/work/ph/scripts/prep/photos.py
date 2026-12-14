@@ -6,6 +6,8 @@ from PIL import Image, ImageFilter
 import numpy as np
 
 src, out = sys.argv[1], sys.argv[2]
+# manual crops (left, top, right, bottom) applied before the frame strip: 'factory' had a Google Lens button in the bottom-left corner
+CROP = {'factory': (66, 0, 0, 0)}
 KEYS = ['arizona', 'yamamoto', 'carrier', 'row', 'enterprise', 'roosevelt', 'nimitz', 'midway', 'factory', 'surrender']
 
 def is_frame(line):
@@ -29,6 +31,9 @@ for k in KEYS:
     p = os.path.join(src, k + '.png')
     if not os.path.exists(p): continue
     im = Image.open(p).convert('RGB')
+    if k in CROP:
+        cl, ct, cr, cb = CROP[k]
+        im = im.crop((cl, ct, im.width - cr, im.height - cb))
     a = np.array(im)
     t, b, l, r = strip(a)
     im = im.crop((l, t, im.width - r, im.height - b))

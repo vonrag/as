@@ -195,6 +195,6 @@ export const PLATES: Plate[] = [
   {from: 90.0, to: 93.3, img: 'roosevelt', cap: 'ROOSEVELT · DECEMBER 8, 1941', rot: 1.2, fit: 'contain'},
   {from: 115.9, to: 119.7, img: 'nimitz', cap: 'ADMIRAL CHESTER NIMITZ', rot: -1.3, fit: 'contain'},
   {from: 125.8, to: 129.9, img: 'midway', cap: 'JAPANESE CARRIER BURNING · MIDWAY', rot: 1.3, pos: '50% 50%'},
-  {from: 134.5, to: 137.0, img: 'factory', cap: 'AMERICAN AIRCRAFT FACTORY · 1944', rot: -1.2, pos: '50% 50%'},
+  {from: 134.5, to: 137.0, img: 'factory', cap: 'AMERICAN AIRCRAFT FACTORY · WWII', rot: -1.2, pos: '50% 50%'},
   {from: 142.4, to: 145.7, img: 'surrender', cap: 'JAPAN SURRENDERS · 2 SEP 1945', rot: 1.2, pos: '50% 55%'},
 ];
