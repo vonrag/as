@@ -187,14 +187,14 @@ export const MARKERS: Marker[] = [
 ];
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number};
 export const PLATES: Plate[] = [
-  {from: 9.6, to: 14.1, img: 'arizona', cap: 'USS ARIZONA · DECEMBER 7, 1941', rot: -1.3},
+  {from: 9.6, to: 14.1, img: 'arizona', cap: 'USS ARIZONA · DECEMBER 7, 1941', rot: -1.3, pos: '50% 45%'},
   {from: 41.6, to: 44.8, img: 'yamamoto', cap: 'ADMIRAL ISOROKU YAMAMOTO', rot: 1.2, fit: 'contain'},
-  {from: 46.9, to: 51.1, img: 'carrier', cap: 'JAPANESE CARRIER FORCE · 1941', rot: -1.2, pos: '50% 50%'},
+  {from: 46.9, to: 51.1, img: 'carrier', cap: 'JAPANESE AIRCRAFT CARRIER', rot: -1.2, fit: 'contain'},
   {from: 61.9, to: 64.7, img: 'row', cap: 'BATTLESHIP ROW UNDER ATTACK', rot: 1.3, pos: '50% 50%'},
-  {from: 75.2, to: 78.7, img: 'enterprise', cap: 'AMERICAN CARRIER AT SEA, 1941', rot: -1.2, pos: '50% 50%'},
-  {from: 90.0, to: 93.3, img: 'roosevelt', cap: 'ROOSEVELT · DECEMBER 8, 1941', rot: 1.2, pos: '50% 30%'},
+  {from: 75.2, to: 78.7, img: 'enterprise', cap: 'AMERICAN CARRIER AT SEA, 1941', rot: -1.2, fit: 'contain'},
+  {from: 90.0, to: 93.3, img: 'roosevelt', cap: 'ROOSEVELT · DECEMBER 8, 1941', rot: 1.2, fit: 'contain'},
   {from: 115.9, to: 119.7, img: 'nimitz', cap: 'ADMIRAL CHESTER NIMITZ', rot: -1.3, fit: 'contain'},
   {from: 125.8, to: 129.9, img: 'midway', cap: 'JAPANESE CARRIER BURNING · MIDWAY', rot: 1.3, pos: '50% 50%'},
   {from: 134.5, to: 137.0, img: 'factory', cap: 'AMERICAN AIRCRAFT FACTORY · 1944', rot: -1.2, pos: '50% 50%'},
-  {from: 142.4, to: 145.7, img: 'surrender', cap: 'JAPAN SURRENDERS · 2 SEP 1945', rot: 1.2, pos: '50% 50%'},
+  {from: 142.4, to: 145.7, img: 'surrender', cap: 'JAPAN SURRENDERS · 2 SEP 1945', rot: 1.2, pos: '50% 55%'},
 ];
