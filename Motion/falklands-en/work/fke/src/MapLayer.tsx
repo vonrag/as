@@ -55,7 +55,7 @@ function lin(tl: [number, number][], t: number) {
   return tl[tl.length - 1][1];
 }
 const BOX = (() => { const [a, b, c, d] = '358.34563535241966 595.4458911173921 101.2290 76.4866'.split(' ').map(Number); return {x: a, y: b, w: c, h: d}; })();
-const BRI = '#B23A32', ARG = '#3F82C4', NEU = '#243456';
+const BRI = '#7E2A28', ARG = '#2A3140', NEU = '#1B2742', FRONT = '#FF8A4C';
 
 export const MapLayer: React.FC = () => {
   const frame = useCurrentFrame();
@@ -83,10 +83,11 @@ export const MapLayer: React.FC = () => {
             <g transform={`translate(${W / 2},900) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
               {GRAT.map((d, i) => <path key={'g' + i} d={d} fill="none" stroke="#3C5A8C" strokeOpacity={0.28} strokeWidth={1 / s} />)}
               {COUNTRIES.map(c => <path key={c.id} d={c.d} fill={fill(c.id)} stroke="#05080F" strokeOpacity={0.8} strokeWidth={(c.id === 'fk' || c.id === 'gs' ? 0.6 : 1.2) / s} strokeLinejoin="round" />)}
+              {COUNTRIES.filter(c => c.id === 'fk' || c.id === 'gs').map(c => <path key={'gl' + c.id} d={c.d} fill="none" stroke={FRONT} strokeWidth={2.4 / s} filter="url(#glow)" opacity={0.9} />)}
               {heldLon > -59.5 && (
                 <g clipPath="url(#clipFk)">
                   <path d={`M${project(-63, -50.4)[0]},${pa[1]} L${pa[0]},${pa[1]} L${pb[0]},${pb[1]} L${project(-63, -53.4)[0]},${pb[1]} Z`} fill={BRI} />
-                  <line x1={pa[0]} y1={pa[1]} x2={pb[0]} y2={pb[1]} stroke="#FF8A4C" strokeWidth={2 / s} />
+                  <line x1={pa[0]} y1={pa[1]} x2={pb[0]} y2={pb[1]} stroke={FRONT} strokeWidth={3 / s} filter="url(#glow)" />
                 </g>
               )}
               <image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} clipPath="url(#clipBig)" style={{mixBlendMode: 'overlay'}} opacity={0.95} preserveAspectRatio="none" />
