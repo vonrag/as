@@ -228,7 +228,7 @@ export const MARKERS: Marker[] = [
   {from: 91.7, to: 95.2, at: CITY.summa, label: 'СУММА', color: WH},
   {from: 106.9, to: 113.6, at: CITY.vyborg, label: 'ВЫБОРГ', color: WH},
   {from: 120.4, to: 124.0, at: CITY.vyborg, label: 'ВЫБОРГ', color: WH},
-  {from: 123.4, to: 128.5, at: CITY.hanko, label: 'ХАНКО · АРЕНДА', color: RED},
+  {from: 123.4, to: 125.8, at: CITY.hanko, label: 'ХАНКО · АРЕНДА', color: RED},
   {from: 153.3, to: 160.0, at: CITY.berlin, label: 'БЕРЛИН', color: GRY},
 ];
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
