@@ -7,11 +7,11 @@ import numpy as np
 
 src, out = sys.argv[1], sys.argv[2]
 
-CROP = {'league': (34, 0, 0, 0)}   # ручные обрезки (left, top, right, bottom): значок «Google Lens» слева внизу
+CROP = {'veracruz': (8, 0, 0, 0), 'chapultepec': (0, 0, 0, 18)}   # ручные обрезки (left, top, right, bottom): чёрная точка курсора слева; счётчик «301» внизу справа
 # закраска водяного знака архива на ровном фоне: (x0, y0, x1, y1, порог яркости) — тёмные пиксели ниже порога внутри
 # прямоугольника заменяются сглаженным фоном вокруг (только «светлые» источники), плюс лёгкое зерно
-INPAINT = {'skiers': (350, 254, 431, 293, 226)}
-KEYS = ['cross', 'stalin', 'tanks', 'skiers', 'raate', 'league', 'guns', 'treaty', 'refugees', 'german']
+INPAINT = {}
+KEYS = ['polk', 'taylor', 'veracruz', 'chapultepec', 'treaty', 'gold', 'wilmot', 'lee', 'grant', 'sumter']
 
 def is_frame(line):
     m, s = line.mean(), line.std()

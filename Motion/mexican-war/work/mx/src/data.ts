@@ -257,15 +257,15 @@ export const MARKERS: Marker[] = [
 ];
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 export const PLATES: Plate[] = [
-  {from: 32.6, to: 36.6, img: 'polk', cap: 'PRESIDENT JAMES K. POLK · 1840s', rot: -1.3, pos: '50% 30%'},
-  {from: 61.8, to: 65.8, img: 'taylor', cap: 'U.S. ARMY UNDER GEN. TAYLOR · 1846–47', rot: 1.2, pos: '50% 50%'},
-  {from: 77.0, to: 81.6, img: 'veracruz', cap: 'LANDING AT VERACRUZ · MARCH 9, 1847', rot: -1.2, pos: '50% 50%'},
-  {from: 87.9, to: 92.0, img: 'chapultepec', cap: 'STORMING OF CHAPULTEPEC · SEPTEMBER 1847', rot: 1.3, pos: '50% 50%'},
+  {from: 32.6, to: 36.6, img: 'polk', cap: 'PRESIDENT JAMES K. POLK · 1840s', rot: -1.3, fit: 'contain'},
+  {from: 61.8, to: 65.8, img: 'taylor', cap: 'GEN. ZACHARY TAYLOR · 1840s', rot: 1.2, fit: 'contain'},
+  {from: 77.0, to: 81.6, img: 'veracruz', cap: 'VERACRUZ · MARCH 1847 · LITHOGRAPH', rot: -1.2, pos: '50% 50%'},
+  {from: 87.9, to: 92.0, img: 'chapultepec', cap: 'CHAPULTEPEC · SEPTEMBER 1847 · LITHOGRAPH', rot: 1.3, pos: '50% 50%'},
   {from: 98.3, to: 101.9, img: 'treaty', cap: 'TREATY OF GUADALUPE HIDALGO · FEB 2, 1848', rot: -1.3, fit: 'contain'},
-  {from: 108.6, to: 112.7, img: 'gold', cap: 'SUTTER’S MILL · CALIFORNIA GOLD · 1848', rot: 1.2, pos: '50% 50%'},
+  {from: 108.6, to: 112.7, img: 'gold', cap: 'SUTTER’S MILL · COLOMA, CALIFORNIA', rot: 1.2, fit: 'contain'},
   {from: 117.7, to: 122.0, img: 'wilmot', cap: 'CONGRESSMAN DAVID WILMOT', rot: -1.2, fit: 'contain'},
-  {from: 131.4, to: 134.9, img: 'lee', cap: 'ROBERT E. LEE · YOUNG OFFICER', rot: 1.3, fit: 'contain'},
-  {from: 135.2, to: 139.2, img: 'grant', cap: 'ULYSSES S. GRANT', rot: -1.2, fit: 'contain'},
+  {from: 131.4, to: 134.9, img: 'lee', cap: 'ROBERT E. LEE · AS A YOUNG OFFICER', rot: 1.3, fit: 'contain'},
+  {from: 135.2, to: 139.2, img: 'grant', cap: 'ULYSSES S. GRANT · LATER PORTRAIT', rot: -1.2, fit: 'contain'},
   {from: 143.3, to: 146.6, img: 'sumter', cap: 'FORT SUMTER · APRIL 1861', rot: 1.2, pos: '50% 50%'},
 ];
 
