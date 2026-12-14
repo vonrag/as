@@ -97,7 +97,7 @@ export function dateAt(t: number) {
   const day = Math.floor(v + 1e-6), dt = new Date(day * 86400000);
   const n = day - START + 1;
   const year = String(dt.getUTCFullYear());
-  if (day > TREATY + 30) return {text: `${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`, year, n, tag: 'CIVIL WAR'};
+  if (day >= D(4, 12, 1861)) return {text: `${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`, year, n, tag: 'CIVIL WAR'};
   if (n < 1) return {text: MONTHS[dt.getUTCMonth()], year, n: 0, tag: ''};
   return {text: `${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}`, year, n, tag: ''};
 }
