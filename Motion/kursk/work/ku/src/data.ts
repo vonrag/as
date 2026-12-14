@@ -123,14 +123,12 @@ export const MARKERS: Marker[] = [
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number};
 export const PLATES: Plate[] = [
   {from: 0.9, to: 3.6, img: 'prep', cap: 'ПЕРЕД ШТУРМОМ · ИЮЛЬ 1943', rot: -1.3},
-  {from: 17.3, to: 20.2, img: 'hitler', cap: 'ГИТЛЕР · 1943', rot: 1.2, pos: '50% 25%'},
   {from: 31.2, to: 36.4, img: 'tiger', cap: 'ТАНК «ТИГР»', rot: -1.2, pos: '50% 50%'},
   {from: 39.9, to: 43.8, img: 'trench', cap: 'ОБОРОНА · ТРАНШЕИ И МИНЫ', rot: 1.3},
   {from: 47.6, to: 52.2, img: 'artillery', cap: 'АРТИЛЛЕРИЯ БЬЁТ ПЕРВОЙ', rot: -1.2, pos: '50% 45%'},
   {from: 55.3, to: 58.9, img: 'model', cap: 'ВАЛЬТЕР МОДЕЛЬ', rot: 1.2, fit: 'contain'},
   {from: 66.0, to: 69.3, img: 'tanks', cap: 'ТАНКИ ВЕРМАХТА · ЮЖНЫЙ УЧАСТОК', rot: -1.3, pos: '50% 50%'},
   {from: 77.0, to: 82.5, img: 'prokhorovka', cap: 'ПРОХОРОВКА · 12 ИЮЛЯ', rot: 1.3, pos: '50% 50%'},
-  {from: 89.8, to: 92.4, img: 'hitler', cap: 'ГИТЛЕР ОСТАНАВЛИВАЕТ ОПЕРАЦИЮ', rot: -1.2, pos: '50% 25%'},
   {from: 115.2, to: 118.9, img: 'orel', cap: 'ОРЁЛ ОСВОБОЖДЁН · АВГУСТ 1943', rot: 1.2, pos: '50% 50%'},
   {from: 122.4, to: 124.7, img: 'kharkov', cap: 'ХАРЬКОВ · 23 АВГУСТА', rot: -1.3, pos: '50% 100%'},
 ];
