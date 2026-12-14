@@ -132,5 +132,5 @@ export const PLATES: Plate[] = [
   {from: 77.0, to: 82.5, img: 'prokhorovka', cap: 'ПРОХОРОВКА · 12 ИЮЛЯ', rot: 1.3, pos: '50% 50%'},
   {from: 89.8, to: 92.4, img: 'hitler', cap: 'ГИТЛЕР ОСТАНАВЛИВАЕТ ОПЕРАЦИЮ', rot: -1.2, pos: '50% 25%'},
   {from: 115.2, to: 118.9, img: 'orel', cap: 'ОРЁЛ ОСВОБОЖДЁН · АВГУСТ 1943', rot: 1.2, pos: '50% 50%'},
-  {from: 122.4, to: 124.7, img: 'kharkov', cap: 'ХАРЬКОВ · 23 АВГУСТА', rot: -1.3, pos: '50% 50%'},
+  {from: 122.4, to: 124.7, img: 'kharkov', cap: 'ХАРЬКОВ · 23 АВГУСТА', rot: -1.3, pos: '50% 100%'},
 ];
