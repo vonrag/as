@@ -132,6 +132,20 @@ export const Finale: React.FC = () => {
   );
 };
 
+// значок канала в конце ролика (оригинал из channel-icon.png, круглая маска)
+export const ChannelBadge: React.FC = () => {
+  const {t, f, fps} = useT();
+  const T0 = 167.4;
+  if (t < T0) return null;
+  const k = pop(f, fps, T0);
+  const D = 300;
+  return (
+    <div style={{position: 'absolute', top: 905, left: 40, right: 100, display: 'flex', justifyContent: 'center'}}>
+      <Img src={staticFile('channel-icon.png')} style={{width: D, height: D, borderRadius: D / 2, boxShadow: '0 14px 60px rgba(0,0,0,.6), 0 0 90px rgba(183,64,64,.45)', transform: `scale(${0.5 + 0.5 * k})`, opacity: Math.min(1, k * 1.5)}} />
+    </div>
+  );
+};
+
 export const Plates: React.FC = () => {
   const {t, f, fps} = useT();
   const p = PLATES.find(x => t >= x.from && t < x.to);
