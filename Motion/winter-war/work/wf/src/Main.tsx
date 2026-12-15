@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Audio, AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import {C} from './theme';
 import {MapLayer} from './MapLayer';
-import {Pill, Subtitles, Callouts, Finale, Plates, Snow, ChannelBadge} from './Overlays';
+import {Pill, Subtitles, Callouts, Finale, Plates, Snow, ChannelBadge, SubscribeCta} from './Overlays';
 
 export const Main: React.FC = () => {
   const [h] = useState(() => delayRender('font'));
@@ -22,6 +22,7 @@ export const Main: React.FC = () => {
       <Callouts />
       <Finale />
       <ChannelBadge />
+      <SubscribeCta />
       <Pill />
       <Subtitles />
     </AbsoluteFill>

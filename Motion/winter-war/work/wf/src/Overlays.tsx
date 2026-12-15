@@ -146,6 +146,21 @@ export const ChannelBadge: React.FC = () => {
   );
 };
 
+// призыв подписаться — под значком канала, после последнего слова диктора
+export const SubscribeCta: React.FC = () => {
+  const {t, f, fps} = useT();
+  const T0 = 167.95;
+  if (t < T0) return null;
+  const k = pop(f, fps, T0);
+  return (
+    <div style={{position: 'absolute', top: 1265, left: 40, right: 100, textAlign: 'center', fontFamily: FONT, fontWeight: 900, textTransform: 'uppercase', lineHeight: 1.12, textShadow: '0 4px 22px rgba(0,0,0,.95), 0 0 4px #000', opacity: Math.min(1, k * 1.5), transform: `translateY(${(1 - Math.min(1, k)) * 30}px)`}}>
+      <div style={{fontSize: 70, color: C.accent}}>Подписывайся,</div>
+      <div style={{fontSize: 50, color: '#fff'}}>чтобы не пропустить</div>
+      <div style={{fontSize: 50, color: '#fff'}}>следующий выпуск</div>
+    </div>
+  );
+};
+
 export const Plates: React.FC = () => {
   const {t, f, fps} = useT();
   const p = PLATES.find(x => t >= x.from && t < x.to);
