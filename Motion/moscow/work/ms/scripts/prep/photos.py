@@ -7,11 +7,12 @@ import numpy as np
 
 src, out = sys.argv[1], sys.argv[2]
 
-CROP = {}   # ручные обрезки (left, top, right, bottom) в пикселях исходника, если на снимке есть значки/подписи
+# обрезки (left, top, right, bottom) в пикселях исходника: значок «Google Lens» и метки размера у скриншотов из поиска
+CROP = {'germans': (0, 0, 0, 62), 'typhoon': (0, 0, 0, 60), 'winter': (10, 0, 12, 22), 'skiers': (20, 0, 26, 16), 'klin': (24, 0, 0, 0)}
 # закраска водяного знака архива на ровном фоне: (x0, y0, x1, y1, порог яркости) — тёмные пиксели ниже порога внутри
 # прямоугольника заменяются сглаженным фоном вокруг (только «светлые» источники), плюс лёгкое зерно
 INPAINT = {}
-KEYS = ['germans', 'typhoon', 'vyazma', 'mud', 'zhukov', 'hedgehogs', 'parade', 'winter', 'siberia', 'klin']
+KEYS = ['germans', 'typhoon', 'vyazma', 'mud', 'zhukov', 'hedgehogs', 'parade', 'winter', 'skiers', 'klin']
 
 def is_frame(line):
     m, s = line.mean(), line.std()
