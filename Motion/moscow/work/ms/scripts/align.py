@@ -1,6 +1,8 @@
 import json,re,difflib,sys
 sc='/tmp/claude-0/s/165051780729/scratchpad/'
-S=json.load(open('src/words.json')); A=json.load(open(sc+'asr_wf.json'))
+T=open('../../voice-text.txt',encoding='utf-8').read()
+S=[{'w':w} for w in T.split() if re.search(r'[A-Za-zА-Яа-яЁё0-9]',w)]   # тире отдельно не озвучиваются
+A=json.load(open(sc+'asr_ms.json'))
 norm=lambda w:re.sub(r'[^0-9a-zа-яё]','',w.lower().replace('ё','е'))
 a=[norm(x['w']) for x in S]; b=[norm(x['w']) for x in A]
 sm=difflib.SequenceMatcher(None,a,b,autojunk=False)
@@ -34,11 +36,7 @@ for i in range(len(out)-1):
     g=out[i+1]['s']-out[i]['e']
     if 0<g<0.25: out[i]['e']=out[i+1]['s']
 
-# ── ручные поправки по огибающей звука (индекс слова → начало/конец), если ASR слил слова через паузу ──
-FIX={}
-for i,x in enumerate(out):
-    if x['w']=='километра.': FIX[i-2]=(25.78,26.25); FIX[i-1]=(26.25,26.55); FIX[i]=(26.55,27.1)
-    if x['w']=='Сталин' and 26<x['s']<29: FIX[i]=(27.45,28.1)
+FIX={}   # ручные поправки по огибающей звука (индекс слова → (начало, конец)), если ASR слил слова через паузу
 for i,(a0,a1) in FIX.items(): out[i]['s']=a0; out[i]['e']=a1
 json.dump(out,open('src/audio-words.json','w'),ensure_ascii=False)
 print('конец речи',out[-1]['e'])
