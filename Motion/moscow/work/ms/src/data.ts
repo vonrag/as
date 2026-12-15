@@ -119,8 +119,8 @@ export const FIN_T = Math.min(Q_T - 4.6, tw('Девятнадцатого дек
 export const BTN1_T = Math.min(Q_T - 3.4, FIN_T + 1.0);
 export const BTN2_T = Math.min(Q_T - 2.2, FIN_T + 2.0);
 // значок канала и призыв подписаться
-export const BADGE_T = LAST_E - 0.4;
-export const CTA_T = LAST_E + 0.15;
+export const BADGE_T = tw('Подписывайся') - 0.3;   // значок канала — перед призывом диктора
+export const CTA_T = tw('Подписывайся') - 0.1;
 // на момент «флешфорварда» в хуке
 export const FLASH = {from: tw('Но через пять'), to: T_RW - 0.2};
 export const MAXLINE_T = tw('Пятого декабря') + 1.0;   // с этого момента показывается линия максимального продвижения

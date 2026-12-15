@@ -50,6 +50,7 @@ export const Subtitles: React.FC = () => {
   let gi = -1;
   for (let i = WORDS.length - 1; i >= 0; i--) { if (t >= WORDS[i].s) { gi = i; break; } }
   if (gi < 0 || t >= WORDS[gi].e + 0.25) return null;
+  if (t >= CTA_T) return null;   // призыв подписаться показан крупным текстом под значком канала — субтитры не нужны
   const [ci, wi] = CHUNK_OF[gi];
   const ch = CHUNKS[ci];
   return (
@@ -146,7 +147,7 @@ export const ChannelBadge: React.FC = () => {
   );
 };
 
-// призыв подписаться — под значком канала, после последнего слова диктора
+// призыв подписаться — под значком канала; появляется вместе со словом «Подписывайся» в голосе (субтитры в это время скрыты)
 export const SubscribeCta: React.FC = () => {
   const {t, f, fps} = useT();
   const T0 = CTA_T;

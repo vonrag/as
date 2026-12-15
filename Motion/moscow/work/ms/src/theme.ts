@@ -1,6 +1,6 @@
 import words from './audio-words.json';
 const LAST = (words as {e: number}[])[words.length - 1].e;
-export const W = 1080, H = 1920, FPS = 30, DUR = Math.ceil((LAST + 3.5) * 10) / 10;   // после последнего слова — значок канала и призыв подписаться
+export const W = 1080, H = 1920, FPS = 30, DUR = Math.ceil((LAST + 2.2) * 10) / 10;   // призыв подписаться озвучен диктором в конце; после него — ещё ~2 с с значком канала
 export const C = {
   bg: '#0B1220', slate: '#2C4068', north: '#2F63C4', south: '#D2382E', southCut: '#7C2A27',
   other: '#18274A', neutral: '#2B3A5E', accent: '#FFC531', ink: '#FFFFFF', fire: '#FF6A1A',
