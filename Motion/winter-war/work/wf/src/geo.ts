@@ -20,6 +20,13 @@ export const ptsD = (pts: number[][], close = true) => 'M' + pts.map(p => { cons
 // ── страны (современные границы Natural Earth 10m) ──
 const G = geodata as any;
 export const COUNTRY_D: Record<string, string> = {};
+// Калининградская область в 1939–41 — Восточная Пруссия (Германия): выносим из RU в отдельную «страну» KGD
+{
+  const ru = G.countries.RU as number[][][][];
+  const isKgd = (poly: number[][][]) => { const r = poly[0]; const cx = r.reduce((a, q) => a + q[0], 0) / r.length, cy = r.reduce((a, q) => a + q[1], 0) / r.length; return cx < 24 && cy < 56 && cy > 53.5; };
+  G.countries.KGD = ru.filter(isKgd);
+  G.countries.RU = ru.filter(x => !isKgd(x));
+}
 Object.keys(G.countries).forEach(k => { COUNTRY_D[k] = polysD(G.countries[k]); });
 
 // ── озёра и реки: отсев по размеру и по видимой области делается в MapLayer ──

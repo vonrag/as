@@ -77,7 +77,7 @@ const colorOf = (id: string, t: number): string => {
   if (id === 'RU' || id === 'BY' || id === 'UA') return C.sov;
   if (id === 'FI') return C.fin;
   if (id === 'EE' || id === 'LV' || id === 'LT') return lerpHex(C.neu, C.sov, sstep(t, BALT_T, BALT_T + 1.8));
-  if (id === 'DE' || id === 'PL' || id === 'CZ' || id === 'AT' || id === 'DK' || id === 'NO') return lerpHex(C.neu, C.fin, sstep(t, GER_T, GER_T + 1.8));
+  if (id === 'DE' || id === 'KGD' || id === 'PL' || id === 'CZ' || id === 'AT' || id === 'DK' || id === 'NO') return lerpHex(C.neu, C.fin, sstep(t, GER_T, GER_T + 1.8));
   return C.neu;
 };
 const REDS = ['BY', 'UA', 'RU'];
