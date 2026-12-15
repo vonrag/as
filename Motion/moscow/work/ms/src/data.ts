@@ -229,7 +229,7 @@ export const MARKERS: Marker[] = [
   {from: tw('шестнадцатого') + 0.1, to: tw('Немцев отбрасывают') + 0.4, at: CITY.tula, label: 'ТУЛА · 16 ДЕК', color: WH},
 ];
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
-export const PLATES: Plate[] = [
+const PLATES_RAW: Plate[] = [
   {from: tw('Немецкая') - 0.1, to: tw('Немецкая') + 3.6, img: 'germans', cap: 'НЕМЕЦКИЕ ВОЙСКА ПОД МОСКВОЙ · ОСЕНЬ 1941', rot: -1.3, pos: '50% 55%'},
   {from: tw('Тайфун') - 0.3, to: tw('Тайфун') + 3.5, img: 'typhoon', cap: 'ОПЕРАЦИЯ «ТАЙФУН» · ОКТЯБРЬ 1941', rot: 1.2, pos: '50% 55%'},
   {from: tw('В котлах') + 0.4, to: tw('В котлах') + 4.4, img: 'vyazma', cap: 'ПЛЕННЫЕ КРАСНОАРМЕЙЦЫ · ОСЕНЬ 1941', rot: -1.2, pos: '50% 55%'},
@@ -241,6 +241,8 @@ export const PLATES: Plate[] = [
   {from: tw('Сталин снимает') - 0.1, to: tw('Сталин снимает') + 3.8, img: 'siberia', cap: 'СИБИРСКИЕ БОЙЦЫ ЕДУТ К МОСКВЕ · ОСЕНЬ 1941', rot: -1.3, pos: '50% 60%'},
   {from: tw('Двенадцатого') + 0.1, to: tw('Двенадцатого') + 3.9, img: 'klin', cap: 'ОСВОБОЖДЁННЫЙ КЛИН · ДЕКАБРЬ 1941', rot: 1.2, pos: '50% 55%'},
 ];
+// плашки не накладываются друг на друга: предыдущая уходит за 0,15 с до следующей
+export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
 
 // выноски, которые по времени и месту пересекаются с фото-плашкой (y 440–980), уезжают под плашку
 const CALL_H = (c: Call) => (c.k === 'counter' ? 260 : c.k === 'stamp' ? 180 : 170);
