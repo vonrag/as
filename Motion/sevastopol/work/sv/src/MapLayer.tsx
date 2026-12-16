@@ -2,7 +2,7 @@ import {oldT, oldTSmooth} from './warp';
 import React, {createContext, useEffect, useState} from 'react';
 import {interpolate, Easing, useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender} from 'remotion';
 import {
-  project, MAP_W, MAP_H, LAND_D, LAKES, RIVERS, BOX_OV, BOX_CR, BOX_SEV, ENEMY_PH, KM_PER_UNIT,
+  project, MAP_W, MAP_H, LAND_D, NEUTRAL_D, LAKES, RIVERS, BOX_OV, BOX_CR, BOX_SEV, ENEMY_PH, KM_PER_UNIT,
 } from './geo';
 import type {BB} from './geo';
 import {CAM, plateShift, PATHS, RINGS, POLYS, MARKERS, FRONT_TL, LABELS} from './data';
@@ -141,6 +141,7 @@ export const MapLayer: React.FC = () => {
           <g mask="url(#landM)">
             <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
               <rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.sov} />
+              <path d={NEUTRAL_D} fill={C.neu} />
               {lib > 0.01 && <path d={RING0} fill={C.sovHot} opacity={0.55 * lib} />}
               <path d={enemyD} fill={C.fin} />
             </g>

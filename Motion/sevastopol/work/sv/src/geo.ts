@@ -19,6 +19,8 @@ export const ptsD = (pts: number[][], close = true) => 'M' + pts.map(p => { cons
 // ── суша (Natural Earth 10m; в рамках Крыма и Севастополя — маски по рельефу) ──
 const G = geodata as any;
 export const LAND_D = polysD(G.countries.L);
+// страны вне СССР (Румыния, Болгария, Турция, Греция) — нейтральный цвет
+export const NEUTRAL_D = polysD(G.countries.N);
 
 export type BB = [number, number, number, number];
 const bboxOf = (ring: number[][]): BB => {

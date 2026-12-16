@@ -54,6 +54,12 @@ L=json.load(open('/tmp/claude-0/s/165051780729/scratchpad/ne10_land.geojson'))
 countries={'L':[]}
 for f in L['features']:
     countries['L'].extend(conv_polys(f['geometry']))
+C=json.load(open('ne_10m_admin_0_countries.geojson'))
+SOV={'RUS','UKR','MDA','GEO','BLR','ARM','AZE'}
+countries['N']=[]
+for f in C['features']:
+    if f['properties']['ADM0_A3'] not in SOV: countries['N'].extend(conv_polys(f['geometry']))
+print('non-USSR',len(countries['N']))
 print('land',len(countries['L']),sum(len(r) for p in countries['L'] for r in p))
 lakes=[]
 seen=set()
