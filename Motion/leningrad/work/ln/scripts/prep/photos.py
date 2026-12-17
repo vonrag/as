@@ -8,12 +8,11 @@ import numpy as np
 src, out = sys.argv[1], sys.argv[2]
 
 # обрезки (left, top, right, bottom) в пикселях исходника: значок «Google Lens» и метки размера у скриншотов из поиска
-CROP = {'ruins': (0, 0, 0, 125), 'perekop': (168, 0, 0, 0), 'tolbukhin': (20, 0, 0, 0), 'crimea': (0, 0, 0, 145), 'sapun': (0, 0, 0, 140),
-        'banner': (0, 0, 0, 72), 'liberated': (168, 0, 0, 0), 'khersones': (92, 15, 92, 576), 'pows': (168, 0, 0, 0)}   # khersones: только машина, без тела на земле
+CROP = {'water': (0, 8, 0, 0), 'balloons': (0, 6, 0, 0), 'salute': (0, 8, 0, 0), 'ice': (0, 0, 0, 4), 'bread': (4, 4, 4, 4)}
 # закраска водяного знака архива на ровном фоне: (x0, y0, x1, y1, порог яркости) — тёмные пиксели ниже порога внутри
 # прямоугольника заменяются сглаженным фоном вокруг (только «светлые» источники), плюс лёгкое зерно
 INPAINT = {}
-KEYS = ['ruins', 'perekop', 'tolbukhin', 'crimea', 'sapun', 'banner', 'liberated', 'khersones', 'pows']
+KEYS = ['water', 'balloons', 'bread', 'sledges', 'ice', 'factory', 'symphony', 'meeting', 'salute']
 
 def is_frame(line):
     m, s = line.mean(), line.std()
