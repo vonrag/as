@@ -122,9 +122,9 @@ export const MapLayer: React.FC = () => {
         <svg width={W} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           <defs>
             {/* суша: Natural Earth 10m */}
-            <mask id="landM" maskUnits="userSpaceOnUse" x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000}>
-              <path d={LAND_D} fill="#fff" transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`} />
-            </mask>
+            <clipPath id="landC" clipPathUnits="userSpaceOnUse">
+              <path d={LAND_D} transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`} />
+            </clipPath>
             <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.bg} stopOpacity="1" /><stop offset="1" stopColor={C.bg} stopOpacity="0" /></linearGradient>
             <linearGradient id="fadeBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.bg} stopOpacity="0" /><stop offset="1" stopColor={C.bg} stopOpacity="1" /></linearGradient>
           </defs>
@@ -132,7 +132,7 @@ export const MapLayer: React.FC = () => {
             {/* фон */}
             <rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.sea} />
           </g>
-          <g mask="url(#landM)">
+          <g clipPath="url(#landC)">
             <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
               <rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.sov} />
               <path d={NEUTRAL_D} fill={C.fin} />
@@ -145,7 +145,7 @@ export const MapLayer: React.FC = () => {
             <image href={staticFile('relief.jpg')} x={BOX_OV.x} y={BOX_OV.y} width={BOX_OV.w} height={BOX_OV.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={0.97} />
             {detLad > 0.01 && <image href={staticFile('relief_lad.jpg')} x={BOX_LAD.x} y={BOX_LAD.y} width={BOX_LAD.w} height={BOX_LAD.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={detLad} />}
           </g>
-          <g mask="url(#landM)">
+          <g clipPath="url(#landC)">
             <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
               {/* фронт: свечение по границе немецкой и финской территории (только по суше) */}
               <g fill="none" strokeLinejoin="round" strokeLinecap="round" opacity={glowK}>
