@@ -1,4 +1,4 @@
-export const W = 1080, H = 1920, FPS = 30, DUR = 131.6;
+export const W = 1080, H = 1920, FPS = 30, DUR = 141.6;
 export const C = {
   bg: '#0B1220', slate: '#2C4068', north: '#2F63C4', south: '#D2382E', southCut: '#7C2A27',
   other: '#18274A', neutral: '#2B3A5E', accent: '#FFC531', ink: '#FFFFFF', fire: '#FF6A1A',
