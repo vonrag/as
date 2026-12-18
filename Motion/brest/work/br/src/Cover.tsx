@@ -16,7 +16,7 @@ export const Cover: React.FC = () => {
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,12,22,.92) 0%, rgba(8,12,22,.55) 26%, rgba(8,12,22,0) 46%, rgba(8,12,22,0) 66%, rgba(8,12,22,.9) 90%, rgba(8,12,22,1) 100%)'}} />
       <div style={{position: 'absolute', top: 235, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 80, color: '#fff', textShadow: shadow, letterSpacing: 1, whiteSpace: 'nowrap', lineHeight: 1.05}}>ВЗЯТЬ ЗА 8 ЧАСОВ.</div>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 92, color: C.accent, textShadow: shadow, lineHeight: 1.0, letterSpacing: 1, whiteSpace: 'nowrap', marginTop: 8}}>ДЕРЖАЛАСЬ МЕСЯЦ.</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 78, color: C.accent, textShadow: shadow, lineHeight: 1.0, letterSpacing: 1, whiteSpace: 'nowrap', marginTop: 8}}>ДЕРЖАЛАСЬ МЕСЯЦ.</div>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#fff', textShadow: shadow, lineHeight: 1.05, letterSpacing: 2, whiteSpace: 'nowrap', marginTop: 34}}>БРЕСТСКАЯ КРЕПОСТЬ</div>
         <div style={{display: 'inline-block', marginTop: 24, background: C.sov, borderRadius: 60, padding: '12px 48px', fontFamily: FONT, fontWeight: 900, fontSize: 56, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)'}}>1941</div>
       </div>
