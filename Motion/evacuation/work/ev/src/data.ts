@@ -222,7 +222,7 @@ export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; im
 const PLATES_RAW: Plate[] = [
   {from: tw('эшелоны'), to: tw('Как Советский') - 0.15, img: 'train', cap: 'ЭШЕЛОН СО СТАНКАМИ · 1941', rot: -1.3},
   {from: tw('Станки снимают'), to: tw('полтора миллиона') - 0.15, img: 'loading', cap: 'ПОГРУЗКА СТАНКОВ В ЭШЕЛОН', rot: 1.2, fit: 'contain'},
-  {from: tw('Станки ставят'), to: tw('Зима') - 0.15, img: 'shop', cap: 'ЦЕХ ЭВАКУИРОВАННОГО ЗАВОДА', rot: -1.2},
+  {from: tw('Станки ставят'), to: tw('смены') - 0.15, img: 'shop', cap: 'ЦЕХ ЭВАКУИРОВАННОГО ЗАВОДА', rot: -1.2},
   {from: tw('У станков'), to: tw('На Магнитке') - 0.15, img: 'teens', cap: 'ПОДРОСТКИ НА ЗАВОДЕ', rot: 1.3},
   {from: tw('На Магнитке') + 0.4, to: tw('И получается') - 0.15, img: 'magnitka', cap: 'МАГНИТОГОРСКИЙ КОМБИНАТ', rot: -1.2},
   {from: tw('тридцатьчетверки'), to: tw('А в Куйбышеве') - 0.15, img: 'tanks', cap: 'СБОРКА Т-34', rot: 1.2},
