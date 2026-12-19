@@ -110,9 +110,8 @@ export const LABELS: {t: string; at: LL; z: [number, number]; sz?: number}[] = [
   {t: 'США', at: [-90, 39], z: [0.9, 4], sz: 22}, {t: 'США', at: [262, 39], z: [0.9, 4], sz: 22},
   {t: 'ГЕРМАНИЯ', at: [10.5, 51], z: [1.5, 5], sz: 13}, {t: 'ЯПОНИЯ', at: [138.5, 36.3], z: [1.5, 6], sz: 14},
   {t: 'ИРАН', at: [55, 32.5], z: [2, 16], sz: 16}, {t: 'АФРИКА', at: [20, 5], z: [0.9, 5], sz: 22},
-  {t: 'АЛЯСКА', at: [208, 66.5], z: [2, 6], sz: 16}, {t: 'СИБИРЬ', at: [105, 63], z: [1.5, 5], sz: 20},
+  {t: 'АЛЯСКА', at: [208, 66.5], z: [2, 6], sz: 16},
   {t: 'КАСПИЙ', at: [51, 41.8], z: [3, 16], sz: 14}, {t: 'БАРЕНЦЕВО МОРЕ', at: [41, 73.2], z: [3, 8], sz: 14},
-  {t: 'НОРВЕГИЯ', at: [13, 65], z: [3, 8], sz: 12},
 ];
 
 export type Call =
@@ -210,11 +209,9 @@ export type Marker = {from: number; to: number; at: [number, number]; label: str
 const WH = '#FFFFFF';
 const c = CITY;
 export const MARKERS: Marker[] = [
-  {from: tw('Америки') - 0.1, to: tw('Март') - 0.2, at: c.washington, label: 'США', color: ALLYC, side: 'right'},
-  {from: tw('Британии') - 0.1, to: tw('Март') - 0.2, at: c.liverpool, label: 'БРИТАНИЯ', color: ALLYC, side: 'left'},
+  {from: tw('Америки') - 0.1, to: tw('Осенью') + 0.3, at: c.washington, label: 'ВАШИНГТОН', color: ALLYC, side: 'right'},
+  {from: tw('Британии') - 0.1, to: tw('Осенью') + 0.3, at: c.liverpool, label: 'БРИТАНИЯ', color: ALLYC, side: 'right'},
   {from: tw('Советский Союз') - 0.1, to: tw('Март') - 0.2, at: c.moscow, label: 'СССР', color: WH, side: 'right'},
-  {from: tw('США') - 0.1, to: tw('Осенью') + 0.3, at: c.washington, label: 'ВАШИНГТОН', color: ALLYC, side: 'right'},
-  {from: tw('союзникам') - 0.1, to: tw('Осенью') + 0.3, at: c.liverpool, label: 'БРИТАНИЯ', color: ALLYC, side: 'right'},
   {from: tw('Осенью') + 0.6, to: tw('Первый') + 0.3, at: c.moscow, label: 'МОСКВА', color: WH, side: 'right'},
   {from: tw('Британии', 1) - 0.1, to: tw('Второй'), at: c.lochewe, label: 'БРИТАНИЯ', color: ALLYC, side: 'right'},
   {from: tw('Исландии') - 0.1, to: tw('Второй'), at: c.reykjavik, label: 'ИСЛАНДИЯ', color: ALLYC, side: 'right'},

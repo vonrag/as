@@ -176,11 +176,6 @@ export const MapLayer: React.FC = () => {
               {RIVERS.map((r, i) => (z > 60 || r.diag * s < riverMin || !inView(r.bb)) ? null : <path key={'rv' + i} d={r.d} />)}
             </g>
             
-            {/* подписи */}
-            {LABELS.map((l, i) => { const a = labelA(l); if (a < 0.02) return null; const [x, y] = project(l.at[0], l.at[1]); return (
-              <text key={'l' + i} transform={`translate(${x},${y}) scale(${1 / s})`} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={l.sz || 22} letterSpacing={3}
-                fill="#C9D4EE" fillOpacity={0.62 * a} stroke="#05080F" strokeOpacity={0.7 * a} strokeWidth={4} paintOrder="stroke">{l.t}</text>); })}
-
             {/* зоны (обмен) */}
             {POLYS.map((p, i) => {
               if (t < p.from || t > p.to + 0.5) return null;
@@ -219,32 +214,24 @@ export const MapLayer: React.FC = () => {
               const [x, y] = project(r.at[0], r.at[1]);
               const rr = r.km / KM_PER_UNIT(r.at[1]);
               const grow = Easing.out(Easing.cubic)(Math.min(1, (t - r.from) / 0.9));
-              const o = Math.min(1, (r.to + 0.6 - t) / 0.6), pulse = 0.78 + 0.22 * Math.sin(t * 5 + i * 2);
+              const o = Math.min(1, (r.to + 0.6 - t) / 0.6), pulse = 0.9;   // без пульсации
               return (<g key={'ri' + i} opacity={o}>
                 <circle cx={x} cy={y} r={rr * grow} fill={r.color} fillOpacity={0.1} />
                 <circle cx={x} cy={y} r={rr * grow} fill="none" stroke={r.color} strokeWidth={sw(3.5)} strokeDasharray={`${sw(14)} ${sw(9)}`} opacity={pulse} />
               </g>);
             })}
-            {/* метки */}
+            {/* метки: точка + одна волна кольца при появлении (подпись — в HTML ниже, без мерцания при зуме) */}
             {MARKERS.map((m, i) => {
               if (t < m.from || t > m.to) return null;
               const [x, y] = project(m.at[0], m.at[1]);
               const a = Easing.out(Easing.cubic)(Math.min(1, (t - m.from) / 0.5)) * Math.min(1, (m.to - t) / 0.5);
-              const ph = ((t - m.from) * 0.8) % 1; // кольцо: плавно нарастает и гаснет, без резкого сброса
-              const ringA = Math.min(1, ph * 6) * (1 - ph) * 0.8;
+              const ph = Math.min(1, (t - m.from) * 0.8);
+              const ringA = ph < 1 ? Math.min(1, ph * 6) * (1 - ph) * 0.8 : 0;
               const col = m.color || '#FFFFFF';
-              const hw = m.label.length * 9.8 + 18;
-              const dx = m.side === 'right' ? hw : m.side === 'left' ? -hw : 0;
               return (
                 <g key={i} opacity={a} transform={`translate(${x},${y})`}>
-                  <circle r={(10 + ph * 34) / s} fill="none" stroke={col} strokeWidth={3 / s} opacity={ringA} />
+                  {ringA > 0 && <circle r={(10 + ph * 34) / s} fill="none" stroke={col} strokeWidth={3 / s} opacity={ringA} />}
                   <circle r={7 / s} fill={col} stroke={C.bg} strokeWidth={2 / s} />
-                  <g transform={`translate(0,${-26 / s}) scale(${1 / s})`}>
-                    <g transform={`translate(${dx},0)`}>
-                      <rect x={-hw} y={-30} width={hw * 2} height={38} rx={8} fill="#05080F" opacity={0.92} />
-                      <text x={0} y={-3} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={24} fill="#fff">{m.label}</text>
-                    </g>
-                  </g>
                 </g>
               );
             })}
@@ -255,6 +242,22 @@ export const MapLayer: React.FC = () => {
             <rect x={-3000} y={MAP_H - 110 / s} width={MAP_W + 6000} height={110 / s} fill="url(#fadeBot)" />
           </g>
         </svg>
+        {/* подписи на карте и у меток — обычный текст постоянного размера (не масштабируется вместе с картой — не мерцает) */}
+        {LABELS.map((l, i) => {
+          const [x, y] = project(l.at[0], l.at[1]); const X = W / 2 + (x - cam.cx) * s, Y = CY + (y - cam.cy) * s;
+          if (X < -300 || X > W + 300 || Y < -100 || Y > 2020) return null;
+          return <div key={'l' + i} style={{position: 'absolute', left: X, top: Y, transform: 'translate(-50%, -50%)', fontFamily: FONT, fontWeight: 800, fontSize: Math.max(16, l.sz || 22), letterSpacing: 3,
+            color: 'rgba(201,212,238,.62)', textShadow: '0 0 4px #05080F, 0 0 2px #05080F', whiteSpace: 'nowrap', pointerEvents: 'none'}}>{l.t}</div>;
+        })}
+        {MARKERS.map((m, i) => {
+          if (t < m.from || t > m.to) return null;
+          const [x, y] = project(m.at[0], m.at[1]); const X = W / 2 + (x - cam.cx) * s, Y = CY + (y - cam.cy) * s;
+          const a = Easing.out(Easing.cubic)(Math.min(1, (t - m.from) / 0.5)) * Math.min(1, (m.to - t) / 0.5);
+          const hw = m.label.length * 9.8 + 18;
+          const dx = m.side === 'right' ? hw : m.side === 'left' ? -hw : 0;
+          return <div key={'m' + i} style={{position: 'absolute', left: X + dx, top: Y - 56, transform: 'translateX(-50%)', height: 38, lineHeight: '38px', padding: '0 14px', borderRadius: 8,
+            background: 'rgba(5,8,15,.92)', fontFamily: FONT, fontWeight: 800, fontSize: 24, color: '#fff', whiteSpace: 'nowrap', opacity: a, pointerEvents: 'none'}}>{m.label}</div>;
+        })}
       </div>
     </Cam.Provider>
   );
