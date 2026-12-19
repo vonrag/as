@@ -1,8 +1,8 @@
-# светотень (overlay) для карты «Эвакуация»: ov — вся карта (z5), ur — Урал (z7, слой детализации)
+# светотень (overlay) для карты «Ленд-лиз»: ov — весь мир (z4, тайлы по x по кругу), ir — Иран и Кавказ (z6, слой детализации)
 import math, json, sys, os, numpy as np
 from PIL import Image, ImageFilter
-from evgeo import *
-D=os.environ.get('EVDATA','/tmp/claude-0/s/165051780729/scratchpad/evdata')
+from llgeo import *
+D=os.environ.get('LLDATA','/tmp/claude-0/s/165051780729/scratchpad/lldata')
 OUT=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../public'))
 def load_mosaic(dirn,z,lon0,lon1,lat0,lat1):
     x0,y1=tile_xy(lon0,lat0,z); x1,y0=tile_xy(lon1,lat1,z)
@@ -10,7 +10,7 @@ def load_mosaic(dirn,z,lon0,lon1,lat0,lat1):
     mos=np.zeros(((Y1-Y0+1)*256,(X1-X0+1)*256),dtype=np.float32)
     for x in range(X0,X1+1):
         for y in range(Y0,Y1+1):
-            a=np.array(Image.open(f'{dirn}/t_{x}_{y}.png').convert('RGB'),dtype=np.float32)
+            a=np.array(Image.open(f'{dirn}/t_{x%(2**z)}_{y}.png').convert('RGB'),dtype=np.float32)
             mos[(y-Y0)*256:(y-Y0+1)*256,(x-X0)*256:(x-X0+1)*256]=a[...,0]*256+a[...,1]+a[...,2]/256-32768
     return mos,X0,Y0
 def sample(name,z,box,R,lonr,latr):
@@ -70,12 +70,12 @@ def detail(F,G,out,fe):
     d=np.clip(0.5+(F-Gi)*ramp,0,1)
     Image.fromarray((d*255).astype(np.uint8),'L').save(out,quality=88); print(out,(OW,OH))
 boxes={}
-lo0,lo1,la0,la1,z=RBOX['ov']; BOV=(0,0,MAP_W,MAP_H); ROV=2.5
+lo0,lo1,la0,la1,z=RBOX['ov']; BOV=(0,0,MAP_W,MAP_H); ROV=4
 Eo=sample('ov',z,BOV,ROV,(lo0,lo1),(la0,la1)); So=shade(Eo,BOV,ROV,6.0,tint_div=1500.0,tint_amt=0.12,blur=2)
 Image.fromarray((So*255).astype(np.uint8),'L').save(OUT+'/relief.jpg',quality=86); boxes['ov']=dict(x=0,y=0,w=MAP_W,h=MAP_H)
-lo0,lo1,la0,la1,z=RBOX['ur']; BL=boxof(lo0,lo1,la0,la1); RL=10
-El=sample('ur',z,BL,RL,(lo0,lo1),(la0,la1)); Sl=shade(El,BL,RL,6.0,tint_div=900.0,tint_amt=0.1,blur=3)
+lo0,lo1,la0,la1,z=RBOX['ir']; BL=boxof(lo0,lo1,la0,la1); RL=16
+El=sample('ir',z,BL,RL,(lo0,lo1),(la0,la1)); Sl=shade(El,BL,RL,6.0,tint_div=900.0,tint_amt=0.1,blur=3)
 c0=(int(round(BL[0]*ROV)),int(round(BL[1]*ROV)),int(round((BL[0]+BL[2])*ROV)),int(round((BL[1]+BL[3])*ROV)))
-detail(Sl,So[c0[1]:c0[3],c0[0]:c0[2]],OUT+'/relief_ur.jpg',60)
-boxes['ur']=dict(zip('xywh',BL))
+detail(Sl,So[c0[1]:c0[3],c0[0]:c0[2]],OUT+'/relief_ir.jpg',60)
+boxes['ir']=dict(zip('xywh',BL))
 json.dump(boxes,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'boxes.json'),'w'),indent=1); print(boxes)

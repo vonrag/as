@@ -110,17 +110,17 @@ export const Callouts: React.FC = () => {
   return <>{CALLS.map((c, i) => t >= c.from && t < c.to ? (c.k === 'counter' ? <Counter key={i} c={c} /> : c.k === 'stamp' ? <Stamp key={i} c={c} /> : <Card key={i} c={c} />) : null)}</>;
 };
 
-// финал без вопроса: «ЗАВОДЫ — ВРАГУ» → «УШЛИ НА ВОСТОК» → даты обороны
+// финал без вопроса: «ПОБЕЖДАЛИ — СОВЕТСКИЕ СОЛДАТЫ» → «НА ГРУЗОВИКАХ ИЗ АМЕРИКИ» → «ЛЕНД-ЛИЗ · ЧЕРЕЗ ПОЛПЛАНЕТЫ»
 export const Finale: React.FC = () => {
   const {t, f, fps} = useT();
   if (t < FIN_T) return null;
   const a = pop(f, fps, FIN_T), b = pop(f, fps, FIN2_T), c = pop(f, fps, FIN3_T);
   return (
     <div style={{position: 'absolute', top: 300, left: 40, right: 100, textAlign: 'center', fontFamily: FONT, fontWeight: 900, textShadow: '0 6px 30px #000'}}>
-      <div style={{fontSize: 60, color: '#fff', transform: `scale(${0.8 + 0.2 * a})`, opacity: Math.min(1, a), lineHeight: 1.1}}>ЗАВОДЫ — <span style={{textDecoration: 'line-through', textDecorationColor: '#FF5A4D', textDecorationThickness: 8}}>ВРАГУ</span></div>
-      <div style={{fontSize: 92, color: '#fff', transform: `scale(${0.7 + 0.3 * b})`, opacity: Math.min(1, b), lineHeight: 1.0, marginTop: 18}}>УШЛИ</div>
-      <div style={{fontSize: 118, color: C.accent, transform: `scale(${0.7 + 0.3 * b})`, opacity: Math.min(1, b), lineHeight: 1.0}}>НА ВОСТОК</div>
-      <div style={{display: 'inline-block', marginTop: 26, background: C.sov, borderRadius: 60, padding: '12px 44px', fontSize: 44, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', transform: `scale(${0.6 + 0.4 * c})`, opacity: Math.min(1, c), whiteSpace: 'nowrap'}}>1941 · 1523 ПРЕДПРИЯТИЯ</div>
+      <div style={{fontSize: 44, color: '#fff', transform: `scale(${0.8 + 0.2 * a})`, opacity: Math.min(1, a), lineHeight: 1.1, whiteSpace: 'nowrap'}}>ПОБЕЖДАЛИ — СОВЕТСКИЕ СОЛДАТЫ</div>
+      <div style={{fontSize: 84, color: '#fff', transform: `scale(${0.7 + 0.3 * b})`, opacity: Math.min(1, b), lineHeight: 1.0, marginTop: 22, whiteSpace: 'nowrap'}}>НА ГРУЗОВИКАХ</div>
+      <div style={{fontSize: 104, color: C.accent, transform: `scale(${0.7 + 0.3 * b})`, opacity: Math.min(1, b), lineHeight: 1.0, whiteSpace: 'nowrap'}}>ИЗ АМЕРИКИ</div>
+      <div style={{display: 'inline-block', marginTop: 26, background: C.sov, borderRadius: 60, padding: '12px 40px', fontSize: 40, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', transform: `scale(${0.6 + 0.4 * c})`, opacity: Math.min(1, c), whiteSpace: 'nowrap'}}>ЛЕНД-ЛИЗ · ЧЕРЕЗ ПОЛПЛАНЕТЫ</div>
     </div>
   );
 };

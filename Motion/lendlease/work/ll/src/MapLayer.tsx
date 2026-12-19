@@ -2,7 +2,7 @@ import {oldT, oldTSmooth} from './warp';
 import React, {createContext, useEffect, useState} from 'react';
 import {interpolate, Easing, useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender} from 'remotion';
 import {
-  project, ptsD, MAP_W, MAP_H, LAND_D, NEUTRAL_D, LAKES, RIVERS, BOX_OV, BOX_UR, ENEMY_PH, KM_PER_UNIT,
+  project, MAP_W, MAP_H, LAND_D, NEUTRAL_D, ALLY_D, AXIS_D, USSR_D, CHINA_OCC_D, LAKES, RIVERS, BOX_OV, BOX_IR, ENEMY_PH, KM_PER_UNIT,
 } from './geo';
 import type {BB} from './geo';
 import {CAM, plateShift, PATHS, RINGS, POLYS, MARKERS, FRONT_TL, LABELS} from './data';
@@ -86,7 +86,7 @@ const Flame: React.FC<{x: number; y: number; k: number; t: number; s: number; r?
 };
 
 // растры рельефа грузятся до первого кадра (SVG <image> сам Remotion не ждёт)
-const RELIEF_FILES = ['relief.jpg', 'relief_ur.jpg'];
+const RELIEF_FILES = ['relief.jpg', 'relief_ir.jpg'];
 export const MapLayer: React.FC = () => {
   const [hRelief] = useState(() => delayRender('relief'));
   useEffect(() => {
@@ -109,10 +109,10 @@ export const MapLayer: React.FC = () => {
   const ph = phaseAt(t);
   const enemyD = polyD(enemyAt(t));
   const reliefK = 1 - sstep(z, 30, 70);                                   // на схеме крепости рельеф не нужен (растр размыт)
-  const detUr = boxIn(BOX_UR) ? sstep(z, 3.0, 5.0) * reliefK : 0;
+  const detIr = boxIn(BOX_IR) ? sstep(z, 6.0, 10.0) * reliefK : 0;
   const lakeMin = 3.2, riverMin = 22;
   // финал: свечение кольца гаснет
-  const glowK = 1;
+  const glowK = sstep(ph, 0.05, 0.35);   // до 22 июня 1941 фронта нет
   const enemyFull = enemyD;
   const labelA = (l: {z: [number, number]}) => Math.min(1, Math.max(0, Math.log(z / l.z[0]) / 0.35)) * Math.min(1, Math.max(0, Math.log(l.z[1] / z) / 0.35));
   const sw = (px: number) => px / s;
@@ -126,6 +126,10 @@ export const MapLayer: React.FC = () => {
             <clipPath id="landC" clipPathUnits="userSpaceOnUse">
               <path d={LAND_D} transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`} />
             </clipPath>
+            {/* территория СССР: оккупация и свечение фронта — только по ней */}
+            <clipPath id="sovC" clipPathUnits="userSpaceOnUse">
+              <path d={USSR_D} transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`} />
+            </clipPath>
             <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.bg} stopOpacity="1" /><stop offset="1" stopColor={C.bg} stopOpacity="0" /></linearGradient>
             <linearGradient id="fadeBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.bg} stopOpacity="0" /><stop offset="1" stopColor={C.bg} stopOpacity="1" /></linearGradient>
           </defs>
@@ -135,17 +139,24 @@ export const MapLayer: React.FC = () => {
           </g>
           <g clipPath="url(#landC)">
             <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
-              <rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.sov} />
-              <path d={NEUTRAL_D} fill={C.neu} />
-              <path d={enemyFull} fill={C.fin} fillRule="evenodd" />
+              <rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.neu} />
+              <path d={ALLY_D} fill={C.ally} />
+              <path d={AXIS_D} fill={C.fin} />
+              <path d={CHINA_OCC_D} fill={C.fin} />
+              <path d={USSR_D} fill={C.sov} />
+            </g>
+          </g>
+          <g clipPath="url(#sovC)">
+            <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
+              <path d={enemyFull} fill={C.fin} fillRule="evenodd" opacity={glowK} />
             </g>
           </g>
           <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
             {/* рельеф: overlay по всей карте + слой детализации (Ленинград и Ладога) */}
             {reliefK > 0.01 && <image href={staticFile('relief.jpg')} x={BOX_OV.x} y={BOX_OV.y} width={BOX_OV.w} height={BOX_OV.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={0.97 * reliefK} />}
-            {detUr > 0.01 && <image href={staticFile('relief_ur.jpg')} x={BOX_UR.x} y={BOX_UR.y} width={BOX_UR.w} height={BOX_UR.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={detUr} />}
+            {detIr > 0.01 && <image href={staticFile('relief_ir.jpg')} x={BOX_IR.x} y={BOX_IR.y} width={BOX_IR.w} height={BOX_IR.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={detIr} />}
           </g>
-          <g clipPath="url(#landC)">
+          <g clipPath="url(#sovC)">
             <g transform={`translate(${W / 2},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`}>
               {/* фронт: свечение по границе немецкой и финской территории (только по суше) */}
               <g fill="none" strokeLinejoin="round" strokeLinecap="round" opacity={glowK}>

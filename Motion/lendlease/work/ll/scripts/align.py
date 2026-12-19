@@ -2,7 +2,7 @@ import json,re,difflib,sys
 sc='/tmp/claude-0/s/165051780729/scratchpad/'
 T=open('../../voice-text.txt',encoding='utf-8').read()
 S=[{'w':w} for w in T.split() if re.search(r'[A-Za-zА-Яа-яЁё0-9]',w)]   # тире отдельно не озвучиваются
-A=json.load(open(sc+'asr_ev.json'))
+A=json.load(open(sc+'asr_ll.json'))
 norm=lambda w:re.sub(r'[^0-9a-zа-яё]','',w.lower().replace('ё','е'))
 a=[norm(x['w']) for x in S]; b=[norm(x['w']) for x in A]
 sm=difflib.SequenceMatcher(None,a,b,autojunk=False)
