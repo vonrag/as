@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
-import {project, MAP_W, MAP_H, LAND_D, USSR_D, LAKES} from './geo';
+import {project, MAP_W, MAP_H, LAND_D, LAKES} from './geo';
 import {C, FONT} from './theme';
 
 // баннер канала «Было дело!» на карте мира: 2560×1440, безопасная зона 1546×423
@@ -35,16 +35,10 @@ export const Banner: React.FC = () => {
           </g>
           <g clipPath="url(#bl)">
             <rect x={-200} y={-200} width={MAP_W + 400} height={MAP_H + 400} fill="#3A4660" />
-            <path d={USSR_D} fill={C.sovHot} />
             <image href={staticFile('relief.jpg')} x={0} y={0} width={MAP_W} height={MAP_H} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} />
           </g>
           {LAKES.slice(0, 30).map((l, i) => <path key={i} d={l.d} fill={C.sea} />)}
           <path d={LAND_D} fill="none" stroke="#7E8FB4" strokeWidth={0.5 / s * 2} opacity={0.5} />
-          <g fill="none" strokeLinejoin="round">
-            <path d={USSR_D} stroke={C.front} strokeWidth={14 / s} opacity={0.12} />
-            <path d={USSR_D} stroke={C.front} strokeWidth={6 / s} opacity={0.3} />
-            <path d={USSR_D} stroke="#FFC9A0" strokeWidth={2.2 / s} opacity={0.85} />
-          </g>
           {SPOTS.map(([lon, lat], i) => { const [x, y] = project(lon, lat); return <g key={i}>
             <circle cx={x} cy={y} r={46 / s} fill="url(#sp)" />
             <circle cx={x} cy={y} r={15 / s} fill="none" stroke={YEL} strokeWidth={2.5 / s} opacity={0.7} />
