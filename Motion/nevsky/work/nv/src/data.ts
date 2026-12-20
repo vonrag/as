@@ -39,11 +39,11 @@ const CAM_RAW: Cam[] = [
   {t: tw('перейти') + 0.8, at: GAP, z: 6.5}, {t: tw('В ночь') - 0.3, at: GAP, z: 7.0},
   {t: tw('В ночь') + 1.4, at: RIV, z: 30}, {t: tw('лодках') - 0.2, at: PYW, z: 70},
   {t: tw('Они') + 0.4, at: PY, z: 105}, {t: tw('Каждую') - 0.2, at: PY, z: 110},
-  {t: tw('Каждую') + 1.0, at: PYW, z: 80}, {t: tw('Под огнем') + 0.2, at: PYW, z: 90},
+  {t: tw('Каждую') + 1.0, at: PYW, z: 55}, {t: tw('Под огнем') + 0.2, at: PYW, z: 60},
   {t: tw('А на самом') + 0.6, at: PY, z: 125}, {t: tw('Бойцы держатся') - 0.2, at: PY, z: 130},
   {t: tw('Атакуют') + 0.4, at: [31.0, 59.836], z: 34}, {t: tw('В апреле') - 0.2, at: [31.0, 59.836], z: 30},
   {t: tw('В апреле') + 1.0, at: PY, z: 90}, {t: tw('Осенью') + 0.2, at: PY, z: 100}, {t: tw('Земля') - 0.3, at: PY, z: 105},
-  {t: tw('Земля') + 1.0, at: PY, z: 150}, {t: tw('Сколько') - 0.2, at: PY, z: 165},
+  {t: tw('Земля') + 1.0, at: PY, z: 150}, {t: tw('снарядами') + 0.4, at: PY, z: 160}, {t: tw('после') + 0.4, at: PY, z: 60}, {t: tw('Сколько') - 0.2, at: PY, z: 56},
   {t: tw('Сколько') + 2.5, at: PYW, z: 45}, {t: tw('Январь') - 0.3, at: PYW, z: 40},
   {t: tw('Январь') + 1.4, at: ISK, z: 6.5}, {t: tw('Пятачок все') - 0.2, at: ISK, z: 7.0},
   {t: tw('Пятачок все') + 1.2, at: [31.0, 59.825], z: 18}, {t: tw('Сегодня') - 0.2, at: [31.0, 59.825], z: 20},
@@ -150,7 +150,7 @@ const CALLS_RAW: Call[] = [
   {k: 'stamp', from: tw('но продвинуться'), to: tw('В апреле') - 0.1, text: 'ПРОДВИНУТЬСЯ НЕ ВЫШЛО', y: 1040, rot: -3, color: C.accent, size: 56},
   {k: 'stamp', from: tw('гибнет') - 0.3, to: tw('Осенью') - 0.1, text: 'ПЛАЦДАРМ ПОТЕРЯН', y: 640, rot: 3, color: RED},
   {k: 'counter', from: tw('около') - 0.1, to: tw('Земля') - 0.1, n: 10, text: 'ДНЕЙ — ВТОРОЙ ПЯТАЧОК', y: 560, pre: '≈ '},
-  {k: 'stamp', from: tw('перекопана'), to: tw('Сколько') - 0.1, text: 'ПЕРЕКОПАН СНАРЯДАМИ', y: 1040, rot: -3, color: C.accent},
+  {k: 'stamp', from: tw('перекопана'), to: tw('после') - 0.4, text: 'ПЕРЕКОПАН СНАРЯДАМИ', y: 640, rot: -3, color: C.accent},
   // ── потери ──
   {k: 'stamp', from: tw('точно неизвестно'), to: tw('Оценки') - 0.1, text: 'ТОЧНЫХ ДАННЫХ НЕТ', y: 640, rot: 3, color: W_},
   {k: 'stamp', from: tw('Оценки'), to: tw('Январь') - 0.1, text: 'ОТ 50 000 ДО 200 000', y: 640, rot: -3, color: RED, size: 64},
@@ -196,7 +196,7 @@ const PLATES_RAW: Plate[] = [
   {from: tw('а зимой'), to: tw('Под огнем') - 0.15, img: 'ice', cap: 'ПО ЛЬДУ НЕВЫ · ЗИМА 1941–42', rot: -1.2},
   {from: tw('Под огнем'), to: tw('А на самом') - 0.15, img: 'artillery', cap: 'ПОД ОГНЁМ АРТИЛЛЕРИИ', rot: 1.2},
   {from: tw('Атакуют'), to: tw('В апреле') - 0.15, img: 'attack', cap: 'АТАКА С ПЯТАЧКА', rot: -1.2},
-  {from: tw('перекопана') - 0.2, to: tw('Сколько') - 0.15, img: 'land', cap: 'ЗЕМЛЯ ПЯТАЧКА', rot: 1.3},
+  {from: tw('после') - 0.3, to: tw('Сколько') - 0.15, img: 'land', cap: 'ЗЕМЛЯ ПЯТАЧКА', rot: 1.3},
   {from: tw('течению'), to: tw('держал') - 0.15, img: 'meet', cap: 'ПРОРЫВ БЛОКАДЫ · ЯНВАРЬ 1943', rot: -1.2},
   {from: tw('Рубежный') - 0.3, to: FIN_T - 0.15, img: 'stone', cap: 'РУБЕЖНЫЙ КАМЕНЬ', rot: 1.2},
 ];
@@ -206,8 +206,8 @@ export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {
 const CALL_H = (c: Call) => (c.k === 'counter' ? 260 : c.k === 'stamp' ? 180 : 170);
 export const CALLS: Call[] = CALLS_RAW.map(c => {
   const y0 = (c as any).y ?? (c.k === 'card' ? 560 : c.k === 'stamp' ? 640 : 560);
-  const hit = PLATES.some(p => Math.min(p.to, c.to) - Math.max(p.from, c.from) > 0.05 && y0 < 980 && y0 + CALL_H(c) > 440);
-  return hit ? ({...c, y: c.k === 'counter' ? 1010 : 1040} as Call) : c;
+  const hit = PLATES.some(p => Math.min(p.to, c.to) - Math.max(p.from, c.from) > 0.05 && y0 < 915 && y0 + CALL_H(c) > 440);
+  return hit ? ({...c, y: c.k === 'counter' ? 920 : 940} as Call) : c;
 });
 
 // пока на экране фото-плашка, камера сдвигается: действие карты уходит в свободную полосу под субтитрами (px, плавная огибающая).
@@ -215,7 +215,7 @@ export const CALLS: Call[] = CALLS_RAW.map(c => {
 const SHIFT_IV: {from: number; to: number; k: number}[] = (() => {
   const iv: {from: number; to: number; k: number}[] = [];
   [...PLATES].sort((a, b) => a.from - b.from).forEach(p => {
-    const k = p.shift ?? 700, last = iv[iv.length - 1];
+    const k = p.shift ?? 260, last = iv[iv.length - 1];
     if (last && p.from - last.to < 5.5) { last.to = Math.max(last.to, p.to); last.k = Math.max(last.k, k); }
     else iv.push({from: p.from, to: p.to, k});
   });
