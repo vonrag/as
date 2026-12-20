@@ -218,7 +218,7 @@ export const MapLayer: React.FC = () => {
   const waterC = lerpHex(C.sea, '#C9DCEC', ice * 0.85);
   const nCr = cratersBy(t);
   const [shx, shy] = shakeAt(t);
-  const shK = sstep(z, 20, 60);
+  const shK = 0; // тряска камеры отключена
   const [pcx, pcy] = project(30.9482, 59.8372);
   const sw = (px: number) => px / s;
 
