@@ -160,7 +160,7 @@ const CALLS_RAW: Call[] = [
   {k: 'stamp', from: tw('cut off') - 0.1, to: tw('Then something') - 0.1, text: 'CUT OFF', y: 600, rot: 3, color: RED, size: 84},
   {k: 'title', from: tw('On the 24th') - 0.05, to: tw('barely') - 0.1, a: '24 MAY 1940', b: 'THE HALT ORDER'},
   {k: 'card', from: tw('Hitler') - 0.1, to: tw('Göring') - 0.1, who: 'H', name: 'ADOLF HITLER', text: 'Confirms the order: tanks stop'},
-  {k: 'card', from: tw('Göring') - 0.1, to: tw('The pause') - 0.1, who: 'G', name: 'HERMANN GÖRING · LUFTWAFFE', text: '“My air force alone will finish them”'},
+  {k: 'card', from: tw('Göring') - 0.1, to: tw('The pause') - 0.1, who: 'G', name: 'HERMANN GÖRING · LUFTWAFFE', text: '“My air force alone will finish them”', portrait: 'goering'},
   {k: 'counter', from: tw('The pause') - 0.1, to: tw('use every') - 0.1, n: 3, text: 'DAYS OF PAUSE', y: 560},
   {k: 'stamp', from: tw('use every') - 0.1, to: tw('In Dover') - 0.1, text: 'CANAL DEFENCE LINE', y: 600, rot: -3, color: C.accent, size: 62},
   {k: 'card', from: tw('Admiral') - 0.1, to: tw('London') - 0.1, who: 'R', name: 'ADMIRAL BERTRAM RAMSAY · DOVER', text: 'Launches Operation Dynamo', portrait: 'ramsay'},
@@ -218,9 +218,9 @@ export const MARKERS: Marker[] = [
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
   {from: tw('German tanks') + 0.9, to: tw('a place') - 0.15, img: 'tanks', cap: 'GERMAN PANZERS · MAY 1940', rot: -1.2},
-  {from: tw('and soldiers') - 0.05, to: tw('From the beaches') - 0.15, img: 'mole', cap: 'THE EAST MOLE · DUNKIRK', rot: 1.2},
-  {from: tw('men wade') - 0.05, to: tw('to their') - 0.15, img: 'beach', cap: 'WAITING ON THE BEACH · MAY 1940', rot: -1.2},
-  {from: tw('They ferry') - 0.05, to: tw('28th') - 0.15, img: 'boats', cap: 'THE LITTLE SHIPS', rot: 1.2},
+  {from: tw('From the beaches') - 0.05, to: tw('Hundreds') - 0.15, img: 'beach', cap: 'QUEUING FOR THE SHIPS · DUNKIRK 1940', rot: -1.2},
+  {from: tw('They ferry') - 0.05, to: tw('28th') - 0.15, img: 'boats', cap: 'LITTLE SHIPS ON THE THAMES · 1940', rot: 1.2, fit: 'contain'},
+  {from: tw('Six') - 0.05, to: tw('The army') - 0.15, img: 'shipwreck', cap: 'WRECKS OFF THE BEACHES · 1940', rot: 1.2},
   {from: tw('The army') - 0.05, to: tw('Churchill') - 0.15, img: 'wreck', cap: 'LEFT BEHIND · DUNKIRK, JUNE 1940', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));

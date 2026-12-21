@@ -8,5 +8,5 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // включается вручную после загрузки файлов в public/photos
-export const PORTRAITS: Record<string, boolean> = {};
-export const PHOTOS: Record<string, boolean> = {};   // включается после загрузки фото в public/photos
+export const PORTRAITS: Record<string, boolean> = {ramsay: true, goering: true};
+export const PHOTOS: Record<string, boolean> = {tanks: true, shipwreck: true, beach: true, boats: true, wreck: true};   // включается после загрузки фото в public/photos
