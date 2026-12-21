@@ -192,11 +192,10 @@ export const MARKERS: Marker[] = [
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
   {from: tw('Клочок'), to: tw('Как') - 0.15, img: 'neva', cap: 'НЕВА У ДУБРОВКИ', rot: -1.3},
-  {from: tw('подкрепления') - 0.2, to: tw('плотах') + 0.6, img: 'boats', cap: 'ПЕРЕПРАВА ЧЕРЕЗ НЕВУ', rot: 1.2},
-  {from: tw('а зимой'), to: tw('Под огнем') - 0.15, img: 'ice', cap: 'ПО ЛЬДУ НЕВЫ · ЗИМА 1941–42', rot: -1.2},
+  {from: tw('подкрепления') - 0.2, to: tw('плотах') + 0.6, img: 'boats', cap: 'ПЕРЕПРАВА ЧЕРЕЗ НЕВУ', rot: 1.2, pos: '55% 50%'},
   {from: tw('Под огнем'), to: tw('А на самом') - 0.15, img: 'artillery', cap: 'ПОД ОГНЁМ АРТИЛЛЕРИИ', rot: 1.2},
   {from: tw('Атакуют'), to: tw('В апреле') - 0.15, img: 'attack', cap: 'АТАКА С ПЯТАЧКА', rot: -1.2},
-  {from: tw('после') - 0.3, to: tw('Сколько') - 0.15, img: 'land', cap: 'ЗЕМЛЯ ПЯТАЧКА', rot: 1.3},
+  {from: tw('после') - 0.3, to: tw('Сколько') - 0.15, img: 'land', cap: 'ЗЕМЛЯ ПЯТАЧКА', rot: 1.3, pos: '50% 55%'},
   {from: tw('течению'), to: tw('держал') - 0.15, img: 'meet', cap: 'ПРОРЫВ БЛОКАДЫ · ЯНВАРЬ 1943', rot: -1.2},
   {from: tw('Рубежный') - 0.3, to: FIN_T - 0.15, img: 'stone', cap: 'РУБЕЖНЫЙ КАМЕНЬ', rot: 1.2},
 ];
