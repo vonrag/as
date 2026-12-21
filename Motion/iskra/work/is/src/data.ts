@@ -225,9 +225,9 @@ export const MARKERS: Marker[] = [
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
   {from: tw('орудий') - 0.2, to: tw('Через') - 0.15, img: 'guns', cap: 'АРТПОДГОТОВКА · 12 ЯНВАРЯ 1943', rot: -1.2},
-  {from: tw('Каждый') - 0.05, to: T_DZOT - 0.15, img: 'ice', cap: 'АТАКА ПО ЛЬДУ НЕВЫ', rot: 1.2},
-  {from: tw('бойцы двух') - 0.1, to: tw('освобожден') - 0.15, img: 'meet', cap: 'ВСТРЕЧА ФРОНТОВ · 18 ЯНВАРЯ 1943', rot: -1.2},
-  {from: tw('первый поезд') - 0.1, to: tw('Цена') - 0.15, img: 'train', cap: 'ПЕРВЫЙ ПОЕЗД · 7 ФЕВРАЛЯ 1943', rot: 1.2},
+  {from: tw('Каждый') - 0.05, to: T_DZOT - 0.15, img: 'ice', cap: 'В АТАКУ · ЯНВАРЬ 1943', rot: 1.2},
+  {from: tw('бойцы двух') - 0.1, to: tw('освобожден') - 0.15, img: 'meet', cap: 'ПРОРЫВ БЛОКАДЫ · ЯНВАРЬ 1943', rot: -1.2},
+  {from: tw('первый поезд') - 0.1, to: tw('Цена') - 0.15, img: 'train', cap: 'ПОЕЗД В ЛЕНИНГРАД · 1943', rot: 1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
 
