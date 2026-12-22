@@ -223,9 +223,8 @@ export const MARKERS: Marker[] = [
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
   {from: tw('десятки') - 0.1, to: tw('Бои') - 0.15, img: 'ditch', cap: 'КИЕВЛЯНЕ РОЮТ РВЫ · ЛЕТО 1941', rot: -1.2},
-  {from: tw('поворачивает') + 0.2, to: tw('Навстречу') - 0.15, img: 'tanks', cap: 'НЕМЕЦКИЕ ТАНКИ · УКРАИНА, 1941', rot: 1.2},
-  {from: tw('Колонны') - 0.05, to: tw('воздуха', 0, 'e') + 0.2, img: 'columns', cap: 'ОТХОД ИЗ КОЛЬЦА · СЕНТЯБРЬ 1941', rot: -1.2},
-  {from: tw('Вырваться') - 0.05, to: tw('За всю') - 0.15, img: 'wreck', cap: 'ПОСЛЕ БОЁВ В КОТЛЕ', rot: 1.2},
+  {from: tw('поворачивает') + 0.2, to: tw('Навстречу') - 0.15, img: 'tanks', cap: 'НЕМЕЦКИЕ ТАНКИ НА МАРШЕ · 1941', rot: 1.2},
+  {from: tw('Колонны') - 0.05, to: tw('воздуха', 0, 'e') + 0.4, img: 'wreck', cap: 'РАЗБИТАЯ КОЛОННА · 1941', rot: 1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
 
