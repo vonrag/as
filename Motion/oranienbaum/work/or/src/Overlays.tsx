@@ -1,7 +1,7 @@
 import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
 import {C, FONT, PORTRAITS, PHOTOS, W, H} from './theme';
-import {dateAt, dayAt, START, HOLD, CALLS, Call, PLATES, FIN_T, FIN2_T, FIN3_T, SNOW_TL, T_R2, T_2Y, T_WAIT, T_CARGO, T14, tw, gapAt, coastAt, ATT, attAt} from './data';
+import {dateAt, dayAt, START, HOLD, CALLS, Call, PLATES, FIN_T, FIN2_T, FIN3_T, SNOW_TL, T_R2, T_2Y, T_CARGO, T14, tw, gapAt, coastAt, ATT, attAt} from './data';
 import words from './audio-words.json';
 import {oldT} from './warp';
 
@@ -147,7 +147,7 @@ const Tally: React.FC<{c: Extract<Call, {k: 'tally'}>}> = ({c}) => {
 const ML = 'ЯФМАМИИАСОНД';
 const Months: React.FC<{c: Extract<Call, {k: 'months'}>}> = ({c}) => {
   const {t, f, fps} = useT();
-  const s = pop(f, fps, c.from), o = Math.min(1, (c.to - t) / 0.25), p = Math.min(1, Math.max(0, (t - T_2Y) / (T_WAIT - 0.5 - T_2Y))), n = Math.floor(p * 24 + 0.001);
+  const s = pop(f, fps, c.from), o = Math.min(1, (c.to - t) / 0.25), n = Math.min(24, Math.max(1, Math.ceil((dayAt(t) - START - 15) / 30.44)));   // с 1 октября 1941
   return (<Panel y={c.y ?? 430} s={s} o={o} label="ОКТЯБРЬ 1941 → СЕНТЯБРЬ 1943">
     <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: C.accent, lineHeight: 1.1}}>{n >= 24 ? '2 ГОДА' : `${n} МЕС.`}</div>
     <div style={{display: 'grid', gridTemplateColumns: 'repeat(12, 48px)', gap: '10px 8px', justifyContent: 'center', marginTop: 10}}>
