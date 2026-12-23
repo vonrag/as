@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
+import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
 import {C, FONT} from './theme';
 import {MapLayer} from './MapLayer';
 
@@ -13,7 +13,10 @@ export const Cover: React.FC = () => {
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <MapLayer />
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,12,22,.94) 0%, rgba(8,12,22,.8) 34%, rgba(8,12,22,0) 62%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,12,22,.94) 0%, rgba(8,12,22,.78) 30%, rgba(8,12,22,0) 48%)'}} />
+      <div style={{position: 'absolute', right: 70, bottom: 64, width: 830, height: 508, background: '#EDEBE4', padding: 14, boxSizing: 'border-box', borderRadius: 8, transform: 'rotate(2.5deg)', boxShadow: '0 26px 80px rgba(0,0,0,.8)'}}>
+        <Img src={staticFile('photos/thunder.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />
+      </div>
       <div style={{position: 'absolute', top: 130, left: 90, fontFamily: FONT, fontWeight: 900, textShadow: shadow, whiteSpace: 'nowrap'}}>
         <div style={{fontSize: 320, color: C.accent, lineHeight: 0.92, letterSpacing: -6}}>872</div>
         <div style={{fontSize: 150, color: '#fff', lineHeight: 1.0}}>ДНЯ</div>
