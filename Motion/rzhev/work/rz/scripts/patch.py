@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Починка битых кадров без перекодирования всего ролика.
 
-    python3 scripts/patch.py VIDEO.mp4 OUT.mp4 [N N …] [--scale=0.5] [--crf=26] [--comp=Vietnam] [--concurrency=2]
+    python3 scripts/patch.py VIDEO.mp4 OUT.mp4 [N N …] [--scale=0.5] [--crf=26] [--comp=Vietnam] [--concurrency=1]
                                                           [--jpeg-quality=95]
 
 Кадры N берутся из аргументов, а если их нет — из scripts/glitch.py (--list). Для каждого битого кадра находится его GOP
@@ -118,7 +118,7 @@ def main():
     opts = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
     video, out = args[0], args[1]
     va = {'comp': opts.get('comp', 'Vietnam'), 'scale': opts.get('scale', '1'), 'crf': opts.get('crf', '20'),
-          'concurrency': opts.get('concurrency', '2'), 'jpeg_quality': opts.get('jpeg-quality')}
+          'concurrency': opts.get('concurrency', '1'), 'jpeg_quality': opts.get('jpeg-quality')}
     bad = [int(x) for x in args[2:]]
     cur = video
     rounds = int(opts.get('rounds', '3'))   # --rounds=1: починить только названные кадры, без повторного поиска (ложные срабатывания детектора)

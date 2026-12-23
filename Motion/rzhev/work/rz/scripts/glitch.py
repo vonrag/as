@@ -14,7 +14,7 @@
 каждого кандидата стоит посмотреть (ffmpeg -i video -vf "select=eq(n\\,N)" -vsync 0 -frames:v 1 f.png).
 Починка: scripts/patch.py (перерендерит только нужный GOP и подклеит без перекодирования остального).
 Профилактика: --chromium-flags='{"disable-gpu-rasterization":true,"run-all-compositor-stages-before-draw":true}',
---concurrency не выше 3, ничего тяжёлого параллельно с рендером.
+рендер только с --concurrency=1 (для скорости несколько отдельных процессов, см. render.sh).
 """
 import subprocess
 import sys
