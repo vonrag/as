@@ -6,9 +6,10 @@ from PIL import Image, ImageFilter
 CROP = {
     'badaev': (163, 150, 1121, 733), 'tikhvin': (163, 65, 1123, 648), 'vavilov': (12, 0, 844, 1040),
     'tanya': (10, 0, 757, 1122), 'diary': (217, 300, 1123, 757),
+    'danger': (142, 12, 982, 522),
     'myasnoy': (160, 95, 1125, 680), 'cleaning': (4, 0, 886, 540), 'cabbage': (8, 8, 775, 1106),
 }
-FACE = {'zhukov': (125, 0, 705, 580)}
+FACE = {'zhukov': (125, 0, 705, 580), 'manstein': (90, 80, 730, 720)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')
