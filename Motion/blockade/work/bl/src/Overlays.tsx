@@ -270,7 +270,7 @@ export const Plates: React.FC = () => {
   const p = PLATES.find(x => t >= x.from && t < x.to);
   if (!p) return null;
   const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}}), out = cl((p.to - t) / 0.25), k = (t - p.from) / (p.to - p.from), zoom = p.fit === 'contain' && p.big ? 0.97 + 0.03 * k : 1.03 + 0.07 * k;
-  const iw = p.big ? 1152 : 692, ih = p.big ? 594 : 420, src = staticFile(`photos/${p.img}.jpg`), full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
+  const iw = p.big ? 1152 : p.tall ? 440 : 692, ih = p.big ? 594 : p.tall ? 630 : 420, src = staticFile(`photos/${p.img}.jpg`), full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
   return (<>
     {p.big && <div style={{position: 'absolute', inset: 0, background: 'rgba(5,8,15,.62)', opacity: cl(sp * 2) * out}} />}
     <div style={{position: 'absolute', top: p.big ? 158 : 180, left: p.big ? (W - iw - 28) / 2 : COL.x, opacity: cl(sp * 3) * out, transform: `translate(${p.big ? 0 : (1 - sp) * -70}px,${p.big ? (1 - sp) * 50 : 0}px) scale(${0.92 + 0.08 * Math.min(1, sp)})`, transformOrigin: '50% 30%'}}>

@@ -13,5 +13,5 @@ export const PORTRAITS: Record<string, boolean> = {govorov: true, meretskov: tru
 export const PHOTOS: Record<string, boolean> = {
   balloons: true, factory: true, salute: true, sledges: true, symphony: true, water: true, card: true, evac: true, meet: true, pipe: true, roadsign: true, sleds: true, train: true, trucks: true, icetruck: true,
   artillery: true, attack: true, boats: true, land: true, stone: true, guns: true, iceatt: true, ruins: true, soldiers: true,
-  badaev: true, tikhvin: true, vavilov: true, tanya: true, diary: true, myasnoy: false, cleaning: false, cabbage: false, danger: false, kronstadt: false, thunder: false, guns44: false,
+  badaev: true, tikhvin: true, vavilov: true, tanya: true, diary: true, myasnoy: true, cleaning: true, cabbage: true, danger: false, kronstadt: false, thunder: false, guns44: false,
 };
