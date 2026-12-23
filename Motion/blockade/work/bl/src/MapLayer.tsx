@@ -73,6 +73,8 @@ const lerpHex = (a: string, b: string, u: number) => { const p = (h: string) => 
 const win = (t: number, a: number, b: number, i = 0.4, o = 0.4) => Math.max(0, Math.min(1, (t - a) / i, (b - t) / o));
 const FIN_D = ptsD(FIN_HELD), OR_D = ptsD(OR_POCKET), PYL_D = ptsD(PYAT_LAND), PYC_D = ptsD(PYAT_CLIP), PYE_D = ptsD(PYAT_EDGE, false);
 const WEST_D = ptsD([[30.9, 59.9655], [31.13, 59.9655], [31.2, 60.05], [31.2, 60.4], [30.9, 60.4]]);
+// шаг штриховки задан в единицах карты: если считать его от масштаба, при наезде узор скачет каждый кадр
+const HU = 20 / (BASE * camAt(oldTSmooth(tw('бутылочным') + 3)).z);
 const PC = project(PYAT_C[0], PYAT_C[1]);
 
 // ── взрывы ──
@@ -302,7 +304,7 @@ export const MapLayer: React.FC = () => {
             <clipPath id="pyC" clipPathUnits="userSpaceOnUse"><path d={PYC_D} /></clipPath><clipPath id="pyL" clipPathUnits="userSpaceOnUse"><path d={PYL_D} /></clipPath>
             <mask id="nevaM" maskUnits="userSpaceOnUse" x={BOX_NV.x} y={BOX_NV.y} width={BOX_NV.w} height={BOX_NV.h}><image href={staticFile('neva_mask.png')} x={BOX_NV.x} y={BOX_NV.y} width={BOX_NV.w} height={BOX_NV.h} preserveAspectRatio="none" /></mask>
             <mask id="landM" maskUnits="userSpaceOnUse" x={BOX_NV.x} y={BOX_NV.y} width={BOX_NV.w} height={BOX_NV.h}><image href={staticFile('neva_land.png')} x={BOX_NV.x} y={BOX_NV.y} width={BOX_NV.w} height={BOX_NV.h} preserveAspectRatio="none" /></mask>
-            <pattern id="hatch" patternUnits="userSpaceOnUse" width={sw(18)} height={sw(18)} patternTransform="rotate(45)"><rect width={sw(4)} height={sw(18)} fill="#FF8A4C" fillOpacity={0.6} /></pattern>
+            <pattern id="hatch" patternUnits="userSpaceOnUse" width={HU} height={HU} patternTransform="rotate(45)"><rect width={HU * 0.24} height={HU} fill="#FF8A4C" fillOpacity={0.6} /></pattern>
           </defs>
           <g transform={T}><rect x={-3000} y={-3000} width={MAP_W + 6000} height={MAP_H + 6000} fill={C.sea} /></g>
           {/* суша по Natural Earth и окно у Ленинграда — двумя проходами: в одном clipPath браузер их вычитает */}
