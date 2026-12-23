@@ -87,7 +87,8 @@ def patch_once(video, out, bad, va):
                 print(f'  рендер {k1}–{k2 - 1} (попытка {attempt + 1})…', flush=True)
                 render_span(va, k1, k2, pdst)
                 dup, blips = glitch.analyze(glitch.read_frames(pdst))
-                if not dup and not blips:
+                want = {n - k1 for n in bad}   # отрезок хорош, если нет полос и названные кадры больше не в списке
+                if not dup and not (want & {i for i, *_ in blips}):
                     break
                 print('  в заплатке снова брак:', [i + k1 for i, *_ in dup + blips], flush=True)
             ptb = pdst[:-4] + '_tb.mp4'
@@ -120,7 +121,8 @@ def main():
           'concurrency': opts.get('concurrency', '2'), 'jpeg_quality': opts.get('jpeg-quality')}
     bad = [int(x) for x in args[2:]]
     cur = video
-    for rnd in range(3):
+    rounds = int(opts.get('rounds', '3'))   # --rounds=1: починить только названные кадры, без повторного поиска (ложные срабатывания детектора)
+    for rnd in range(rounds):
         if not bad:
             dup, blips = glitch.analyze(glitch.read_frames(cur))
             bad = sorted({i for i, *_ in dup} | {i for i, *_ in blips})
@@ -133,7 +135,7 @@ def main():
             os.remove(cur)
         cur, bad = nxt, []
     else:
-        print('после 3 кругов брак остался — смотрите вручную')
+        print('круги закончились — проверьте glitch.py и посмотрите кадры вручную')
     if cur == video:
         print('битых кадров нет, файл не менялся')
         return
