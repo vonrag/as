@@ -230,7 +230,7 @@ const GunsG: React.FC<{t: number; s: number}> = ({t, s}) => {
 const edgeO = (x0: number, x1: number) => sstep(x0, -30, 12) * (1 - sstep(x1, W - 12, W + 30));
 const RELIEF_FILES = ['relief.jpg', 'relief_lad.jpg', 'relief_orb.jpg'];
 const Ov: React.FC<{f: string; b: Box; o: number}> = ({f, b, o}) => o < 0.01 ? null : <image href={staticFile(f)} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="none" style={{mixBlendMode: 'overlay'}} opacity={o} />;
-export const MapLayer: React.FC = () => {
+export const MapLayer: React.FC<{cover?: boolean}> = ({cover}) => {
   const [hRelief] = useState(() => delayRender('relief'));
   useEffect(() => {
     let n = RELIEF_FILES.length;
@@ -322,7 +322,7 @@ export const MapLayer: React.FC = () => {
         {/* подписи постоянного размера */}
         {LABELS.map((l, i) => {
           const za = sstep(z, l.z[0] - 0.5, l.z[0]) * (1 - sstep(z, l.z[1], l.z[1] + 0.5)); if (za < 0.02) return null;
-          const [X, Y] = XY(l.at), hw = l.t.length * ((l.sz || 22) * 0.74 + 4) / 2, eo = edgeO(X - hw, X + hw) * sstep(Y, 670, 730) * (l.hide ? 1 - win(t, l.hide[0], l.hide[1], 0.3, 0.3) : 1); if (eo < 0.02 || X < -300 || X > W + 300 || Y < -100 || Y > H + 100) return null;
+          const [X, Y] = XY(l.at), hw = l.t.length * ((l.sz || 22) * 0.74 + 4) / 2, eo = edgeO(X - hw, X + hw) * sstep(Y, 670, 730) * (l.hide ? 1 - win(t, l.hide[0], l.hide[1], 0.3, 0.3) : 1); if (eo < (cover ? 0.95 : 0.02) || X < -300 || X > W + 300 || Y < -100 || Y > H + 100) return null;
           return <div key={'l' + i} style={{position: 'absolute', left: X, top: Y, transform: 'translate(-50%, -50%)', fontFamily: FONT, fontWeight: 800, fontSize: l.sz || 22, letterSpacing: 4, opacity: za * eo, ...(ice > 0.5 && /ЛАДО|ЗАЛИВ|ГУБА|КОТЛ/.test(l.t) ? {color: '#1B3C61'} : {color: 'rgba(214,224,246,.78)', textShadow: '0 0 5px #05080F, 0 0 2px #05080F'}), whiteSpace: 'nowrap', pointerEvents: 'none'}}>{l.t}</div>;
         })}
         {CHIPS.map((m, i) => {
