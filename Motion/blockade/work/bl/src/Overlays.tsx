@@ -269,7 +269,7 @@ export const Plates: React.FC = () => {
   const {t, f, fps} = useT();
   const p = PLATES.find(x => t >= x.from && t < x.to);
   if (!p) return null;
-  const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}}), out = cl((p.to - t) / 0.25), zoom = 1.03 + 0.07 * (t - p.from) / (p.to - p.from);
+  const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}}), out = cl((p.to - t) / 0.25), k = (t - p.from) / (p.to - p.from), zoom = p.fit === 'contain' && p.big ? 0.97 + 0.03 * k : 1.03 + 0.07 * k;
   const iw = p.big ? 1152 : 692, ih = p.big ? 594 : 420, src = staticFile(`photos/${p.img}.jpg`), full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
   return (<>
     {p.big && <div style={{position: 'absolute', inset: 0, background: 'rgba(5,8,15,.62)', opacity: cl(sp * 2) * out}} />}
