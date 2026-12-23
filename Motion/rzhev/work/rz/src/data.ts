@@ -245,11 +245,11 @@ export const POINTERS: {from: number; to: number; at: LL; text: string}[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: tw('Немцев только') - 0.05, to: tw('под Ржевом') - 0.15, img: 'winter', cap: 'НАСТУПЛЕНИЕ ПОД МОСКВОЙ · ЗИМА 1941–42', rot: -1.2},
-  {from: tw('танки и') - 0.2, to: tw('Немецкой девятой') - 0.15, img: 'mud', cap: 'РАСПУТИЦА · ЛЕТО 1942', rot: 1.2},
-  {from: tw('Осенью') - 0.05, to: tw('но город') - 0.15, img: 'street', cap: 'БОИ ЗА РЖЕВ · ОСЕНЬ 1942', rot: -1.2},
-  {from: tw('Удары') - 0.05, to: tw('Но прорвавшиеся') - 0.15, img: 'mars', cap: 'ОПЕРАЦИЯ «МАРС» · ДЕКАБРЬ 1942', rot: 1.2},
-  {from: tw('Третьего марта') - 0.1, to: tw('Из пяти') - 0.15, img: 'ruins', cap: 'ОСВОБОЖДЁННЫЙ РЖЕВ · МАРТ 1943', rot: -1.2},
+  {from: tw('Немцев только') - 0.05, to: tw('под Ржевом') - 0.15, img: 'winter', cap: 'СОВЕТСКИЕ БОЙЦЫ В МАСКХАЛАТАХ', rot: -1.2},
+  {from: tw('танки и') - 0.2, to: tw('Немецкой девятой') - 0.15, img: 'mud', cap: 'ТАНК Т-34, УВЯЗШИЙ В ГРЯЗИ', rot: 1.2},
+  {from: tw('Осенью') - 0.05, to: tw('но город') - 0.15, img: 'street', cap: 'ПЕХОТА В АТАКЕ ЗА ТАНКОМ', rot: -1.2},
+  {from: tw('Удары') - 0.05, to: tw('Но прорвавшиеся') - 0.15, img: 'mars', cap: 'ТАНКИ И ЛЫЖНИКИ В НАСТУПЛЕНИИ', rot: 1.2},
+  {from: tw('Третьего марта') - 0.1, to: tw('Из пяти') - 0.15, img: 'ruins', cap: 'ГОРОД В РУИНАХ', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
 
