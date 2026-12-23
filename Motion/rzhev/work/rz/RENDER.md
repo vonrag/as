@@ -14,7 +14,7 @@ npx remotion render Vietnam out/sv-final-v1.mp4 --concurrency=3 --crf=20 --jpeg-
 # обложка
 npx remotion still WarCover out/cover.png --frame=<кадр хука> --chromium-flags="$F"
 ```
-Проверки: `npx tsc --noEmit`; `checkcalls` (должно быть `issues: 0`); `camspeed`; `python3 scripts/glitch.py out/…mp4`.
+Проверки: `npx tsc --noEmit`; `checkcalls` (должно быть `issues: 0`); `camspeed`. После КАЖДОГО рендера, и превью, и финала: `python3 scripts/glitch.py VIDEO` (битые кадры) и `python3 scripts/subdrop.py VIDEO` (пропавшие на кадр субтитры); чинит `scripts/patch.py`.
 Лёгкая копия: `ffmpeg -i in.mp4 -c:v libx264 -crf 25 -preset medium -c:a copy -movflags +faststart out.mp4`.
 
 ## Карта

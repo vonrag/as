@@ -50,7 +50,9 @@ export const Subtitles: React.FC = () => {
   // индекс последнего слова, которое уже началось (без «опережений» и перекрытий — состояние меняется только на границах слов)
   let gi = -1;
   for (let i = WORDS.length - 1; i >= 0; i--) { if (t >= WORDS[i].s) { gi = i; break; } }
-  if (gi < 0 || t >= WORDS[gi].e + 0.25) return null;
+  // короткую паузу до следующего слова не гасим: иначе субтитры моргают на 1–5 кадров
+  const nx = WORDS[gi + 1], hold = gi >= 0 && nx && nx.s - WORDS[gi].e < 0.5 ? nx.s : gi >= 0 ? WORDS[gi].e + 0.25 : 0;
+  if (gi < 0 || t >= hold) return null;
   const [ci, wi] = CHUNK_OF[gi];
   const ch = CHUNKS[ci];
   return (
