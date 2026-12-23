@@ -208,11 +208,15 @@ export const Weather: React.FC = () => {
   const sn = lin(SNOW_TL, t) * 0.6, rn = lin(RAIN_TL, t);
   if (sn <= 0.005 && rn <= 0.005) return null;
   return (<div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-    {sn > 0.005 && <div style={{position: 'absolute', inset: 0, opacity: sn, background: 'radial-gradient(ellipse at 50% 48%, rgba(120,170,230,0) 52%, rgba(120,175,235,.20) 100%)'}} />}
-    {rn > 0.005 && <div style={{position: 'absolute', inset: 0, opacity: rn, background: 'rgba(20,30,52,.34)'}} />}
+    {sn > 0.005 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 48%, rgba(120,170,230,0) 52%, rgba(120,175,235,${(0.2 * sn).toFixed(3)}) 100%)`}} />}
+    {rn > 0.005 && <div style={{position: 'absolute', inset: 0, background: `rgba(20,30,52,${(0.34 * rn).toFixed(3)})`}} />}
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-      {sn > 0.005 && <g opacity={sn}>{FLAKES.map((fl, i) => { const y = ((t * fl.sp + fl.ph) % (H + 80)) - 40, x = fl.x + Math.sin(t * fl.fq + fl.ph2) * fl.amp + t * 18; return <circle key={i} cx={((x % W) + W) % W} cy={y} r={fl.r} fill="#F3F8FF" opacity={fl.a} />; })}</g>}
-      {rn > 0.005 && <g opacity={rn}>{DROPS.map((d, i) => { const y = ((t * d.sp + d.ph) % (H + 200)) - 100, x = d.x - y * 0.16; return <line key={i} x1={x} y1={y} x2={x - d.l * 0.16} y2={y + d.l} stroke="#BFD6F5" strokeWidth={2.4} strokeLinecap="round" opacity={d.a} />; })}</g>}
+      {/* по одному контуру на уровень яркости и без opacity-групп: иначе браузер при рендере теряет плитки (пропадали субтитры) */}
+      {sn > 0.005 && [0, 1, 2].map(b => <path key={'s' + b} fill="#F3F8FF" fillOpacity={(0.42 + b * 0.17) * sn} d={FLAKES.filter((_, i) => i % 3 === b).map(fl => {
+        const y = ((t * fl.sp + fl.ph) % (H + 80)) - 40, x = (((fl.x + Math.sin(t * fl.fq + fl.ph2) * fl.amp + t * 18) % W) + W) % W, r = fl.r;
+        return `M${(x - r).toFixed(1)},${y.toFixed(1)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`; }).join('')} />)}
+      {rn > 0.005 && [0, 1, 2].map(b => <path key={'r' + b} fill="none" stroke="#BFD6F5" strokeWidth={2.4} strokeOpacity={(0.27 + b * 0.13) * rn} d={DROPS.filter((_, i) => i % 3 === b).map(d => {
+        const y = ((t * d.sp + d.ph) % (H + 200)) - 100, x = d.x - y * 0.16; return `M${x.toFixed(1)},${y.toFixed(1)}l${(-d.l * 0.16).toFixed(1)},${d.l.toFixed(1)}`; }).join('')} />)}
     </svg>
   </div>);
 };
