@@ -17,7 +17,7 @@ for i in $(seq 0 $((N - 1))); do
   P+=($!); echo "file 's$i.mp4'" >> "$T/list.txt"
 done
 for p in "${P[@]}"; do wait "$p" || { echo "сбой рендера, см. $T/*.log"; exit 1; }; done
-ffmpeg -v error -y -f concat -safe 0 -i "$T/list.txt" -i public/voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$OUT"
+ffmpeg -v error -y -f concat -safe 0 -i "$T/list.txt" -i public/voice.mp3 -map 0:v -map 1:a -c:v copy -af apad -shortest -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart "$OUT"
 GOT=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT" | tr -d ',')
 [ "$GOT" = "$FR" ] || { echo "кадров $GOT, должно быть $FR"; exit 1; }
 rm -r "$T"; echo "готово: $OUT, кадров $GOT"
