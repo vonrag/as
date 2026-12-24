@@ -5,6 +5,8 @@ from PIL import Image, ImageFilter
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {
     'marines': (160, 124, 1125, 724), 'gorka': (0, 0, 1100, 684), 'train': (160, 100, 1125, 700), 'iceroad': (165, 20, 1125, 617),
+    'attack': (160, 40, 1125, 640), 'palace': (165, 8, 1125, 605),
+    'attack': (160, 62, 1125, 662), 'palace': (165, 0, 1125, 597),
 }
 FACE = {'fedyuninsky': (0, 0, 600, 600)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
