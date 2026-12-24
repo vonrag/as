@@ -205,7 +205,7 @@ const ti = (from: number, to: number, a: string, b: string): Call => ({k: 'title
 const wg = (k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus', from: number, to: number): Call => ({k, from, to, y: 430});
 const CALLS_RAW: Call[] = [
   // ── хук ──
-  wg('drop', 0.03, T_Q - 0.12), ti(T_Q - 0.05, tw('дошла до') - 0.1, '33-Я АРМИЯ', 'ГЕНЕРАЛА ЕФРЕМОВА'), st(tw('дошла до') - 0.05, tw('и осталась') - 0.05, 'ДОШЛА ДО ВЯЗЬМЫ', W_), st(tw('и осталась'), T_JAN - 0.3, 'ОДНА В ТЫЛУ ВРАГА?', C.accent, {rot: 3}),
+  wg('drop', 0.03, T_Q + 0.12), ti(T_Q + 0.15, tw('дошла до') - 0.1, '33-Я АРМИЯ', 'ГЕНЕРАЛА ЕФРЕМОВА'), st(tw('дошла до') - 0.05, tw('и осталась') - 0.05, 'ДОШЛА ДО ВЯЗЬМЫ', W_), st(tw('и осталась'), T_JAN - 0.3, 'ОДНА В ТЫЛУ ВРАГА?', C.accent, {rot: 3}),
   // ── разрыв и приказ ──
   ti(T_JAN - 0.05, T_VZ - 0.1, 'НЕМЦЕВ ОТБРОСИЛИ', 'ОТ МОСКВЫ'), st(T_VZ - 0.05, T_SUP - 0.1, 'ВЯЗЬМА — У НЕМЦЕВ', GR),
   st(T_GAP, T_40 - 0.1, 'РАЗРЫВ В ОБОРОНЕ', C.accent, {rot: 3}), {k: 'counter', from: T_40 - 0.05, to: T17 - 0.1, n: 40, text: 'КМ ПОЧТИ БЕЗ ВОЙСК', y: 430}, wg('duo', T17, T_ARM - 0.1),
@@ -231,7 +231,7 @@ export type Path = {from: number; to: number; pts: LL[]; color: string; dur: num
 const GRY = '#B8BFCC', OUR = '#FF6A5A', YEL = '#FFC531';
 const P = (from: number, to: number, pts: LL[], color: string, dur: number, w = 15, o: Partial<Path> = {}): Path => ({from, to, pts, color, dur, arrow: true, w, ...o});
 export const PATHS: Path[] = [
-  ...AR_BACK.map((p, i) => P(tw('Немцев отбросили') - 0.1 + i * 0.2, T_VZ + 0.6, p, OUR, 1.3, 17)), P(tw('идти через') - 0.2, T_ARM - 0.1, AR_PLAN, YEL, 1.7, 14, {dash: '20 12'}), P(T_100 + 0.1, T_ROAD + 0.2, ROAD33, OUR, 1, 14, {f: marchAt}),
+  ...AR_BACK.map((p, i) => P(tw('Немцев отбросили') - 0.1 + i * 0.2, T_VZ + 0.6, p, OUR, 1.3, 17)), P(tw('идти через') - 0.2, T_ARM - 0.1, AR_PLAN, YEL, 1.7, 14, {dash: '20 12'}), P(T_100 + 0.2, T_FEB + 0.6, [...ROAD33, [34.36, 55.14], CITY.vyazma as LL], YEL, 2.3, 9, {dash: '16 12'}), P(T_100 + 0.1, T_ROAD + 0.2, ROAD33, OUR, 1, 14, {f: marchAt}),
   P(T_HIT - 0.05, T_DOOR + 0.3, AR_JAW[0], GRY, 3.8, 24), P(T_HIT + 0.3, T_DOOR + 0.3, AR_JAW[1], GRY, 3.6, 24), ...AR_43.map((p, i) => P(T43 + 0.3 + i * 0.25, T_RING + 0.8, p, OUR, 2.6, 15, {x: true})), ...AR_SQ.map((p, i) => P(tw('весь февраль') + i * 0.3, T_HOLD + 1.0, p, GRY, 1.4, 13)),
   P(tw('прорываться') - 0.3, T_LINK + 0.4, AR_OUT, YEL, 1.3, 13, {dash: '18 11'}),
 ];

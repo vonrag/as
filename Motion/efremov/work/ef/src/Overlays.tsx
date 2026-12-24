@@ -136,7 +136,7 @@ const MEN = Array.from({length: 115}, (_, i) => ({x: (i % 23) * 32 + 8, y: Math.
 const ORD = MEN.map((m, i) => ({i, k: m.k})).sort((a, b) => a.k - b.k).map(q => q.i), LEFT = new Set(ORD.slice(106));
 const Drop: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c);
-  const t0 = tw('к своим') - 0.1, t1 = tw('девять', 0, 'e') - 0.15, up = cl((t - c.from) / 0.55), u = cl((t - t0) / (t1 - t0)), e = 1 - Math.pow(1 - u, 2), gone = Math.round(106 * e), after = t >= t0;
+  const t0 = tw('к своим') - 0.1, t1 = tw('девять') + 0.02, up = cl((t - c.from) / 0.55), u = cl((t - t0) / (t1 - t0)), e = 1 - Math.pow(1 - u, 2), gone = Math.round(106 * e), after = t >= t0;
   const v = after ? Math.round(11500 - (11500 - 889) * e) : Math.round(11500 * (1 - Math.pow(1 - up, 3)));
   const lost = new Set(ORD.slice(0, gone));
   const D = (f: (i: number) => boolean) => MEN.filter((_, i) => f(i)).map(m => MAN(m.x, m.y)).join('');
@@ -152,7 +152,7 @@ const Face: React.FC<{img: string; who: string; name: string; role: string; k: n
   <div style={{width: 176, height: 176, margin: '0 auto', borderRadius: 88, border: `7px solid ${C.accent}`, overflow: 'hidden', background: '#1B2740', display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box'}}>{PORTRAITS[img] ? <Img src={staticFile(`portraits/${img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)'}} /> : <span style={big(76, '#fff')}>{who}</span>}</div>
   <div style={{...big(36, '#fff'), marginTop: 10}}>{name}</div><div style={{fontFamily: FONT, fontWeight: 800, fontSize: 22, color: C.accent, marginTop: 2, whiteSpace: 'nowrap'}}>{role}</div></div>);
 const Duo: Wg<WK> = ({c}) => {
-  const {t, f, fps, s, o} = useW(c), a = pop(f, fps, tw('Жуков приказывает') - 0.05), b = pop(f, fps, tw('генералу Ефремову') - 0.05), g = cl((t - tw('приказывает')) / 0.7), v = pop(f, fps, tw('идти через') + 0.1);
+  const {t, f, fps, s, o} = useW(c), a = pop(f, fps, c.from + 0.3), b = pop(f, fps, tw('генералу Ефремову') - 0.05), g = cl((t - tw('приказывает')) / 0.7), v = pop(f, fps, tw('идти через') + 0.1);
   return (<Panel y={c.y} s={s} o={o} label="ПРИКАЗ 17 ЯНВАРЯ">
     <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 12, height: 264}}><Face img="zhukov" who="Ж" name="ЖУКОВ" role="ЗАПАДНЫЙ ФРОНТ" k={a} />
       <svg width={170} height={110}><path d={`M10,55 L${10 + 118 * g},55`} stroke={C.accent} strokeWidth={14} strokeLinecap="round" strokeOpacity={g > 0 ? 1 : 0} />{g > 0.1 && <path d={`M${10 + 118 * g},26 L${54 + 104 * g},55 L${10 + 118 * g},84 Z`} fill={C.accent} />}</svg>
@@ -174,7 +174,7 @@ const Clock: Wg<WK> = ({c}) => {
 };
 // два месяца встречного удара: 28 + 31 день
 const Days: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), tF = tw('пробивается'), tM = tw('весь март'), e = tw('весь март', 0, 'e') + 0.1, n = t < tM ? 28 * cl((t - tF) / (tM - tF)) : 28 + 31 * cl((t - tM) / (e - tM));
+  const {t, s, o} = useW(c), tF = T43 + 0.5, tM = tw('весь март'), e = tw('весь март', 0, 'e') + 0.1, n = t < tM ? 28 * cl((t - tF) / (tM - tF)) : 28 + 31 * cl((t - tM) / (e - tM));
   const cell = (i: number, cols: number) => { const on = i < n; return <div key={i} style={{width: 34, height: 34, borderRadius: 6, background: on ? C.sovHot : 'rgba(255,255,255,.10)', border: `2px solid ${on ? '#FFB3A8' : 'rgba(255,255,255,.16)'}`, boxSizing: 'border-box'}} />; };
   const mon = (l: string, a: number, k: number) => <div><div style={{...big(40, n > a ? C.accent : 'rgba(255,255,255,.5)'), marginBottom: 12}}>{l}</div><div style={{display: 'grid', gridTemplateColumns: 'repeat(7, 34px)', gap: 7}}>{Array.from({length: k}, (_, i) => cell(a + i, 7))}</div></div>;
   return (<Panel y={c.y} s={s} o={o} label="43-Я АРМИЯ БЬЁТ НАВСТРЕЧУ"><div style={{display: 'flex', justifyContent: 'center', gap: 60, marginTop: 14, height: 262}}>{mon('ФЕВРАЛЬ', 0, 28)}{mon('МАРТ', 28, 31)}</div></Panel>);
