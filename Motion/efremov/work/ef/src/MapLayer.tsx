@@ -3,7 +3,7 @@ import React, {createContext, useEffect, useState} from 'react';
 import {interpolate, Easing, useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender} from 'remotion';
 import {project, ptsD, MAP_W, MAP_H, LAKES, RIVERS, VOLGA_D, VAZUZA_D, DNEPR_D, UGRA_D, VORYA_D, BOX_OV, BOX_RZ, BOX_VZ, ENEMY_PH, W33, W_BEL, neckPolys, GROUPS} from './geo';
 import type {LL, BB, Box} from './geo';
-import {CAM, plateShift, PATHS, MARKERS, FRONT_TL, W33_TL, W33_ON, BEL_TL, BEL_ON, NECK_K, NECK_R, NECK_ON, LABELS, FIRES, CHIPS, RULERS, ICE_TL, FLOOD_TL, NIGHT_TL, ARCS, MOVERS, LINES, RINGS, GAP, CHUTES, GROUPS_T, LOCK} from './data';
+import {CAM, plateShift, PATHS, MARKERS, FRONT_TL, W33_TL, W33_ON, BEL_TL, BEL_ON, NECK_K, NECK_R, NECK_ON, LABELS, FIRES, CHIPS, RULERS, ICE_TL, FLOOD_TL, NIGHT_TL, ARCS, MOVERS, LINES, RINGS, GAP, LEAVES, CHUTES, GROUPS_T, LOCK} from './data';
 import {C, W, H, CX, CY, FONT} from './theme';
 
 const BASE = W / MAP_W;
@@ -160,6 +160,16 @@ const Chutes: React.FC<{t: number; s: number}> = ({t, s}) => (<g>{CHS.map((c, i)
   return (<g key={i} transform={`translate(${c.x + sway},${y}) scale(${k})`} strokeLinejoin="round"><path d="M-17,-14 Q-17,-34 0,-34 Q17,-34 17,-14 Q8,-19 0,-14 Q-8,-19 -17,-14 Z" fill="#F3F1E6" fillOpacity={o} stroke="#0B0F17" strokeOpacity={o} strokeWidth={2} /><path d="M-16,-14 L0,3 L16,-14 M0,-14 L0,3" fill="none" stroke="#F3F1E6" strokeWidth={1.6} strokeOpacity={0.9 * o} />
     {c.cargo ? <rect x={-7} y={1} width={14} height={12} rx={2} fill="#D8B25A" fillOpacity={o} stroke="#3E2A00" strokeOpacity={o} strokeWidth={2} /> : <circle cx={0} cy={6} r={5} fill="#FF6A5A" fillOpacity={o} stroke="#0B0F17" strokeOpacity={o} strokeWidth={2} />}</g>);
 })}</g>);
+// ── листовки: кружась, падают на котёл и остаются лежать ──
+const Leaves: React.FC<{t: number; s: number}> = ({t, s}) => {
+  if (t < LEAVES.from || t > LEAVES.to) return null;
+  const off = Math.min(1, (LEAVES.to - t) / 0.5);
+  return (<g>{Array.from({length: LEAVES.n}, (_, i) => {
+    const a = t - LEAVES.from - i * 0.11; if (a < 0) return null;
+    const g = hash(i, 41) * 6.283, r = Math.sqrt(hash(i, 42)), [x, y] = project(LEAVES.c[0] + Math.cos(g) * r * LEAVES.d[0], LEAVES.c[1] + Math.sin(g) * r * LEAVES.d[1]), u = Math.min(1, a / 2.2), h = 1 - u, sw = Math.sin(a * 4 + i * 1.3) * 26 * h / s, o = Math.min(1, a / 0.25) * off, k = (1.15 + 0.7 * h) / s;
+    return (<g key={i} transform={`translate(${x + sw},${y - 230 * h / s}) rotate(${Math.sin(a * 4 + i) * 38 * h + (hash(i, 43) - 0.5) * 50}) scale(${k},${k * (0.55 + 0.45 * Math.abs(Math.cos(a * 3.4 * (h > 0 ? 1 : 0))))})`}><rect x={-9} y={-12} width={18} height={24} rx={1.5} fill="#EFE6C8" fillOpacity={o} stroke="#0B0F17" strokeWidth={2} strokeOpacity={o} /><path d="M-5,-6 L5,-6 M-5,-1 L5,-1 M-5,4 L2,4" stroke="#5A4A2A" strokeWidth={2} strokeOpacity={o} /></g>);
+  })}</g>);
+};
 // ── группы, идущие к своим через Угру: одни доходят, другие гибнут по дороге ──
 const Groups: React.FC<{t: number; s: number}> = ({t, s}) => (<g>{GROUPS_T.map((w, wi) => t < w[0] || t > w[1] ? null : <g key={wi} fill="none" strokeLinecap="round" strokeLinejoin="round">{GROUPS.map((g, i) => {
   const a = t - w[0] - i * 0.16; if (a <= 0) return null;
@@ -246,7 +256,7 @@ export const MapLayer: React.FC<{cover?: boolean}> = ({cover}) => {
                 </g>
               );
             })}
-            <Movers t={t} s={s} /><Explosions t={t} s={s} /><Arcs t={t} s={s} /><Chutes t={t} s={s} /><Lock t={t} s={s} />
+            <Movers t={t} s={s} /><Explosions t={t} s={s} /><Arcs t={t} s={s} /><Leaves t={t} s={s} /><Chutes t={t} s={s} /><Lock t={t} s={s} />
             {MARKERS.map((m, i) => {
               if (t < m.from || t > m.to) return null;
               const [x, y] = project(m.at[0], m.at[1]), a = Easing.out(Easing.cubic)(Math.min(1, (t - m.from) / 0.5)) * Math.min(1, (m.to - t) / 0.5), p1 = Math.min(1, (t - m.from) * 0.8), ringA = p1 < 1 ? Math.min(1, p1 * 6) * (1 - p1) * 0.8 : 0, col = m.color || '#FFFFFF';

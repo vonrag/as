@@ -4,7 +4,7 @@ import os, sys
 from PIL import Image, ImageFilter
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {
-    'march': (95, 8, 1125, 648), 'wehrmacht': (160, 112, 1125, 712),
+    'march': (95, 8, 1125, 648), 'wehrmacht': (160, 112, 1125, 712), 'plane': (310, 28, 1095, 516), 'flood': (0, 170, 1125, 870), 'grave': (0, 90, 835, 609), 'monument': (60, 30, 1081, 665),
 }
 FACE = {'zhukov': (130, 0, 690, 560), 'belov': (5, 0, 725, 720)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]

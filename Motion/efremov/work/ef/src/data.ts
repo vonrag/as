@@ -158,6 +158,8 @@ export const MOVERS: Mover[] = [
 export const CHUTES: {from: number; to: number; r: number; c: LL; d: [number, number]; cargo?: boolean}[] = [
   {from: tw('десантники') - 0.9, to: tw('не могут'), r: 9, c: [34.12, 54.82], d: [0.2, 0.09]}, {from: T_AIR + 0.2, to: tw('этого мало', 0, 'e') + 0.3, r: 3.5, c: [34.74, 55.02], d: [0.13, 0.035], cargo: true},
 ];
+// листовки, падающие на котёл
+export const LEAVES = {from: T_2AP + 0.2, to: T_NO + 0.9, n: 30, c: [34.745, 55.015] as LL, d: [0.19, 0.05] as [number, number]};
 export type Line = {from: number; to: number; pts: LL[]; kind: 'rail' | 'road' | 'hwy'; dur: number};
 export const LINES: Line[] = [
   {from: T_VZ, to: T_GAP + 1.4, pts: TRAINS, kind: 'rail', dur: 1.4}, {from: T_VZ + 0.3, to: T_GAP + 1.0, pts: RAILS[1], kind: 'rail', dur: 1.2},
@@ -197,12 +199,12 @@ export type Call =
   | {k: 'stamp'; from: number; to: number; text: string; y?: number; rot?: number; color?: string; size?: number}
   | {k: 'card'; from: number; to: number; who?: string; name: string; text: string; y?: number; portrait?: string}
   | {k: 'title'; from: number; to: number; a: string; b: string; y?: number}
-  | {k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus'; from: number; to: number; y: number};
+  | {k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus' | 'leaflet'; from: number; to: number; y: number};
 const RED = '#FF5A4D', W_ = '#FFFFFF', GR = '#C9CED8';
 const Y = 470;
 const st = (from: number, to: number, text: string, color: string, o: {rot?: number; size?: number; y?: number} = {}): Call => ({k: 'stamp', from, to, text, color, y: Y, rot: -3, size: 70, ...o});
 const ti = (from: number, to: number, a: string, b: string): Call => ({k: 'title', from, to, a, b, y: 430});
-const wg = (k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus', from: number, to: number): Call => ({k, from, to, y: 430});
+const wg = (k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus' | 'leaflet', from: number, to: number): Call => ({k, from, to, y: 430});
 const CALLS_RAW: Call[] = [
   // ── хук ──
   wg('drop', -0.45, T_Q + 0.12), ti(T_Q + 0.15, tw('дошла до') - 0.1, '33-Я АРМИЯ', 'ГЕНЕРАЛА ЕФРЕМОВА'), st(tw('дошла до') - 0.05, tw('и осталась') - 0.05, 'ДОШЛА ДО ВЯЗЬМЫ', W_), st(tw('и осталась'), T_JAN - 0.3, 'ОДНА В ТЫЛУ ВРАГА?', C.accent, {rot: 3}),
@@ -218,7 +220,7 @@ const CALLS_RAW: Call[] = [
   wg('days', T43 - 0.05, T_RING - 0.1), st(T_RING - 0.05, T_HOLD - 0.1, 'КОЛЬЦО НЕ РАЗОМКНУТЬ', RED),
   // ── в кольце ──
   ti(T_HOLD - 0.05, T_AIR - 0.12, '2,5 МЕСЯЦА', 'В ПОЛНОМ ОКРУЖЕНИИ'), st(tw('но этого') - 0.05, T_MAR - 0.15, 'ЭТОГО МАЛО', RED, {rot: 3, size: 60}), wg('radio', T_MAR - 0.05, T_WND - 0.1), {k: 'counter', from: T_WND - 0.05, to: T_2AP - 0.1, n: 3000, text: 'РАНЕНЫХ', y: 430},
-  ti(T_2AP - 0.05, T_LEAF - 0.1, 'ЛИСТОВКА', 'ОТ НЕМЦЕВ'), st(tw('хвалят') - 0.05, tw('и предлагают') - 0.05, 'ХВАЛЯТ ХРАБРОСТЬ', W_, {size: 60}), st(tw('и предлагают'), T_NO - 0.15, 'ПРЕДЛАГАЮТ СДАТЬСЯ', GR, {rot: 3, size: 60}), st(T_NO - 0.08, T9 - 0.1, 'АРМИЯ НЕ СДАЁТСЯ', C.accent, {size: 78}),
+  wg('leaflet', T_2AP + 0.1, T_NO), st(T_NO + 0.02, T9 - 0.1, 'АРМИЯ НЕ СДАЁТСЯ', C.accent, {size: 78}),
   // ── самолёт ──
   ti(T9 - 0.05, T_SEND - 0.1, 'САМОЛЁТ', 'ПРИСЛАЛИ ЗА ГЕНЕРАЛОМ'), st(T_SEND - 0.05, T_STAY - 0.1, 'НА БОРТ — ЗНАМЁНА И РАНЕНЫЕ', W_, {rot: 3}), {k: 'card', from: T_STAY - 0.05, to: T12 - 0.1, who: 'Е', name: 'МИХАИЛ ЕФРЕМОВ · КОМАНДАРМ', text: 'Остаётся с солдатами', portrait: 'efremov', y: 470},
   // ── прорыв ──
@@ -247,13 +249,13 @@ export const MARKERS: Marker[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_SUP - 0.05, to: T_GAP - 0.1, img: 'wehrmacht', cap: 'НЕМЕЦКАЯ КОЛОННА НА ЗИМНЕЙ ДОРОГЕ', rot: -1.2}, {from: T_ARM - 0.02, to: T_100 - 0.2, img: 'march', cap: 'СОВЕТСКАЯ ПЕХОТА НА МАРШЕ', rot: 1.2}, {from: T_AIR - 0.05, to: T_MAR - 0.15, img: 'plane', cap: 'САМОЛЁТ НА СНЕЖНОЙ ПЛОЩАДКЕ', rot: -1.2},
-  {from: T_LEAF - 0.05, to: T_NO - 0.15, img: 'leaflet', cap: 'НЕМЕЦКАЯ ЛИСТОВКА, 1942', rot: 1.2, fit: 'contain'}, {from: T_UGRA - 0.05, to: T_LINK - 0.1, img: 'flood', cap: 'ВЕСЕННЯЯ РАСПУТИЦА, 1942', rot: -1.2}, {from: T_BUR - 0.05, to: T_WHO - 0.12, img: 'grave', cap: 'МОГИЛА ЕФРЕМОВА В СЛОБОДКЕ, 1942', rot: 1.2}, {from: T_LIE - 0.05, to: FIN_T - 0.05, img: 'monument', cap: 'ПАМЯТНИК ЕФРЕМОВУ В ВЯЗЬМЕ', rot: -1.2},
+  {from: T_SUP - 0.05, to: T_GAP - 0.1, img: 'wehrmacht', cap: 'НЕМЕЦКАЯ КОЛОННА НА ЗИМНЕЙ ДОРОГЕ', rot: -1.2}, {from: T_ARM - 0.02, to: T_100 - 0.2, img: 'march', cap: 'СОВЕТСКАЯ ПЕХОТА НА МАРШЕ', rot: 1.2}, {from: T_AIR - 0.05, to: T_MAR - 0.15, img: 'plane', cap: 'ТЯЖЁЛЫЙ САМОЛЁТ ТБ-3', rot: -1.2},
+  {from: T_UGRA - 0.05, to: T_LINK - 0.1, img: 'flood', cap: 'НЕМЕЦКАЯ МАШИНА В РАСПУТИЦУ', rot: -1.2}, {from: T_BUR - 0.05, to: T_WHO - 0.12, img: 'grave', cap: 'МОГИЛА ГЕНЕРАЛА ЕФРЕМОВА', rot: 1.2}, {from: T_LIE - 0.05, to: FIN_T - 0.05, img: 'monument', cap: 'ПАМЯТНИК ЕФРЕМОВУ В ВЯЗЬМЕ', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
 
 // выноски, которые по времени и месту пересекаются с фото-плашкой (y 440–905), уезжают под плашку
-const HGT: Record<string, number> = {counter: 260, stamp: 130, card: 190, title: 190, live: 230, drop: 440, duo: 405, clock: 380, days: 380, radio: 380, signal: 330, versus: 330};
+const HGT: Record<string, number> = {counter: 260, stamp: 130, card: 190, title: 190, live: 230, drop: 440, duo: 405, clock: 380, days: 380, radio: 380, signal: 330, versus: 330, leaflet: 400};
 export const CALL_H = (c: Call) => HGT[c.k];
 export const CALLS: Call[] = CALLS_RAW.map(c => {
   const y0 = (c as any).y ?? Y;

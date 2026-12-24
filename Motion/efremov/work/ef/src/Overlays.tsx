@@ -145,7 +145,7 @@ const Drop: Wg<WK> = ({c}) => {
     <svg width={740} height={218} style={{display: 'block', margin: '8px auto 0'}}><path d={D(i => lost.has(i))} fill="#5A6478" fillOpacity={0.38} /><path d={D(i => !lost.has(i) && !(u >= 1 && LEFT.has(i)))} fill="#FFFFFF" />{u >= 1 && <path d={D(i => LEFT.has(i))} fill={C.accent} />}</svg>
   </Panel>);
 };
-type WK = 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus';
+type WK = 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus' | 'leaflet';
 const Live: Wg<WK> = ({c}) => { const {t, s, o} = useW(c); return <Panel y={c.y} s={s} o={o} label="ДО ВЯЗЬМЫ"><div style={big(130)}>{Math.round(leftAt(t))} КМ</div></Panel>; };
 // приказ: Жуков → Ефремов
 const Face: React.FC<{img: string; who: string; name: string; role: string; k: number}> = ({img, who, name, role, k}) => (<div style={{width: 270, textAlign: 'center', opacity: cl(k), transform: `scale(${0.7 + 0.3 * k})`}}>
@@ -202,7 +202,20 @@ const Versus: Wg<WK> = ({c}) => {
   const box = (k: number, x: number, l1: string, l2: string, col: string) => <div style={{width: 392, height: 190, transform: `translateX(${(1 - k) * x}px)`, opacity: cl(k), background: 'rgba(8,12,22,.94)', border: `5px solid ${col}`, borderRadius: 22, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box'}}><div style={big(38, col)}>{l1}</div><div style={{...big(35, '#fff'), marginTop: 10}}>{l2}</div></div>;
   return (<div style={{position: 'absolute', top: c.y, left: 0, right: 0, opacity: o}}><div style={{...big(56, '#fff'), textAlign: 'center', textShadow: '0 4px 20px #000', marginBottom: 20}}>КТО ВИНОВАТ?</div><div style={{display: 'flex', justifyContent: 'center', gap: 110, position: 'relative'}}>{box(a, -160, 'ОШИБКА', 'КОМАНДАРМА?', '#FF6A5A')}{box(b, 160, 'ОШИБКА', 'ШТАБА ФРОНТА?', '#FF6A5A')}<div style={{position: 'absolute', left: '50%', top: 95, width: 90, height: 90, marginLeft: -45, marginTop: -45, borderRadius: 45, background: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${q})`, ...big(32, '#1B1400')}}>ИЛИ</div></div></div>);
 };
-const WGT: Record<WK, Wg<WK>> = {live: Live, drop: Drop, duo: Duo, clock: Clock, days: Days, radio: Radio, signal: Signal, versus: Versus};
+// листовка: две мысли из неё — вслед за голосом; перед словами «Армия не сдаётся» бумага рвётся
+const TEAR = '0% 0%, 100% 0%, 100% 50%, 92% 46%, 83% 52%, 74% 47%, 64% 53%, 55% 48%, 46% 54%, 36% 48%, 27% 53%, 17% 47%, 8% 52%, 0% 48%', TEAR2 = '0% 48%, 8% 52%, 17% 47%, 27% 53%, 36% 48%, 46% 54%, 55% 48%, 64% 53%, 74% 47%, 83% 52%, 92% 46%, 100% 50%, 100% 100%, 0% 100%';
+const Leaflet: Wg<WK> = ({c}) => {
+  const {t, f, fps, s} = useW(c), a = pop(f, fps, tw('хвалят') - 0.05), b = pop(f, fps, tw('предлагают') - 0.05), t0 = tw('сдаться', 0, 'e') + 0.02, q = cl((t - t0) / 0.55), e = q * q;
+  const page = (<div style={{width: 800, height: 344, boxSizing: 'border-box', background: '#E9E0C4', padding: '22px 34px', color: '#1B2233', fontFamily: FONT}}>
+    <div style={{display: 'flex', justifyContent: 'space-between', borderBottom: '4px solid #1B2233', paddingBottom: 10, fontWeight: 900, fontSize: 34, whiteSpace: 'nowrap'}}><span>НЕМЕЦКАЯ ЛИСТОВКА</span><span style={{color: '#A8342D'}}>2 АПРЕЛЯ</span></div>
+    <div style={{fontWeight: 800, fontSize: 26, marginTop: 12, color: '#5A4A2A'}}>О ЧЁМ В НЕЙ ГОВОРИЛОСЬ:</div>
+    <div style={{fontWeight: 900, fontSize: 46, marginTop: 18, whiteSpace: 'nowrap', opacity: cl(a), transform: `translateX(${(1 - a) * -40}px)`}}>ХВАЛЯТ ХРАБРОСТЬ АРМИИ</div>
+    <div style={{fontWeight: 900, fontSize: 56, marginTop: 36, whiteSpace: 'nowrap', color: '#A8342D', opacity: cl(b), transform: `translateX(${(1 - b) * -40}px)`}}>ПРЕДЛАГАЮТ СДАТЬСЯ</div>
+  </div>);
+  const half = (cp: string, dir: number) => <div style={{position: 'absolute', left: 0, top: 0, clipPath: `polygon(${cp})`, transform: `translate(${dir * 130 * e}px, ${(dir < 0 ? -40 : 170) * e}px) rotate(${dir * 13 * e}deg)`, opacity: 1 - cl((q - 0.55) / 0.45)}}>{page}</div>;
+  return (<div style={{position: 'absolute', top: c.y, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><div style={{position: 'relative', width: 800, height: 344, transform: `scale(${0.6 + 0.4 * s}) rotate(${1.2 - 4 * (1 - s)}deg)`, opacity: cl(s), filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.6))'}}>{q > 0 ? <>{half(TEAR, -1)}{half(TEAR2, 1)}</> : page}</div></div>);
+};
+const WGT: Record<WK, Wg<WK>> = {leaflet: Leaflet, live: Live, drop: Drop, duo: Duo, clock: Clock, days: Days, radio: Radio, signal: Signal, versus: Versus};
 export const Callouts: React.FC = () => {
   const {t} = useT();
   return <>{CALLS.map((c, i) => {
