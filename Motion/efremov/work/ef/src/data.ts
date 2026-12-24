@@ -205,7 +205,7 @@ const ti = (from: number, to: number, a: string, b: string): Call => ({k: 'title
 const wg = (k: 'live' | 'drop' | 'duo' | 'clock' | 'days' | 'radio' | 'signal' | 'versus', from: number, to: number): Call => ({k, from, to, y: 430});
 const CALLS_RAW: Call[] = [
   // ── хук ──
-  wg('drop', 0.03, T_Q + 0.12), ti(T_Q + 0.15, tw('дошла до') - 0.1, '33-Я АРМИЯ', 'ГЕНЕРАЛА ЕФРЕМОВА'), st(tw('дошла до') - 0.05, tw('и осталась') - 0.05, 'ДОШЛА ДО ВЯЗЬМЫ', W_), st(tw('и осталась'), T_JAN - 0.3, 'ОДНА В ТЫЛУ ВРАГА?', C.accent, {rot: 3}),
+  wg('drop', -0.45, T_Q + 0.12), ti(T_Q + 0.15, tw('дошла до') - 0.1, '33-Я АРМИЯ', 'ГЕНЕРАЛА ЕФРЕМОВА'), st(tw('дошла до') - 0.05, tw('и осталась') - 0.05, 'ДОШЛА ДО ВЯЗЬМЫ', W_), st(tw('и осталась'), T_JAN - 0.3, 'ОДНА В ТЫЛУ ВРАГА?', C.accent, {rot: 3}),
   // ── разрыв и приказ ──
   ti(T_JAN - 0.05, T_VZ - 0.1, 'НЕМЦЕВ ОТБРОСИЛИ', 'ОТ МОСКВЫ'), st(T_VZ - 0.05, T_SUP - 0.1, 'ВЯЗЬМА — У НЕМЦЕВ', GR),
   st(T_GAP, T_40 - 0.1, 'РАЗРЫВ В ОБОРОНЕ', C.accent, {rot: 3}), {k: 'counter', from: T_40 - 0.05, to: T17 - 0.1, n: 40, text: 'КМ ПОЧТИ БЕЗ ВОЙСК', y: 430}, wg('duo', T17, T_ARM - 0.1),
@@ -214,7 +214,7 @@ const CALLS_RAW: Call[] = [
   // ── коридор ──
   st(T_ROAD + 0.1, T_COR - 0.1, 'ВСЁ — НА ОДНОЙ ДОРОГЕ', W_, {rot: 3}), ti(T_COR - 0.05, tw('прикрывают') - 0.1, 'КОРИДОР', 'ШИРИНОЙ 4–5 КМ'), st(tw('прикрывают') - 0.05, T3 - 0.1, 'ТОЛЬКО ПОЛК И БАТАЛЬОН', RED), wg('clock', T3 - 0.05, T_DOOR - 0.1), st(T_DOOR - 0.05, T_BEL - 0.1, 'ДВЕРЬ ЗАХЛОПНУЛАСЬ', RED, {rot: 3}),
   // ── соседи по тылу и встречный удар ──
-  st(T_BEL - 0.05, tw('дерутся') + 0.1, 'В ТОМ ЖЕ ТЫЛУ ВРАГА', W_), {k: 'card', from: tw('дерутся') + 0.15, to: T_NOT - 0.1, who: 'Б', name: 'ПАВЕЛ БЕЛОВ · КАВАЛЕРИЙСКИЙ КОРПУС', text: 'Дерётся в том же тылу', portrait: 'belov', y: 470}, st(T_NOT - 0.05, T43 - 0.1, 'ДОРОГУ НЕ ОТКРЫТЬ', GR, {rot: 3}),
+  st(T_BEL - 0.05, tw('дерутся') + 0.1, 'В ТОМ ЖЕ ТЫЛУ ВРАГА', W_), {k: 'card', from: tw('дерутся') + 0.15, to: T_NOT - 0.1, who: 'Б', name: 'ПАВЕЛ БЕЛОВ · КАВКОРПУС', text: 'Дерётся в том же тылу', portrait: 'belov', y: 470}, st(T_NOT - 0.05, T43 - 0.1, 'ДОРОГУ НЕ ОТКРЫТЬ', GR, {rot: 3}),
   wg('days', T43 - 0.05, T_RING - 0.1), st(T_RING - 0.05, T_HOLD - 0.1, 'КОЛЬЦО НЕ РАЗОМКНУТЬ', RED),
   // ── в кольце ──
   ti(T_HOLD - 0.05, T_AIR - 0.12, '2,5 МЕСЯЦА', 'В ПОЛНОМ ОКРУЖЕНИИ'), st(tw('но этого') - 0.05, T_MAR - 0.15, 'ЭТОГО МАЛО', RED, {rot: 3, size: 60}), wg('radio', T_MAR - 0.05, T_WND - 0.1), {k: 'counter', from: T_WND - 0.05, to: T_2AP - 0.1, n: 3000, text: 'РАНЕНЫХ', y: 430},
@@ -247,7 +247,7 @@ export const MARKERS: Marker[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_SUP - 0.05, to: T_GAP - 0.1, img: 'wehrmacht', cap: 'НЕМЕЦКИЕ ВОЙСКА ЗИМОЙ 1942-ГО', rot: -1.2}, {from: T_ARM - 0.02, to: T_100 - 0.2, img: 'march', cap: 'НА МАРШЕ, ЗИМА 1942-ГО', rot: 1.2}, {from: T_AIR - 0.05, to: T_MAR - 0.15, img: 'plane', cap: 'САМОЛЁТ НА СНЕЖНОЙ ПЛОЩАДКЕ', rot: -1.2},
+  {from: T_SUP - 0.05, to: T_GAP - 0.1, img: 'wehrmacht', cap: 'НЕМЕЦКАЯ КОЛОННА НА ЗИМНЕЙ ДОРОГЕ', rot: -1.2}, {from: T_ARM - 0.02, to: T_100 - 0.2, img: 'march', cap: 'СОВЕТСКАЯ ПЕХОТА НА МАРШЕ', rot: 1.2}, {from: T_AIR - 0.05, to: T_MAR - 0.15, img: 'plane', cap: 'САМОЛЁТ НА СНЕЖНОЙ ПЛОЩАДКЕ', rot: -1.2},
   {from: T_LEAF - 0.05, to: T_NO - 0.15, img: 'leaflet', cap: 'НЕМЕЦКАЯ ЛИСТОВКА, 1942', rot: 1.2, fit: 'contain'}, {from: T_UGRA - 0.05, to: T_LINK - 0.1, img: 'flood', cap: 'ВЕСЕННЯЯ РАСПУТИЦА, 1942', rot: -1.2}, {from: T_BUR - 0.05, to: T_WHO - 0.12, img: 'grave', cap: 'МОГИЛА ЕФРЕМОВА В СЛОБОДКЕ, 1942', rot: 1.2}, {from: T_LIE - 0.05, to: FIN_T - 0.05, img: 'monument', cap: 'ПАМЯТНИК ЕФРЕМОВУ В ВЯЗЬМЕ', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));
