@@ -1,12 +1,12 @@
-"""Подготовка фото для шортса про 33-ю армию: обрезка значка Google Lens и рамок, увеличение, портреты 400×400.
+"""Подготовка фото для шортса про Чосинское водохранилище: обрезка значка Google Lens и рамок, увеличение, портреты 400×400.
 usage: python3 scripts/prep/newphotos.py MATERIALS PUBLIC [key …]"""
 import os, sys
 from PIL import Image, ImageFilter
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {
-    'march': (95, 8, 1125, 648), 'wehrmacht': (160, 112, 1125, 712), 'plane': (310, 28, 1095, 516), 'flood': (0, 170, 1125, 870), 'grave': (0, 90, 835, 609), 'monument': (60, 30, 1081, 665),
+    'chinese': (160, 140, 1125, 740), 'airlift': (160, 8, 1125, 608), 'blown': (160, 100, 1125, 700),
 }
-FACE = {'zhukov': (130, 0, 690, 560), 'belov': (5, 0, 725, 720)}
+FACE = {}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')

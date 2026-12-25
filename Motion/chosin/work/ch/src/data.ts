@@ -151,7 +151,7 @@ export const ICE_T: [number, number] = [T_ICE - 1.3, T_W + 0.2];
 // подписи на карте (постоянного размера)
 export const LABELS: {t: string; at: LL; z: [number, number]; sz?: number; hide?: [number, number][]; col?: string}[] = [
   {t: 'CHINA', at: [127.3, 42.45], z: [1, 2.6], sz: 34}, {t: 'CHINA', at: [126.9, 41.95], z: [3.6, 5.6], sz: 34}, {t: 'NORTH KOREA', at: [126.75, 40.2], z: [1.3, 2.6], sz: 28}, {t: 'SOUTH KOREA', at: [127.9, 36.6], z: [1.3, 2.6], sz: 28}, {t: 'YALU RIVER', at: [126.0, 41.35], z: [3.6, 5.6], sz: 24, col: '#A9D0FF'},
-  {t: 'CHOSIN RESERVOIR', at: [127.18, 40.432], z: [14, 60], sz: 26, col: '#D9ECFF', hide: [[-1, T_Q - 0.1], [T_SLOW - 1, T_12 + 1], [T_20 + 0.2, T_E + 0.8], [T_REF - 1, T_BUT + 2]]},
+  {t: 'CHOSIN RESERVOIR', at: [127.18, 40.432], z: [14, 60], sz: 26, col: '#D9ECFF', hide: [[-1, T_Q - 0.1], [T_SLOW - 1, T_12 + 1], [T_20 + 0.2, T_E + 0.8], [T_FLY - 0.6, T_BUT + 2]]},
 ];
 export type Ruler = {from: number; to: number; a: LL; b: LL; label: string};
 export const RULERS: Ruler[] = [];
@@ -208,7 +208,7 @@ export const MARKERS: Marker[] = [
   {from: T_STO, to: T_12, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_STO, to: T_ORD + 1.0, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'},
   {from: T27 + 0.6, to: T_E + 0.2, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T27 + 0.8, to: T_20 + 0.3, at: CITY.sinhung, label: 'SINHUNG-NI', color: W_, side: 'right'}, {from: T27 + 1.0, to: T_20 + 0.3, at: CITY.hagaru, label: 'HAGARU-RI', color: W_, side: 'right'}, {from: T27 + 1.2, to: T_20 + 0.3, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'},
   {from: T_1000 + 0.3, to: T_FOX - 0.6, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_W + 0.6, to: T_FOX - 0.6, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T_TOK - 0.2, to: T_FOX - 0.5, at: CITY.toktong, label: 'TOKTONG PASS', color: AMB, side: 'left'},
-  {from: T_14 + 0.4, to: T_HAG + 0.1, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left', below: true}, {from: T_14 + 0.4, to: T_BUT + 0.5, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_REF + 0.8, to: T_BUT + 1.8, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'}, {from: T_BUT + 0.7, to: T_BLOWN + 0.1, at: CITY.bridge, label: 'FUNCHILIN PASS', color: AMB, side: 'right'},
+  {from: T_14 + 0.4, to: T_HAG + 0.1, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left', below: true}, {from: T_14 + 0.4, to: T_FLY + 0.1, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_REF, to: T_BUT + 0.5, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_REF + 0.8, to: T_BUT + 1.8, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'}, {from: T_BUT + 0.7, to: T_BLOWN + 0.1, at: CITY.bridge, label: 'FUNCHILIN PASS', color: AMB, side: 'right'},
   {from: BR_OUT + 0.2, to: T_SHIPS, at: CITY.hungnam, label: 'HUNGNAM', color: AMB, side: 'right'}, {from: T_SHIPS, to: T_LOSS + 0.2, at: CITY.pusan, label: 'PUSAN', color: W_, side: 'left'},
   {from: T_WON + 0.8, to: END, at: CITY.hungnam, label: 'HUNGNAM', color: AMB, side: 'right'}, {from: T_WON + 0.6, to: END, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T_WON + 0.7, to: END, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'},
 ];
@@ -220,7 +220,7 @@ export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; im
 const PLATES_RAW: Plate[] = [
   {from: T_SLIP + 0.18, to: T27 - 0.1, img: 'chinese', cap: 'CHINESE TROOPS IN KOREA', rot: 1.2},
   {from: T_W - 0.02, to: T_TOK + 0.35, img: 'column', cap: 'MARINE COLUMN ON THE ROAD · DEC 1950', rot: -1.2},
-  {from: T_FLY - 0.05, to: T_REF - 0.12, img: 'airlift', cap: 'WOUNDED WAIT FOR A PLANE · HAGARU-RI', rot: 1.2},
+  {from: T_FLY - 0.05, to: T_REF - 0.12, img: 'airlift', cap: 'LOADING THE WOUNDED · US AIR FORCE', rot: 1.2},
   {from: T_BLOWN - 0.65, to: BR_IN - 0.02, img: 'blown', cap: 'THE BLOWN BRIDGE · FUNCHILIN PASS', rot: -1.2},
   {from: T_2D - 0.05, to: T_TRAC - 0.12, img: 'treadway', cap: 'THE NEW BRIDGE · FUNCHILIN PASS', rot: 1.2},
   {from: T_SHIPS + 0.1, to: T_LOSS - 0.12, img: 'refugees', cap: 'EVACUATION · HUNGNAM, DEC 1950', rot: -1.2},
