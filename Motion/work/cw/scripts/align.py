@@ -1,0 +1,38 @@
+import json,re,difflib,sys
+sc='/tmp/claude-0/s/165051780729/scratchpad/'
+S=json.load(open('src/words.json')); A=json.load(open(sc+'asr_words.json'))
+norm=lambda w:re.sub(r'[^0-9a-zа-яё]','',w.lower().replace('ё','е'))
+a=[norm(x['w']) for x in S]; b=[norm(x['w']) for x in A]
+sm=difflib.SequenceMatcher(None,a,b,autojunk=False)
+st=[None]*len(a); en=[None]*len(a); n=0
+for blk in sm.get_matching_blocks():
+    for k in range(blk.size):
+        st[blk.a+k]=A[blk.b+k]['s']; en[blk.a+k]=A[blk.b+k]['e']; n+=1
+# fuzzy fill: unmatched script words inside gaps map to ASR words proportionally
+print('точных совпадений',n,'из',len(a))
+# interpolate gaps using known neighbours, distributing by char weight
+audio_end=A[-1]['e']
+i=0
+while i<len(a):
+    if st[i] is None:
+        j=i
+        while j<len(a) and st[j] is None: j+=1
+        t0=en[i-1] if i>0 else 0.0
+        t1=st[j] if j<len(a) else audio_end
+        wt=[len(a[k])+1 for k in range(i,j)]; tot=sum(wt); t=t0
+        for k,w in zip(range(i,j),wt):
+            d=(t1-t0)*w/tot; st[k]=t; en[k]=t+d; t+=d
+        i=j
+    else: i+=1
+out=[]
+prev=0
+for i in range(len(a)):
+    s=max(st[i],prev); e=max(en[i],s+0.08); out.append({'w':S[i]['w'],'s':round(s,3),'e':round(e,3)}); prev=e
+# close tiny gaps inside sentences: end of word = max(e, next start if gap<0.25)
+for i in range(len(out)-1):
+    g=out[i+1]['s']-out[i]['e']
+    if 0<g<0.25: out[i]['e']=out[i+1]['s']
+json.dump(out,open('src/audio-words.json','w'),ensure_ascii=False)
+print('конец речи',out[-1]['e'])
+bad=[(S[i]['w'],round(out[i]['e']-out[i]['s'],2)) for i in range(len(out)) if out[i]['e']-out[i]['s']>1.6]
+print('длинные слова',bad)

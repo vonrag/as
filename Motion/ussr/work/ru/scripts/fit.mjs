@@ -1,0 +1,12 @@
+import {geoConicEqualArea, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import fs from 'fs';
+const w=JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-50m.json'));
+const ids=['643','804','112','498','440','428','233','268','051','031','398','860','795','417','762'];
+const fs_=feature(w,w.objects.countries).features;
+const ussr={type:'FeatureCollection',features:fs_.filter(f=>ids.includes(String(f.id).padStart(3,'0')))};
+console.log(ussr.features.length);
+const p=geoConicEqualArea().parallels([45,70]).rotate([-70,0]).center([0,57]);
+p.fitWidth(930,ussr);
+console.log(p.scale(),p.translate(),p.center(),p.rotate());
+const b=geoPath(p).bounds(ussr);console.log(b);
