@@ -162,7 +162,7 @@ export const CHIPS: Chip[] = [
   {n: '8TH ARMY', at: [126.0, 39.35], from: T_UN + 0.5, to: T_DIV - 0.1, ours: true}, {n: 'X CORPS', at: [127.9, 39.95], from: T_UN + 0.9, to: T_DIV - 0.1, ours: true}, {n: '1ST MARINE DIVISION', at: [127.72, 40.13], from: T_DIV + 0.9, to: T_SM - 0.1, ours: true},
   {n: '12 CHINESE DIVISIONS', at: [126.85, 40.72], from: T_SLIP - 0.2, to: T27 - 0.3, ours: false},
   {n: '2,500 US SOLDIERS', at: [127.285, 40.532], from: T_E + 0.7, to: T_COL - 0.1, ours: true}, {n: 'HILL 1221', at: [127.292, 40.4455], from: T_COL + 0.5, to: T_1000 + 0.4, ours: false},
-  {n: '5TH + 7TH MARINES', at: [127.135, 40.497], from: T_W + 0.8, to: T_FOX - 0.7, ours: true}, {n: 'FOX COMPANY', at: [127.166, 40.3935], from: T_FOX + 0.1, to: T_14 - 0.1, ours: true},
+  {n: '5TH + 7TH MARINES', at: [127.09, 40.443], from: T_W + 0.8, to: T_TOK - 0.3, ours: true}, {n: 'FOX COMPANY', at: [127.166, 40.3935], from: T_FOX + 0.1, to: T_14 - 0.1, ours: true},
   {n: 'REAR GUARD', at: off(t => llOn(MSR, tailAt(t)), -0.012, 0.022), from: T_14 + 0.5, to: T_HAG - 0.1, ours: true}, {n: '1ST MARINE DIVISION', at: off(headLL, -0.05, 0.012), from: T_REF + 1.4, to: T_BUT + 0.3, ours: true}, {n: 'BLOWN BRIDGE', at: [127.2895, 40.2262], from: T_BLOWN + 0.2, to: BR_IN + 0.5, ours: false},
 ];
 
@@ -204,7 +204,7 @@ const AMB = '#FFC531';
 export const MARKERS: Marker[] = [
   {from: T_Q + 0.2, to: T_NOV - 0.4, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T_Q + 0.2, to: T_NOV - 0.4, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'},
   {from: T_UN, to: T_DIV + 0.2, at: CITY.pyongyang, label: 'PYONGYANG', color: GR, side: 'left'}, {from: T_NOV + 0.8, to: T_DIV + 0.2, at: CITY.seoul, label: 'SEOUL', color: W_, side: 'left'}, {from: T_NOV + 0.8, to: T_DIV + 0.2, at: CITY.pusan, label: 'PUSAN', color: W_, side: 'right'},
-  {from: T_DIV + 0.6, to: T_SLOW + 1.0, at: CITY.hungnam, label: 'HUNGNAM', color: AMB, side: 'right'}, {from: T_DIV + 0.8, to: T_SLOW + 1.0, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'},
+  {from: T_DIV + 0.6, to: T_SM + 0.1, at: CITY.hungnam, label: 'HUNGNAM', color: AMB, side: 'right'}, {from: T_DIV + 0.8, to: T_SLOW + 1.0, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'},
   {from: T_STO, to: T_12, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_STO, to: T_ORD + 1.0, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'},
   {from: T27 + 0.6, to: T_E + 0.2, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T27 + 0.8, to: T_20 + 0.3, at: CITY.sinhung, label: 'SINHUNG-NI', color: W_, side: 'right'}, {from: T27 + 1.0, to: T_20 + 0.3, at: CITY.hagaru, label: 'HAGARU-RI', color: W_, side: 'right'}, {from: T27 + 1.2, to: T_20 + 0.3, at: CITY.koto, label: 'KOTO-RI', color: W_, side: 'right'},
   {from: T_1000 + 0.3, to: T_FOX - 0.6, at: CITY.hagaru, label: 'HAGARU-RI', color: AMB, side: 'right'}, {from: T_W + 0.6, to: T_FOX - 0.6, at: CITY.yudam, label: 'YUDAM-NI', color: W_, side: 'left'}, {from: T_TOK - 0.2, to: T_FOX - 0.5, at: CITY.toktong, label: 'TOKTONG PASS', color: AMB, side: 'left'},

@@ -7,7 +7,7 @@ CROP = {
     'column': (200, 250, 2858, 1903),
     'chinese': (160, 140, 1125, 740), 'airlift': (160, 8, 1125, 608), 'blown': (160, 100, 1125, 700),
 }
-FACE = {}
+FACE = {'smith': (186, 0, 1443, 1257)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')
