@@ -4,6 +4,7 @@ import os, sys
 from PIL import Image, ImageFilter
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {
+    'column': (200, 250, 2858, 1903),
     'chinese': (160, 140, 1125, 740), 'airlift': (160, 8, 1125, 608), 'blown': (160, 100, 1125, 700),
 }
 FACE = {}
@@ -12,7 +13,7 @@ for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')
     if (keys and k not in keys) or not os.path.exists(p): continue
     im = Image.open(p).convert('L').convert('RGB').crop(b)
-    f = max(1.0, min(2.0, 1500 / im.width))
+    f = min(2.0, 1500 / im.width)
     im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
     im.save(os.path.join(out, 'photos', k + '.jpg'), quality=92); print(k, im.size)
 for k, b in FACE.items():

@@ -14,6 +14,8 @@ About the numbers: 120,000 is the usual estimate for the Chinese 9th Army Group.
 
 Sources: US Marine Corps official history (Montross & Canzona, "The Chosin Reservoir Campaign"), National Museum of the US Air Force.
 
+Photos: US Marine Corps, US Navy (Naval History and Heritage Command), National Archives, via Wikimedia Commons.
+
 History on the map — battles that changed the world, in under 3 minutes.
 
 #ChosinReservoir #KoreanWar #History #USMC #Marines #ChosinFew #MilitaryHistory #HistoryShorts #1950 #FrozenChosin
