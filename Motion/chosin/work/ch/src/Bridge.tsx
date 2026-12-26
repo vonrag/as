@@ -1,6 +1,6 @@
 import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, FONT, W, H} from './theme';
+import {C, FONT, W, H, PHOTOS} from './theme';
 import {BR_IN, BR_SKY, BR_DECK, BR_TOP, BR_FRONT, BR_NIGHT, BR_OUT, T_NTR, T_NTA, T_NWAY, T_DROP, T_8, T_PARA, T_2D, T_TRAC, T_BRK, T_ENG, T_APART, T_NOWT, T_2IN, T_JEEP, T_HALF, T_ALL, T_ROLL, T_PLACE, tw} from './data';
 import {oldT} from './warp';
 
@@ -90,6 +90,7 @@ const DeckS: Sh = ({t, f, fps}) => { const tb = tw('right through') - 0.05, u = 
     <Deck k={i => eo((t - T_2D - 0.15 - i * 0.24) / 0.42)} hole={dr} />
     {a > 0 && a < 2.2 && DEB.map((d, i) => <rect key={i} x={-d.w / 2} y={-5} width={d.w} height={10} fill="#C9A06A" stroke={INK} strokeWidth={2.5} transform={`translate(${d.x + d.vx * a},${ROAD - 8 + d.vy * a + 420 * a * a}) rotate(${d.r + d.sp * a})`} />)}
     {a > 0 && a < 0.7 && <circle cx={620} cy={ROAD - 12} r={40 + 190 * eo(a / 0.7)} fill="none" stroke="#FFD9A0" strokeWidth={10} strokeOpacity={1 - a / 0.7} />}</Svg>
+    {!PHOTOS.treadway && t < T_TRAC - 0.12 && <div style={{opacity: cl((T_TRAC - 0.12 - t) / 0.2)}}><Head a="THE NEW BRIDGE" b="IS IN PLACE" k={pop(f, fps, T_2D + 0.05)} k2={pop(f, fps, T_PLACE)} /></div>}
     {t > T_TRAC - 0.1 && t < tb - 0.02 && <Head a="FIRST ACROSS:" b="A TRACTOR" k={pop(f, fps, T_TRAC)} />}{t >= tb - 0.02 && <Head a="THE MIDDLE" b="BREAKS THROUGH" k={bk} />}
     </>); };
 

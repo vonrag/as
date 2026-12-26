@@ -285,7 +285,7 @@ export const Weather: React.FC = () => {
 export const Plates: React.FC = () => {
   const {t, f, fps} = useT();
   const p = PLATES.find(x => t >= x.from && t < x.to);
-  if (!p) return null;
+  if (!p || !PHOTOS[p.img]) return null;   // нет снимка — нет таблички (камера при этом не меняется)
   const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}});
   const out = Math.min(1, (p.to - t) / 0.25);
   const k = (t - p.from) / (p.to - p.from);
