@@ -167,7 +167,7 @@ const Pincer: Wg<WK> = ({c}) => {
 };
 // уличные бои: две недели, квартал за кварталом
 const Blocks: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), n = 14 * cl((t - T_FI - 0.1) / (tw('недели', 0, 'e') + 0.1 - T_FI)), own = (i: number) => Math.sin(i * 2.4 + 0.6 + Math.max(0, t - T_KV) * (1.1 + rnd(i, 3) * 1.5)) > 0;
+  const {t, s, o} = useW(c), n = 14 * cl((t - T_FI - 0.1) / (tw('недели') - 0.05 - T_FI)), own = (i: number) => Math.sin(i * 2.4 + 0.6 + Math.max(0, t - T_KV) * (1.1 + rnd(i, 3) * 1.5)) > 0;
   return (<Panel y={c.y} s={s} o={o} label="БОИ ЗА ГОРОД"><div style={big(92)}>ДЕНЬ {Math.max(1, Math.round(n))}</div><div style={{display: 'flex', gap: 8, marginTop: 14, justifyContent: 'center'}}>{Array.from({length: 14}, (_, i) => { const on = n > i + 0.4, r = own(i); return <div key={i} style={{width: 48, height: 78, borderRadius: 9, boxSizing: 'border-box', border: `3px solid ${on ? (r ? '#FFB3A8' : '#E9EEF5') : 'rgba(255,255,255,.16)'}`, background: on ? (r ? '#C93A30' : '#8C96A8') : 'rgba(255,255,255,.05)'}} />; })}</div></Panel>);
 };
 // три армии почти в кольце
