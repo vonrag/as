@@ -160,8 +160,8 @@ const Hook: Wg<WK> = ({c}) => {
 const Corps: Wg<WK> = ({c}) => {
   const {f, fps, t, s, o} = useW(c), a = cl((t - T_200 + 0.1) / 0.8), b = cl((t - T_20K + 0.1) / 0.9), kb = pop(f, fps, T_20K - 0.1), n1 = Math.round(20 * a), n2 = Math.round(20 * b);
   return (<Panel y={c.y} s={s} o={o} label="МОТОРИЗОВАННЫЙ КОРПУС"><svg width={840} height={318} style={{display: 'block', margin: '10px auto 0'}}>
-    <rect y={0} width={840} height={150} rx={16} fill="rgba(255,255,255,.06)" /><text x={24} y={92} {...tx(82, C.accent)}>{Math.round(200 * a)}</text><text x={26} y={130} {...tx(27)}>ТАНКОВ</text>{Array.from({length: 20}, (_, i) => <TankI key={i} x={306 + (i % 10) * 55} y={i < 10 ? 46 : 104} k={0.8} o={i < n1 ? 1 : 0.13} />)}
-    <g opacity={Math.max(0.16, cl(kb))}><rect y={166} width={840} height={150} rx={16} fill="rgba(255,255,255,.06)" /><text x={24} y={250} {...tx(66, C.accent)}>{ru(Math.round(20 * b) * 1000)}</text><text x={26} y={294} {...tx(27)}>СОЛДАТ</text>{Array.from({length: 20}, (_, i) => <path key={i} d={MAN(0, 0)} transform={`translate(${312 + (i % 10) * 52},${i < 10 ? 176 : 244}) scale(1.36)`} fill={i < n2 ? '#C9CED8' : 'rgba(255,255,255,.12)'} />)}</g></svg></Panel>);
+    <rect y={0} width={840} height={150} rx={16} fill="rgba(255,255,255,.06)" /><text x={24} y={92} {...tx(82, C.accent)} opacity={t < T_200 - 0.08 ? 0 : 1}>{Math.round(200 * a)}</text><text x={26} y={130} {...tx(27)}>ТАНКОВ</text>{Array.from({length: 20}, (_, i) => <TankI key={i} x={306 + (i % 10) * 55} y={i < 10 ? 46 : 104} k={0.8} o={i < n1 ? 1 : t < T_200 - 0.08 ? 0.18 + 0.3 * Math.max(0, Math.sin(t * 5 - i * 0.55)) : 0.18} />)}
+    <g opacity={Math.max(0.16, cl(kb))}><rect y={166} width={840} height={150} rx={16} fill="rgba(255,255,255,.06)" /><text x={24} y={250} {...tx(66, C.accent)} opacity={t < T_20K - 0.08 ? 0 : 1}>{ru(Math.round(20 * b) * 1000)}</text><text x={26} y={294} {...tx(27)}>СОЛДАТ</text>{Array.from({length: 20}, (_, i) => <path key={i} d={MAN(0, 0)} transform={`translate(${312 + (i % 10) * 52},${i < 10 ? 176 : 244}) scale(1.36)`} fill={i < n2 ? '#C9CED8' : 'rgba(255,255,255,.12)'} />)}</g></svg></Panel>);
 };
 // два училища поднимают по тревоге
 const Schools: Wg<WK> = ({c}) => {
@@ -236,6 +236,7 @@ const FlagP = (t: number, w = 62, h = 40) => { const y = (x: number) => 4.5 * Ma
 const FlagW: Wg<WK> = ({c}) => {
   const {f, fps, t, s, o} = useW(c), fl = pop(f, fps, T_FLAG - 0.1), own = t >= T_POK - 0.05, red = t >= T_FLAG - 0.05, q = pop(f, fps, T_POK + 0.2), dx = Math.max(0, 1 - (t - c.from) / 2.2);
   return (<Panel y={c.y} s={s} o={o} label="СО СТОРОНЫ МОСКВЫ"><div style={big(76, own ? '#fff' : red ? '#FF5A4D' : C.accent)}>{own ? 'ПОДКРЕПЛЕНИЕ?' : red ? 'КРАСНЫЙ ФЛАГ' : '15 ТАНКОВ'}</div><svg width={840} height={228} style={{display: 'block', margin: '6px auto 0'}}><Road y={176} w={840} t={-t * 0.9} h={64} />
+    <g opacity={cl((t - tw('идут к') + 0.05) / 0.25) * cl((T_FLAG - 0.3 - t) / 0.25)}><text x={8} y={62} {...tx(34, '#FF8A7A')}>← К РУБЕЖУ</text></g><g opacity={cl((t - tw('со стороны') + 0.05) / 0.25) * cl((T_POK - t) / 0.25)}><text x={832} y={62} textAnchor="end" {...tx(34, C.accent)}>ОТ МОСКВЫ</text></g>
     {Array.from({length: 5}, (_, i) => <g key={i} transform={`translate(${340 + i * 118 + 260 * dx * dx},${166 + Math.sin(t * 19 + i) * 1.2}) scale(-1,1)`}><TankI x={0} y={0} k={1.55} /></g>)}
     <g transform={`translate(${190 + 260 * dx * dx},${158 + Math.sin(t * 19) * 1.2})`}><g transform="scale(-1,1)"><TankI x={0} y={0} k={2.1} /></g><g opacity={cl(fl)} transform={`translate(6,-34) scale(${0.6 + 0.4 * fl})`}><path d="M0,0 L0,-104" stroke="#E9EEF5" strokeWidth={6} strokeLinecap="round" /><path d={FlagP(t, 92, 58)} transform="translate(2,-104)" fill="#E2281E" stroke="#0B0F17" strokeWidth={3.4} strokeLinejoin="round" /></g></g>
     {own && [0, 1].map(i => <g key={i} transform={`translate(${46 + i * 48},${158 - 5 * Math.abs(Math.sin(t * 6 + i))})`}><Cad x={0} y={0} k={1.15 * q} /><path d="M12,2 L28,-26" stroke="#FFB3A8" strokeWidth={7} strokeLinecap="round" opacity={cl(q)} /></g>)}</svg></Panel>);
@@ -271,7 +272,7 @@ const Barn: Wg<WK> = ({c}) => {
 // потери: фигурка — сто человек
 const Loss: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), u = cl((t - T_2T + 0.15) / 1.0), n = Math.round(25 * u);
-  return (<Panel y={c.y} s={s} o={o} label="ПОГИБЛИ, ПО САМОЙ ЧАСТОЙ ОЦЕНКЕ"><div style={big(116, '#FF6A5A')}>≈{ru(n * 100)}</div><svg width={840} height={168} style={{display: 'block', margin: '4px auto 0'}}>{Array.from({length: 35}, (_, i) => { const r = i < 18 ? 0 : 1, x = r ? 48 + (i - 18) * 46.5 : 25 + i * 46.5; return <path key={i} d={MAN(0, 0)} transform={`translate(${x - 18},${r * 86}) scale(1.62)`} fill={i < n ? '#FF6A5A' : 'rgba(255,255,255,.3)'} />; })}</svg><div style={{...big(36, 'rgba(255,255,255,.8)'), marginTop: 8}}>ИЗ 3500 КУРСАНТОВ</div></Panel>);
+  return (<Panel y={c.y} s={s} o={o} label="ПОГИБЛИ, ПО САМОЙ ЧАСТОЙ ОЦЕНКЕ"><div style={{...big(116, '#FF6A5A'), opacity: t < T_2T - 0.1 ? 0.12 : 1}}>≈{ru(t < T_2T - 0.1 ? 2500 : n * 100)}</div><svg width={840} height={168} style={{display: 'block', margin: '4px auto 0'}}>{Array.from({length: 35}, (_, i) => { const r = i < 18 ? 0 : 1, x = r ? 48 + (i - 18) * 46.5 : 25 + i * 46.5; return <path key={i} d={MAN(0, 0)} transform={`translate(${x - 18},${r * 86}) scale(1.62)`} fill={i < n ? '#FF6A5A' : 'rgba(255,255,255,.3)'} />; })}</svg><div style={{...big(36, 'rgba(255,255,255,.8)'), marginTop: 8}}>ИЗ 3500 КУРСАНТОВ</div></Panel>);
 };
 // ждали 5–7 дней — дали почти две недели
 const Compare: Wg<WK> = ({c}) => {
@@ -321,7 +322,7 @@ export const Finale: React.FC = () => {
       <div style={{...row(b), fontSize: 68, color: C.accent, lineHeight: 1.05, marginTop: 6}}>НЕМЦЕВ ОСТАНОВИЛИ</div>
       <div style={{...row(c), fontSize: 52, color: '#fff', lineHeight: 1.1, marginTop: 28}}>ДОРОГУ ДЕРЖАЛИ</div>
       <div style={{...row(c), fontSize: 61, color: '#FF6A5A', lineHeight: 1.05, marginTop: 4}}>ПОДОЛЬСКИЕ КУРСАНТЫ</div>
-      <div style={{display: 'inline-block', marginTop: 28, background: C.sov, borderRadius: 60, padding: '10px 44px', fontSize: 40, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', ...row(d)}}>5 – 20 ОКТЯБРЯ 1941</div>
+      <div style={{display: 'inline-block', marginTop: 28, background: C.sov, border: '3px solid rgba(255,255,255,.85)', borderRadius: 60, padding: '10px 44px', fontSize: 40, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', ...row(d)}}>5 – 20 ОКТЯБРЯ 1941</div>
     </div>
   );
 };
