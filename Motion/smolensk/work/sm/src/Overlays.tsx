@@ -236,7 +236,7 @@ const Guards: Wg<WK> = ({c}) => {
 // потери: фигурка — десять тысяч человек
 const MAN = (x: number, y: number) => `M${x + 11},${y}a7.6,7.6 0 1,0 0.01,0ZM${x},${y + 42}L${x},${y + 25}Q${x},${y + 17} ${x + 11},${y + 17}Q${x + 22},${y + 17} ${x + 22},${y + 25}L${x + 22},${y + 42}Z`;
 const Loss: Wg<WK> = ({c}) => {
-  const {f, fps, t, s, o} = useW(c), u = cl((t - tw('семьсот') + 0.1) / 1.3), n = Math.round(76 * (1 - Math.pow(1 - u, 2))), g = pop(f, fps, T_N100 + 0.1), w = pop(f, fps, tw('ранеными')), m = Math.round(10 * cl((t - tw('около ста')) / 0.7)), at = (i: number) => MAN((i % 26) * 32 + 4, Math.floor(i / 26) * 50 + 2);
+  const {f, fps, t, s, o} = useW(c), u = cl((t - T_760 - 0.25) / (tw('тысяч человек') - T_760 - 0.2)), n = Math.round(76 * u), g = pop(f, fps, T_N100 + 0.1), w = pop(f, fps, tw('ранеными')), m = Math.round(10 * cl((t - tw('около ста')) / 0.7)), at = (i: number) => MAN((i % 26) * 32 + 4, Math.floor(i / 26) * 50 + 2);
   return (<Panel y={c.y} s={s} o={o} label="ПОТЕРИ КРАСНОЙ АРМИИ"><div style={big(108, '#FF6A5A')}>{ru(n * 10000)}</div>
     <svg width={836} height={154} style={{display: 'block', margin: '6px auto 0'}}><path d={Array.from({length: 76}, (_, i) => i < n ? '' : at(i)).join('')} fill="rgba(255,255,255,.1)" /><path d={Array.from({length: n}, (_, i) => at(i)).join('')} fill="#FF6A5A" /><path d={Array.from({length: Math.round(27 * w)}, (_, i) => at(49 + i)).join('')} fill="#FFB454" /></svg>
     <div style={{position: 'absolute', left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 90, marginTop: 14, opacity: cl((T_N100 - 0.1 - t) / 0.25)}}>
