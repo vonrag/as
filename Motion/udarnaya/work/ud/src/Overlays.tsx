@@ -1,7 +1,7 @@
 import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig, staticFile, Img} from 'remotion';
 import {C, FONT, PORTRAITS, PHOTOS, W, H} from './theme';
-import {dateAt, CALLS, Call, WK, PLATES, FIN_T, FIN2_T, FIN3_T, SNOW_TL, tw, leftAt, neckKm, T_5M, T_HUN, T_SC, T_LYU, T_AMMO, T_NOT, T_BR, T_SH, T_WO, T15, T_MAR, T_50, T_NOA, T_MAY, T_JUN, T19, T_IN, T_MORN, T_NOSH, T_SIL, T_OUT13, T_300} from './data';
+import {dateAt, CALLS, Call, WK, PLATES, FIN_T, FIN2_T, FIN3_T, SNOW_TL, tw, leftAt, neckKm, T_5M, T_HUN, T_SC, T_LYU, T_AMMO, T_NOT, T_BR, T_SH, T_WO, T15, T_MAR, T_50, T_NOA, T_MAY, T_JUN, T19, T_IN, T_MORN, T_NOSH, T_SIL, T_VPL, T_VBR, T_OUT13, T_300} from './data';
 import words from './audio-words.json';
 import {oldT} from './warp';
 
@@ -205,6 +205,15 @@ const Clock: Wg<WK> = ({c}) => {
     </div>
   </Panel>);
 };
+// командующий: портрет и судьба — статус меняется вслед за голосом
+const Vlasov: Wg<WK> = ({c}) => {
+  const {f, fps, t, s, o} = useW(c), st = t >= T_VBR - 0.05 ? 2 : t >= T_VPL - 0.05 ? 1 : 0, k = pop(f, fps, [c.from + 0.25, T_VPL - 0.05, T_VBR - 0.05][st]), col = [C.accent, '#C9CED8', '#FF5A4D'][st], z = 1 + 0.05 * cl((t - c.from) / (c.to - c.from));
+  return (<div style={{position: 'absolute', top: c.y, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: o}}><div style={{width: 900, height: 372, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 34, padding: 26, transform: `scale(${0.7 + 0.3 * s})`, background: 'rgba(8,12,22,.94)', border: '2px solid rgba(255,255,255,.14)', borderRadius: 26, boxShadow: '0 14px 50px rgba(0,0,0,.6)'}}>
+    <div style={{width: 316, height: 316, flex: 'none', borderRadius: 20, overflow: 'hidden', border: `7px solid ${col}`, boxSizing: 'border-box', background: '#1B2740'}}>{PORTRAITS.vlasov && <Img src={staticFile('portraits/vlasov.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1)', transform: `scale(${z})`}} />}</div>
+    <div style={{flex: 1}}><div style={big(34, 'rgba(255,255,255,.75)')}>ГЕНЕРАЛ</div><div style={big(88, '#fff')}>ВЛАСОВ</div>
+      <div style={{marginTop: 24, height: 104, display: 'flex', alignItems: 'center'}}>{st === 0 ? <div style={{...big(34), lineHeight: 1.25, opacity: cl(k)}}>КОМАНДУЮЩИЙ 2-й<br />УДАРНОЙ АРМИЕЙ</div> : <div style={{...big(st === 1 ? 52 : 35, col), border: `7px solid ${col}`, borderRadius: 14, padding: '12px 20px', transform: `rotate(-2deg) scale(${1.4 - 0.4 * Math.min(1, k)})`}}>{st === 1 ? 'В ПЛЕНУ' : 'ПЕРЕШЁЛ К ВРАГУ'}</div>}</div></div>
+  </div></div>);
+};
 // молчание: строки документа закрашиваются одна за другой
 const Decades: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), L = [['ВТОРАЯ УДАРНАЯ АРМИЯ', 620, 46], ['МЯСНОЙ БОР, 1942', 440, 40], ['СПИСКИ ПАВШИХ', 360, 40]] as [string, number, number][], t0 = tw('об армии') - 0.1, t1 = tw('десятилетиями');
@@ -213,7 +222,7 @@ const Decades: Wg<WK> = ({c}) => {
     {L.map(([x, w, z], i) => { const k = cl((t - t0 - i * (t1 - t0) / 3) / 0.4); return <div key={i} style={{position: 'relative', height: 58, marginTop: i ? 10 : 18, display: 'flex', alignItems: 'center', fontWeight: 900, fontSize: z, whiteSpace: 'nowrap'}}>{x}<div style={{position: 'absolute', left: -8, top: 3, height: 52, width: (w + 90) * k, background: '#0B0F17', borderRadius: 3}} /></div>; })}
   </div></div>);
 };
-const WGT: Record<WK, Wg<WK>> = {hook: Hook, months: Months, live: Live, ammo: Ammo, cargo: Cargo, gauge: Gauge, bread: Bread, order: Order, june: June, clock: Clock, decades: Decades};
+const WGT: Record<WK, Wg<WK>> = {hook: Hook, months: Months, live: Live, ammo: Ammo, cargo: Cargo, gauge: Gauge, bread: Bread, order: Order, june: June, clock: Clock, decades: Decades, vlasov: Vlasov};
 export const Callouts: React.FC = () => {
   const {t} = useT();
   return <>{CALLS.map((c, i) => {

@@ -26,7 +26,7 @@ const BASE_S = 1080 / MAP_W;
 const e_ = (p: string, n = 0) => tw(p, n, 'e');
 // ── опорные моменты ──
 export const T_OUT13 = tw('к своим'), T_Q = tw('Как армия'), T_SAMA = tw('и сама'), T_JAN = tw('Январь сорок'), T_5M = tw('Город в'), T_HUN = tw('люди умирают'), T_GO = tw('Пробить к'), T_2SH = tw('Вторая ударная');
-export const T13 = tw('Тринадцатого января'), T_ICE = tw('по льду'), T_BRK = tw('К концу'), T_MB = tw('у деревни'), T_CAV = tw('В брешь'), T_60 = tw('Впереди шестьдесят'), T_LYU = tw('а за ними'), T_MEET = tw('Там армию');
+export const T13 = tw('Тринадцатого января'), T_ICE = tw('по льду'), T_BRK = tw('К концу'), T_MB = tw('у деревни'), T_CAV = tw('В брешь'), T_60 = tw('Впереди шестьдесят'), T_INF = tw('за ней'), T_LYU = tw('а за ними'), T_MEET = tw('Там армию');
 export const T28 = tw('Двадцать восьмого'), T_4 = tw('остаётся четыре'), T_SC = tw('Разведчики доходят'), T_CUT = tw('Но передовой'), T_AMMO = tw('патроны кончаются'), T_NOT = tw('Город взять');
 export const T_NAR = tw('А весь'), T_12 = tw('В самом'), T_ALL = tw('Через неё'), T_BR = tw('хлеб снаряды'), T_SH = tw('снаряды раненые'), T_WO = tw('раненые'), T15 = tw('Пятнадцатого марта'), T_CLO = tw('Через несколько'), T_MAR = tw('В конце'), T_800 = tw('Сначала всего');
 export const T_SPR = tw('Но приходит'), T_BOG = tw('Болота тают'), T_RD = tw('дороги тонут'), T_HND = tw('грузы несут'), T_50 = tw('Паёк'), T_NOA = tw('и то не'), T_HOR = tw('Едят'), T_NG = tw('По пояс'), T_NGW = tw('чтобы возить');
@@ -73,7 +73,7 @@ const PILL: [number, string, string, string][] = [
   [-1, 'ИЮНЬ', '1942', 'В КОЛЬЦЕ'], [T_Q - 0.05, 'ЯНВАРЬ – ИЮНЬ', '1942', 'ВОЛХОВ'], [T_JAN - 0.1, 'ЯНВАРЬ', '1942', 'ЛЕНИНГРАД'], [T_GO - 0.1, 'ЯНВАРЬ', '1942', 'ЗАДАЧА'], [T13 - 0.05, '13 ЯНВАРЯ', '1942', 'НАСТУПЛЕНИЕ'], [T_BRK - 0.05, '24 ЯНВАРЯ', '1942', 'ПРОРЫВ'], [T_60 - 0.1, 'ФЕВРАЛЬ', '1942', 'К ЛЮБАНИ'],
   [T28 - 0.05, '28 ФЕВРАЛЯ', '1942', 'У ЛЮБАНИ'], [T_NAR - 0.05, 'ФЕВРАЛЬ', '1942', 'ГОРЛОВИНА'], [T15 - 0.05, '15 МАРТА', '1942', 'УДАР'], [T_CLO - 0.05, '19 МАРТА', '1942', 'ОКРУЖЕНИЕ'], [T_MAR - 0.05, '28 МАРТА', '1942', 'КОРИДОР'], [T_SPR - 0.05, 'АПРЕЛЬ', '1942', 'РАСПУТИЦА'], [T_NG - 0.05, 'МАЙ', '1942', 'УЗКОКОЛЕЙКА'],
   [T_MAY - 0.05, '14 МАЯ', '1942', 'ПРИКАЗ'], [T_LATE - 0.05, '30 МАЯ', '1942', 'ЛОВУШКА'], [T_JUN - 0.05, 'ИЮНЬ', '1942', 'В КОЛЬЦЕ'], [T19 - 0.05, '19 ИЮНЯ', '1942', 'КОРИДОР'], [T_SHUT - 0.05, '22 ИЮНЯ', '1942', 'В КОЛЬЦЕ'], [T25 - 0.05, '25 ИЮНЯ', '1942', 'ПРОРЫВ'],
-  [T_VL - 0.05, '11 ИЮЛЯ', '1942', 'ПЛЕН'], [T_SIL - 0.05, 'ДЕСЯТИЛЕТИЯ', 'ПОСЛЕ', 'ВОЙНЫ'], [T_NOW - 0.05, 'НАШИ ДНИ', 'МЯСНОЙ', 'БОР'], [T_NEW - 0.05, 'ЯНВАРЬ', '1943', 'СНОВА В СТРОЮ'], [T_18 - 0.05, '18 ЯНВАРЯ', '1943', 'ЛЕНИНГРАД'],
+  [T_VL - 0.05, 'ИЮЛЬ', '1942', 'ПЛЕН'], [T_SIL - 0.05, 'ДЕСЯТИЛЕТИЯ', 'ПОСЛЕ', 'ВОЙНЫ'], [T_NOW - 0.05, 'НАШИ ДНИ', 'МЯСНОЙ', 'БОР'], [T_NEW - 0.05, 'ЯНВАРЬ', '1943', 'СНОВА В СТРОЮ'], [T_18 - 0.05, '18 ЯНВАРЯ', '1943', 'ЛЕНИНГРАД'],
 ];
 export function dateAt(t: number) { let v = PILL[0]; for (const p of PILL) if (t >= p[0]) v = p; return {text: v[1], year: v[2], tag: v[3]}; }
 
@@ -113,9 +113,9 @@ export const PEACE_TL: TLs = [ph(0, 0), ph(T_SIL + 0.2, 0), ph(T_SIL + 1.4, 1), 
 export type Ring = {from: number; to: number; pts: LL[]; dur: number; color: string; fill?: boolean; dash?: boolean};
 const circ = (c: LL, r: number, n = 48): LL[] => Array.from({length: n + 1}, (_, i) => [c[0] + r * 1.94 * Math.cos(-1.57 + i * 2 * Math.PI / n), c[1] - r * Math.sin(-1.57 + i * 2 * Math.PI / n)] as LL);
 export const RINGS: Ring[] = [
-  {from: T_SAMA, to: T_JAN - 0.5, pts: BAG, dur: 1.3, color: '#FFC531', fill: true}, {from: T_JAN + 0.4, to: T_GO + 0.6, pts: circ([30.34, 59.90], 0.17), dur: 1.4, color: '#FF5A4D', dash: true},
+  {from: T_SAMA, to: T_JAN - 0.5, pts: [...BAG, BAG[0]], dur: 1.3, color: '#FFC531', fill: true}, {from: T_JAN + 0.4, to: T_GO + 0.6, pts: circ([30.34, 59.90], 0.17), dur: 1.4, color: '#FF5A4D', dash: true},
   {from: T_CUT + 0.6, to: T_NAR - 0.1, pts: circ([31.17, 59.31], 0.034), dur: 0.9, color: '#FF5A4D', fill: true}, {from: tw('держится'), to: T_12 + 0.4, pts: circ(CITY.myasnoy, 0.075), dur: 0.8, color: '#FFC531', fill: true},
-  {from: T_TRAP + 0.7, to: T_JUN - 0.1, pts: POCKET5, dur: 1.2, color: '#FF5A4D', fill: true}, {from: T_NOW + 0.4, to: T_NEW + 0.2, pts: BAG, dur: 2.2, color: '#FFC531', dash: true},
+  {from: T_TRAP + 0.7, to: T_JUN - 0.1, pts: [...POCKET5, POCKET5[0]], dur: 1.2, color: '#FF5A4D', fill: true}, {from: T_NOW + 0.4, to: T_NEW + 0.2, pts: [...BAG, BAG[0]], dur: 2.2, color: '#FFC531', dash: true},
 ];
 // ── разрывы: сколько в секунду и где ──
 export type Fire = {from: number; to: number; r: number; c: LL; d: [number, number]; water?: boolean; k?: number};
@@ -184,15 +184,15 @@ const along = (P: LL[], u: number): LL => { const v = Math.min(0.9999, Math.max(
 const rebornPos = (t: number): LL => { const u = Math.min(1, Math.max(0, (t - T_NEW - 0.3) / 1.8)); return along(REBORN, 0.62 * u * u * (3 - 2 * u)); };
 const N2 = '2-я УДАРНАЯ АРМИЯ';
 export const CHIPS: Chip[] = [
-  {n: N2, at: [31.95, 59.25], from: T_2SH - 0.1, to: T13 + 0.2, ours: true}, {n: N2, at: [31.72, 58.896], from: T13 + 0.9, to: T_CAV - 0.1, ours: true}, {n: '13-й КАВКОРПУС', at: [31.17, 58.965], from: T_CAV + 1.2, to: T_60 + 0.2, ours: true}, {n: N2, at: [30.86, 59.02], from: T_60 + 1.2, to: T_MEET + 0.3, ours: true},
+  {n: N2, at: [31.95, 59.25], from: T_2SH - 0.1, to: T13 + 0.2, ours: true}, {n: N2, at: [31.72, 58.896], from: T13 + 0.9, to: T_CAV - 0.1, ours: true}, {n: '13-й КАВКОРПУС', at: [31.17, 58.965], from: T_CAV + 0.25, to: T_INF - 0.05, ours: true}, {n: N2, at: [30.86, 59.02], from: T_60 + 1.2, to: T_MEET + 0.3, ours: true},
   {n: 'ЛЕНИНГРАДСКИЙ ФРОНТ', at: [31.80, 59.285], from: T_MEET + 0.6, to: T28 + 0.4, ours: true}, {n: N2, at: [31.0, 59.0], from: T_MEET + 0.5, to: T28 + 0.3, ours: true}, {n: 'РАЗВЕДЧИКИ', at: [31.195, 59.352], from: T_SC, to: T_CUT + 0.1, ours: true}, {n: 'ПЕРЕДОВОЙ ОТРЯД', at: [31.16, 59.283], from: T_CUT + 0.4, to: T_NOT + 0.9, ours: true},
   {n: N2, at: [30.98, 59.05], from: T_NAR + 0.8, to: T_12 + 0.1, ours: true}, {n: 'НЕМЦЫ', at: [31.35, 58.785], from: T15 + 0.3, to: T_CLO + 0.4, ours: false}, {n: '2-я УДАРНАЯ', at: [31.34, 58.855], from: T_CLO, to: T_MAR + 0.6, ours: true},
-  {n: N2, at: [31.12, 58.985], from: T_BOG + 0.8, to: T_NG + 0.1, ours: true}, {n: N2, at: [31.03, 59.10], from: T_MAY + 1.0, to: T_PART + 0.4, ours: true}, {n: 'НЕМЦЫ', at: [31.36, 58.787], from: T_LATE + 0.9, to: T_IN + 0.2, ours: false}, {n: 'НЕМЦЫ', at: [31.50, 58.905], from: T_LATE + 0.9, to: T_IN + 0.2, ours: false},
+  {n: N2, at: [31.12, 58.985], from: T_50 - 0.1, to: T_NG + 0.1, ours: true}, {n: N2, at: [31.03, 59.10], from: T_MAY + 1.0, to: T_PART + 0.4, ours: true}, {n: 'НЕМЦЫ', at: [31.36, 58.787], from: T_LATE + 0.9, to: T_IN + 0.2, ours: false}, {n: 'НЕМЦЫ', at: [31.50, 58.905], from: T_LATE + 0.9, to: T_IN + 0.2, ours: false},
   {n: '59-я АРМИЯ', at: [31.515, 58.862], from: T_JUN + 0.6, to: T19 + 0.7, ours: true}, {n: '2-я УДАРНАЯ', at: [31.325, 58.868], from: T_JUN + 0.6, to: T19 + 1.2, ours: true}, {n: '2-я УДАРНАЯ', at: [31.315, 58.872], from: T25 + 1.0, to: T_NOSH + 0.6, ours: true}, {n: 'СВОИ', at: [31.487, 58.8295], from: T_RISE, to: T_MORN, ours: true},
   {n: N2, at: rebornPos, from: T_NEW + 0.4, to: T_18 + 0.4, ours: true}, {n: '2-я УДАРНАЯ', at: [31.30, 59.915], from: T_18 + 1.0, to: T_PRV + 0.1, ours: true}, {n: '67-я АРМИЯ', at: [30.955, 59.905], from: T_18 + 1.2, to: T_PRV + 0.1, ours: true},
 ];
 
-export type WK = 'hook' | 'months' | 'live' | 'ammo' | 'cargo' | 'gauge' | 'bread' | 'order' | 'june' | 'clock' | 'decades';
+export type WK = 'hook' | 'months' | 'live' | 'ammo' | 'cargo' | 'gauge' | 'bread' | 'order' | 'june' | 'clock' | 'decades' | 'vlasov';
 export type Call =
   | {k: 'counter'; from: number; to: number; n: number; text: string; y?: number; plus?: boolean; pre?: string; suf?: string}
   | {k: 'stamp'; from: number; to: number; text: string; y?: number; rot?: number; color?: string; size?: number; under?: boolean}
@@ -207,15 +207,15 @@ const wg = (k: WK, from: number, to: number, y = 430): Call => ({k, from, to, y}
 const CALLS_RAW: Call[] = [
   wg('hook', -0.6, T_Q - 0.08), ti(T_Q - 0.02, T_SAMA - 0.12, 'ШЛА СПАСАТЬ', 'ЛЕНИНГРАД'), st(T_SAMA - 0.05, T_JAN - 0.2, 'САМА В ОКРУЖЕНИИ?', C.accent, {rot: 3, size: 78}),
   ti(T_JAN - 0.05, T_5M - 0.1, 'ЯНВАРЬ', 'СОРОК ВТОРОГО'), wg('months', T_5M - 0.05, T_HUN - 0.1), st(T_HUN + 0.05, T_GO - 0.12, 'ГОРОД УМИРАЕТ ОТ ГОЛОДА', RED, {size: 60}), ti(T_GO - 0.05, T_2SH - 0.12, 'ЗАДАЧА:', 'ПРОБИТЬ ДОРОГУ К ГОРОДУ'), st(T_2SH - 0.05, T13 - 0.1, 'ВТОРАЯ УДАРНАЯ АРМИЯ', C.accent, {rot: 3, size: 66}),
-  ti(T13 - 0.05, T_BRK - 0.12, '13 ЯНВАРЯ', 'ПО ЛЬДУ ЧЕРЕЗ ВОЛХОВ'), st(T_BRK - 0.02, T_MB - 0.1, 'ОБОРОНА ПРОРВАНА', C.accent, {size: 76}), ti(T_MB - 0.05, T_CAV - 0.12, 'ПРОРЫВ', 'У МЯСНОГО БОРА'), st(T_CAV + 0.1, T_60 - 0.12, 'КОННИЦА УХОДИТ В БРЕШЬ', W_, {rot: 3, size: 60}),
-  wg('live', T_60 - 0.05, T_SC - 0.1), st(T_SC - 0.05, T_CUT - 0.1, 'РАЗВЕДЧИКИ У ОКРАИНЫ', W_, {size: 64}), st(T_CUT, T_AMMO - 0.1, 'ОТРЯД ОТРЕЗАН', RED, {rot: 3, size: 80}), wg('ammo', T_AMMO - 0.05, T_NOT - 0.1), st(T_NOT - 0.02, T_NAR - 0.1, 'ЛЮБАНЬ НЕ ВЗЯТЬ', RED, {size: 78}),
+  ti(T13 - 0.05, T_BRK - 0.12, '13 ЯНВАРЯ', 'ПО ЛЬДУ ЧЕРЕЗ ВОЛХОВ'), st(T_BRK - 0.02, T_MB - 0.1, 'ОБОРОНА ПРОРВАНА', C.accent, {size: 76}), ti(T_MB - 0.05, T_CAV - 0.12, 'ПРОРЫВ', 'У МЯСНОГО БОРА'), st(T_CAV + 0.1, T_INF - 0.1, 'КОННИЦА УХОДИТ В БРЕШЬ', W_, {rot: 3, size: 60}), st(T_INF, T_60 + 1.0, 'ЗА НЕЙ ПЕХОТА', W_, {size: 66}),
+  wg('live', T_60 + 1.08, T_SC - 0.1), st(T_SC - 0.05, T_CUT - 0.1, 'РАЗВЕДЧИКИ У ОКРАИНЫ', W_, {size: 64}), st(T_CUT, T_AMMO - 0.1, 'ОТРЯД ОТРЕЗАН', RED, {rot: 3, size: 80}), wg('ammo', T_AMMO - 0.05, T_NOT - 0.1), st(T_NOT - 0.02, T_NAR - 0.1, 'ЛЮБАНЬ НЕ ВЗЯТЬ', RED, {size: 78}),
   ti(T_NAR - 0.02, T_12 - 0.12, 'ВСЁ ДЕРЖИТСЯ', 'НА ОДНОЙ ГОРЛОВИНЕ'), wg('gauge', T_12 - 0.05, T_ALL - 0.12), wg('cargo', T_ALL - 0.05, T15 - 0.12), wg('gauge', T15 - 0.05, T_MAR - 0.15), wg('gauge', T_MAR + 0.0, T_SPR - 0.12),
   ti(T_SPR - 0.05, T_RD - 0.12, 'ПРИШЛА ВЕСНА', 'БОЛОТА ТАЮТ'), st(T_RD - 0.02, T_50 - 0.12, 'ГРУЗЫ НЕСУТ НА РУКАХ', W_, {size: 62}), wg('bread', T_50 - 0.05, T_HOR - 0.12), st(T_HOR - 0.05, T_NG - 0.12, 'ЕДЯТ ПАВШИХ ЛОШАДЕЙ', RED, {rot: 3, size: 64}),
   ti(T_NG - 0.05, T_NGW - 0.12, 'ПО ПОЯС В ВОДЕ', 'СТРОЯТ УЗКОКОЛЕЙКУ'), st(T_NGW + 0.02, T_MAY - 0.12, 'ТУДА ХЛЕБ, ОБРАТНО РАНЕНЫХ', C.accent, {size: 56}),
   wg('order', T_MAY - 0.05, T_PART - 0.1), st(T_PART - 0.05, T_LATE - 0.12, 'ЧАСТЬ ВОЙСК УСПЕВАЕТ ВЫЙТИ', W_, {size: 56}), ti(T_LATE - 0.02, T_TRAP - 0.12, '30 МАЯ', 'НЕМЦЫ БЬЮТ СНОВА'), st(T_TRAP - 0.03, T_IN - 0.12, 'ЛОВУШКА ЗАХЛОПНУЛАСЬ', RED, {rot: 3, size: 66}), {k: 'counter', from: T_IN - 0.05, to: T_JUN - 0.12, n: 40000, text: 'ЧЕЛОВЕК В КОЛЬЦЕ', y: 430},
   wg('june', T_JUN - 0.05, T19 - 0.1), ti(T19 - 0.05, T_300 - 0.12, '19 ИЮНЯ', 'ТАНКИ ПРОБИЛИСЬ'), wg('gauge', T_300 - 0.05, T_2000 - 0.12), {k: 'counter', from: T_2000 - 0.05, to: T_SHUT - 0.12, n: 2000, text: 'РАНЕНЫХ ВЫНЕСЛИ', y: 430}, st(T_SHUT - 0.05, T25 - 0.12, 'ПРОХОД ЗАКРЫТ', RED, {rot: 3, size: 80}),
   ti(T25 - 0.02, T_ABLE - 0.12, 'НОЧЬ', 'НА 25 ИЮНЯ'), st(T_ABLE - 0.05, T_RISE - 0.12, 'ИДУТ ВСЕ, КТО МОЖЕТ', W_, {size: 66}), st(T_RISE - 0.05, T_NOSH - 0.12, 'ПОСЛЕДНИЙ ПРОРЫВ', C.accent, {rot: 3, size: 74}), st(T_NOSH - 0.03, T_FIRE - 0.12, 'СНАРЯДОВ НЕТ', RED, {rot: 3, size: 84}), st(T_FIRE + 0.1, T_VAL - 0.12, 'ОГОНЬ С ДВУХ СТОРОН', RED, {size: 66}), ti(T_VAL - 0.05, T_MORN - 0.12, 'ДОЛИНА', 'СМЕРТИ'), wg('clock', T_MORN - 0.05, T_VL - 0.12),
-  {k: 'card', from: T_VL - 0.02, to: T_VPL - 0.12, who: 'В', name: 'АНДРЕЙ ВЛАСОВ', text: 'Командующий 2-й ударной армией', portrait: 'vlasov', y: 470}, st(T_VPL - 0.05, T_VBR - 0.1, 'ПОПАДАЕТ В ПЛЕН', GR, {size: 74}), st(T_VBR - 0.05, T_SIL - 0.12, 'ПЕРЕХОДИТ К ВРАГУ', RED, {rot: 3, size: 74}), wg('decades', T_SIL - 0.03, T_NOW - 0.12),
+  wg('vlasov', T_VL - 0.02, T_SIL - 0.12), wg('decades', T_SIL - 0.03, T_NOW - 0.12),
   ti(T_NOW - 0.02, T_FND - 0.15, 'БОЙЦОВ НАХОДЯТ', 'ДО СИХ ПОР'), {k: 'counter', from: T_FND - 0.02, to: T_NEW - 0.12, n: 40000, suf: '+', text: 'ПОХОРОНИЛИ ПОИСКОВИКИ', y: 430},
   st(T_NEW - 0.02, T_18 - 0.1, 'АРМИЮ СОБРАЛИ ЗАНОВО', C.accent, {size: 66}), ti(T_18 - 0.03, T_43 - 0.12, 'ОПЕРАЦИЯ', '«ИСКРА»'), st(T_PRV - 0.05, FIN_T - 0.1, 'БЛОКАДА ПРОРВАНА', C.accent, {rot: 3, size: 76}),
 ];
@@ -243,11 +243,11 @@ export const MARKERS: Marker[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_HUN - 0.05, to: T_GO - 0.12, img: 'city', cap: 'ЗА ВОДОЙ · БЛОКАДНЫЙ ЛЕНИНГРАД', rot: -1.2}, {from: T_CAV - 0.02, to: T_60 - 0.12, img: 'cavalry', cap: 'СОВЕТСКАЯ КОННИЦА, ЗИМА 1942', rot: 1.2}, {from: T_RD - 0.05, to: T_50 - 0.12, img: 'mud', cap: 'ВОЛХОВСКИЙ ФРОНТ, ВЕСНА 1942', rot: -1.2}, {from: T_NGW - 0.05, to: T_MAY - 0.12, img: 'narrow', cap: 'УЗКОКОЛЕЙКА НА ВОЛХОВСКОМ ФРОНТЕ', rot: 1.2},
+  {from: T_HUN - 0.05, to: T_GO - 0.12, img: 'city', cap: 'ЗА ВОДОЙ · БЛОКАДНЫЙ ЛЕНИНГРАД', rot: -1.2}, {from: T_INF - 0.05, to: T_60 + 1.0, img: 'skiers', cap: 'ЛЫЖНИКИ В ЗИМНЕМ ЛЕСУ', rot: 1.2}, {from: T_RD - 0.05, to: T_50 - 0.12, img: 'mud', cap: 'ЗАТОПЛЕННАЯ ДОРОГА В ЛЕСУ', rot: -1.2},
   {from: T_FND - 0.05, to: T_NEW - 0.12, img: 'memorial', cap: 'МЕМОРИАЛ В МЯСНОМ БОРУ', rot: -1.2}, {from: T_43 - 0.05, to: FIN_T - 0.08, img: 'meeting', cap: 'ВСТРЕЧА ФРОНТОВ · ЯНВАРЬ 1943', rot: 1.2, shift: 300},
 ];
 export const PLATES: Plate[] = PLATES_RAW.filter(p => PHOTOS[p.img]);
-const HGT: Record<string, number> = {counter: 260, stamp: 130, card: 190, title: 190, hook: 350, months: 210, live: 250, ammo: 240, cargo: 310, gauge: 320, bread: 335, order: 325, june: 315, clock: 315, decades: 325};
+const HGT: Record<string, number> = {counter: 260, stamp: 130, card: 190, title: 190, hook: 350, months: 210, live: 250, ammo: 240, cargo: 310, gauge: 320, bread: 335, order: 325, june: 315, clock: 315, decades: 325, vlasov: 385};
 export const CALL_H = (c: Call) => HGT[c.k];
 // выноски, которые по времени пересекаются с фото-плашкой (y 440–905), уезжают под неё
 export const CALLS: Call[] = CALLS_RAW.map(c => {
