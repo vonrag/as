@@ -189,9 +189,9 @@ const Ratio: Wg<WK> = ({c}) => {
 };
 // клинья за два дня: 80 и 50 километров
 const Wedge: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), a = 80 * cl((t - T_80 - 0.1) / 1.5), b = 50 * cl((t - T_50) / 0.95), bar = (n: string, v: number, on: boolean) => <div style={{marginTop: 18, textAlign: 'left', opacity: on ? 1 : 0.25}}><div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end'}}><span style={big(34, '#fff')}>{n}</span><span style={big(66)}>{Math.round(v)} КМ</span></div>
+  const {t, s, o} = useW(c), a = 80 * cl((t - T_80 - 0.1) / 1.5), b = 50 * cl((t - T_50) / 0.95), bar = (n: string, v: number, on: boolean) => <div style={{marginTop: 18, textAlign: 'left', opacity: on ? 1 : 0.5}}><div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end'}}><span style={big(34, '#fff')}>{n}</span><span style={big(66)}>{Math.round(v)} КМ</span></div>
     <svg width={820} height={46} style={{display: 'block', marginTop: 2}}><rect x={0} y={16} width={820} height={18} rx={9} fill="rgba(255,255,255,.12)" /><rect x={0} y={12} width={Math.max(8, v * 9.1)} height={26} rx={8} fill="#C3CAD6" /><path d={`M${v * 9.1 - 4},0 l44,25 l-44,25 Z`} transform="translate(0,-1) scale(1,0.96)" fill="#C3CAD6" stroke="#05080F" strokeWidth={3} /></svg></div>;
-  return (<Panel y={c.y} s={s} o={o} label="ПРОШЛИ ЗА ДВА ДНЯ">{bar('ЮЖНЫЙ КЛИН', a, t >= T_80 - 0.1)}{bar('СЕВЕРНЫЙ КЛИН', b, t >= T_50 - 0.1)}</Panel>);
+  return (<Panel y={c.y} s={s} o={o} label="К ИСХОДУ 3 ОКТЯБРЯ">{bar('ЮЖНЫЙ КЛИН', a, true)}{bar('СЕВЕРНЫЙ КЛИН', b, t >= T_50 - 0.1)}</Panel>);
 };
 // три дня боёв у Холм-Жирковского
 const Three: Wg<WK> = ({c}) => {

@@ -68,7 +68,7 @@ export type TLs = {t: number; f: number}[];
 export const smo = (tl: TLs, t: number) => { let i = 0; while (i < tl.length - 1 && tl[i + 1].t <= t) i++; const a = tl[i], b = tl[Math.min(i + 1, tl.length - 1)], u = b.t === a.t ? 0 : Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))); return a.f + (b.f - a.f) * u * u * (3 - 2 * u); };
 export const HOOK_E = 3.75, REW: [number, number] = [T_2 - 0.42, T_2 + 0.85];
 export const hookU = (t: number) => { const u = Math.min(1, Math.max(0, (t + 0.35) / (HOOK_E + 0.35))); return 1.15 * u - 0.15 * u * u; };   // быстрое начало, без замедлений на датах
-export const FRONT_TL: TLs = [ph(0, 0), ph(T_OB + 0.1, 0), ph(T_OB + 1.9, 1), ph(T_K3 + 0.9, 1), ph(T_50 + 1.0, 2), ph(T_3D, 2), ph(T_5 + 0.3, 3), ph(T_7 - 0.1, 3), ph(T_KZ + 0.1, 4), ph(T_KO + 0.1, 4), ph(T_KO + 1.8, 5), ph(T_PRO, 5), ph(T_12 + 1.0, 6), ph(T_CE + 1.2, 6), ph(T_CE + 3.0, 5), ph(T_DOR + 0.1, 5), ph(T_DOR + 1.5, 4), ph(T_AK + 0.2, 4), ph(T_AK + 2.4, 5), ph(9999, 5)];
+export const FRONT_TL: TLs = [ph(0, 0), ph(T_OB + 0.1, 0), ph(T_OB + 1.9, 1), ph(T_K3 + 0.9, 1), ph(T_50 + 1.0, 2), ph(T_3D, 2), ph(T_5 + 0.3, 3), ph(T_7 - 0.1, 3), ph(T_KZ + 0.1, 4), ph(T_KO + 0.1, 4), ph(T_KO + 1.8, 5), ph(T_PRO, 5), ph(T_12 + 1.0, 6), ph(T_CE + 0.2, 6), ph(T_CE + 2.4, 7), ph(T_I - 0.3, 7), ph(T_I + 1.3, 5), ph(T_DOR + 0.1, 5), ph(T_DOR + 1.5, 4), ph(T_AK + 0.2, 4), ph(T_AK + 2.4, 5), ph(9999, 5)];
 export type FS = {a: number; b: number; u: number};
 export const frontAt = (t: number): FS => {
   if (t < REW[0]) { const p = 4 * hookU(t), a = Math.min(3, Math.floor(p)); return {a, b: a + 1, u: Math.min(1, p - a)}; }
@@ -138,6 +138,7 @@ export const MOVERS: Mover[] = [
   {kind: 'foot', pts: L_([32.95, 54.9], [33.5, 55.0], [34.0, 55.05]), from: T_PRI + 1.0, to: T_7, n: 5, v: 0.12, once: true, gap: 0.1, k: 1.15}, {kind: 'foot', pts: L_([33.05, 54.6], [33.55, 54.75], [34.0, 54.92]), from: T_PRI + 1.2, to: T_7, n: 5, v: 0.12, once: true, gap: 0.1, k: 1.15},
   {kind: 'car', pts: BUD, from: T_UT + 0.3, to: T_MED + 1.0, n: 1, v: 0.23, once: true, k: 1.5},
   ...BREAK.map((p, i): Mover => ({kind: 'foot', pts: p, from: T_PRO + 0.4 + i * 0.25, to: T_VYR + 0.3, n: 7, v: 0.17, k: 1.35})), {kind: 'foot', pts: ESC, from: tw('брешь'), to: T_SAM + 0.2, n: 5, v: 0.2, once: true, gap: 0.13, k: 1.35},
+  ...[0, 1].map((i): Mover => ({kind: 'foot', pts: i ? L_([34.0, 54.95], [33.5, 54.86], [33.0, 54.72], [32.5, 54.68]) : HWY.filter(p => p[0] < 34.2 && p[0] > 32.3).slice().reverse(), from: T_CE + 1.6 + i * 0.3, to: T_I + 0.3, n: 8, v: 0.055, k: 1.25})),
   {kind: 'tank', pts: L_([34.2, 55.39], [34.15, 55.36], [34.128, 55.338]), from: T_ZAK - 0.1, to: T_CE, n: 2, v: 0.6, once: true, gap: 0.35, k: 1.4, enemy: true}, {kind: 'tank', pts: L_([34.21, 55.27], [34.17, 55.295], [34.142, 55.316]), from: T_ZAK, to: T_CE, n: 2, v: 0.6, once: true, gap: 0.35, k: 1.4, enemy: true},
   {kind: 'tank', pts: NEAR_Y.filter(p => p[0] < BRIDGE_LL[0] - 0.01), from: T_DOR + 1.0, to: T_AK + 0.6, n: 4, v: 0.2, once: true, gap: 0.16, k: 1.4, enemy: true}, ...DEF_Y.map((p, i): Mover => ({kind: 'foot', pts: p, from: T_VST - 0.3 + i * 0.3, to: T_AK + 0.6, n: 5, v: 0.2, once: true, gap: 0.16, k: 1.4})),
   ...RES.map((p, i): Mover => ({kind: 'train', pts: p, from: T_AK + 0.5 + i * 0.15, to: FIN_T + 0.7, n: 3, v: 0.14, k: 1.0})), {kind: 'tank', pts: WAR_M.filter(p => p[0] > 36.1).reverse(), from: T_16, to: FIN_T + 0.8, n: 3, v: 0.16, once: true, gap: 0.12, k: 1.05},
@@ -146,7 +147,7 @@ export const MOVERS: Mover[] = [
 export type Line = {from: number; to: number; pts: LL[]; kind: 'rail' | 'road' | 'hwy' | 'wire'; dur: number};
 export const LINES: Line[] = [
   {from: -1, to: T_NEM + 0.4, pts: HWY, kind: 'hwy', dur: 0.4}, {from: T_300 - 0.1, to: T_TAI + 0.6, pts: HWY, kind: 'hwy', dur: 1.4}, {from: T_TAI - 0.1, to: T_LUD + 0.4, pts: LEN_R, kind: 'rail', dur: 1.1}, {from: T_LUD + 0.6, to: T_BOL + 0.5, pts: HWY, kind: 'hwy', dur: 0.5},
-  {from: T_5 + 0.3, to: T_PRI + 0.8, pts: WAR, kind: 'hwy', dur: 0.9}, {from: T_PRI + 0.9, to: T_NI + 0.4, pts: HWY, kind: 'hwy', dur: 0.8}, {from: T_ZV - 0.1, to: T_UT + 0.3, pts: L_([35.95, 55.5], [36.5, 55.6], [37.1, 55.68], [37.6, 55.75]), kind: 'wire', dur: 0.9}, {from: T_UT + 0.2, to: T_KO + 0.8, pts: WAR_M, kind: 'hwy', dur: 0.8},
+  {from: T_5 + 0.3, to: T_PRI + 0.8, pts: WAR, kind: 'hwy', dur: 0.9}, {from: T_PRI + 0.9, to: T_NI + 0.4, pts: HWY, kind: 'hwy', dur: 0.8}, {from: T_CE + 1.2, to: T_I + 0.4, pts: HWY, kind: 'hwy', dur: 0.8}, {from: T_ZV - 0.1, to: T_UT + 0.3, pts: L_([35.95, 55.5], [36.5, 55.6], [37.1, 55.68], [37.6, 55.75]), kind: 'wire', dur: 0.9}, {from: T_UT + 0.2, to: T_KO + 0.8, pts: WAR_M, kind: 'hwy', dur: 0.8},
   {from: T_DOR + 0.3, to: T_AK + 0.9, pts: WAR, kind: 'hwy', dur: 0.4}, ...RES.map((p, i): Line => ({from: T_AK + 0.4 + i * 0.12, to: FIN_T + 0.8, pts: p, kind: 'rail', dur: 1.2})), {from: T_AK + 0.6, to: END, pts: WAR_M, kind: 'hwy', dur: 1.0}, {from: FIN_T + 0.2, to: END, pts: HWY_V, kind: 'hwy', dur: 1.6},
 ];
 
