@@ -1,11 +1,11 @@
-"""Подготовка фото для шортса про Смоленское сражение: обрезка значка Google Lens и рамок, увеличение, портреты 640×640.
+"""Подготовка фото для шортса про Тулу: обрезка значка Google Lens и рамок, увеличение, портреты шириной 640.
 usage: python3 scripts/prep/newphotos.py MATERIALS PUBLIC [key …]"""
 import os, sys
 from PIL import Image, ImageFilter, ImageOps
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
-CROP = {'tanks': (0, 250, 680, 673), 'ruins': (165, 100, 1120, 694), 'pontoon': (235, 20, 1105, 561), 'yelnya': (165, 25, 1120, 619)}
+CROP = {'zenitka': (248, 0, 1060, 505), 'workers': (15, 0, 1125, 606), 'barricades': (215, 75, 1125, 641), 'repair': (148, 0, 1125, 607), 'frost': (160, 90, 1115, 684)}
 COLOR = set()
-FACE = {'rokossovsky': (70, 10, 790, 730), 'halder': (25, 12, 815, 802)}
+FACE = {'volnyansky': (4, 0, 820, 955), 'boldin': (85, 10, 655, 623)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')
@@ -17,5 +17,5 @@ for k, b in CROP.items():
 for k, b in FACE.items():
     p = os.path.join(src, k + '.jpg')
     if (keys and k not in keys) or not os.path.exists(p): continue
-    im = Image.open(p).convert('L').crop(b).resize((640, 640), Image.LANCZOS).convert('RGB')
+    im = ImageOps.autocontrast(Image.open(p).convert('L').crop(b), cutoff=0.5).resize((640, round(640 * (b[3] - b[1]) / (b[2] - b[0]))), Image.LANCZOS).convert('RGB')
     im.save(os.path.join(out, 'portraits', k + '.jpg'), quality=93); print(k, im.size)

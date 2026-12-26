@@ -196,8 +196,8 @@ const Garrison: Wg<WK> = ({c}) => {
 // сорок танков против двух зениток
 const Duel: Wg<WK> = ({c}) => {
   const {f, fps, t, s, o} = useW(c), n = Math.round(40 * cl((t - T_40 + 0.15) / 0.8)), k = pop(f, fps, T_DVE - 0.05);
-  return (<Panel y={c.y} s={s} o={o} label="ОРЛОВСКОЕ ШОССЕ"><svg width={860} height={284} style={{display: 'block', margin: '10px auto 0'}}><text x={250} y={74} textAnchor="middle" {...tx(84, C.accent)}>{Math.max(1, n)}<tspan fontSize={36} fill="#fff" dx={12}>ТАНКОВ</tspan></text>{Array.from({length: 40}, (_, i) => <TankI key={i} x={34 + (i % 8) * 60} y={114 + Math.floor(i / 8) * 40} k={0.76} o={i < n ? 1 : 0.14} />)}
-    <g opacity={Math.max(0.12, cl(k))}><path d="M536,96 L536,276" stroke="rgba(255,255,255,.2)" strokeWidth={4} /><text x={700} y={74} textAnchor="middle" {...tx(84, '#FF8A7A')}>2<tspan fontSize={36} fill="#fff" dx={12}>ЗЕНИТКИ</tspan></text><Flak x={640} y={196} k={1.22} t={t} /><Flak x={776} y={196} k={1.22} t={t + 0.31} /></g></svg></Panel>);
+  return (<Panel y={c.y} s={s} o={o} label="ОРЛОВСКОЕ ШОССЕ"><svg width={PHOTOS.zenitka ? 500 : 860} height={284} style={{display: 'block', margin: '10px auto 0'}}><text x={250} y={74} textAnchor="middle" {...tx(84, C.accent)}>{Math.max(1, n)}<tspan fontSize={36} fill="#fff" dx={12}>ТАНКОВ</tspan></text>{Array.from({length: 40}, (_, i) => <TankI key={i} x={34 + (i % 8) * 60} y={114 + Math.floor(i / 8) * 40} k={0.76} o={i < n ? 1 : 0.14} />)}
+    <g opacity={PHOTOS.zenitka ? 0 : Math.max(0.12, cl(k))}><path d="M536,96 L536,276" stroke="rgba(255,255,255,.2)" strokeWidth={4} /><text x={700} y={74} textAnchor="middle" {...tx(84, '#FF8A7A')}>2<tspan fontSize={36} fill="#fff" dx={12}>ЗЕНИТКИ</tspan></text><Flak x={640} y={196} k={1.22} t={t} /><Flak x={776} y={196} k={1.22} t={t + 0.31} /></g></svg></Panel>);
 };
 const Hits: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), H = Array.from({length: 14}, (_, k) => HIT_AT(k)), n = H.filter(v => t >= v).length, ORD = [31, 22, 35, 13, 27, 38, 18, 30, 9, 24, 33, 5, 20, 37];
