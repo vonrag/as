@@ -1,17 +1,16 @@
-"""Подготовка фото для шортса про Вторую ударную армию: обрезка значка Google Lens и рамок, увеличение, портреты 640×640.
+"""Подготовка фото для шортса про Смоленское сражение: обрезка значка Google Lens и рамок, увеличение, портреты 640×640.
 usage: python3 scripts/prep/newphotos.py MATERIALS PUBLIC [key …]"""
 import os, sys
 from PIL import Image, ImageFilter, ImageOps
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
-CROP = {'skiers': (80, 14, 1013, 594), 'mud': (365, 250, 1121, 720), 'memorial': (165, 45, 1125, 642)}
-COLOR = {'memorial'}   # современное фото оставляем цветным
-FACE = {'vlasov': (45, 22, 755, 732)}
+CROP = {'tanks': (0, 250, 680, 673), 'ruins': (165, 100, 1120, 694), 'pontoon': (235, 20, 1105, 561), 'yelnya': (165, 25, 1120, 619)}
+COLOR = set()
+FACE = {'rokossovsky': (70, 10, 790, 730), 'halder': (25, 12, 815, 802)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for k, b in CROP.items():
     p = os.path.join(src, k + '.jpg')
     if (keys and k not in keys) or not os.path.exists(p): continue
     im = (Image.open(p) if k in COLOR else Image.open(p).convert('L')).convert('RGB').crop(b)
-    if k == 'mud': im = ImageOps.autocontrast(im, cutoff=1).point(lambda v: round(255 * (v / 255) ** 0.82))   # снимок тёмный
     f = min(2.0, 1500 / im.width)
     im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
     im.save(os.path.join(out, 'photos', k + '.jpg'), quality=92); print(k, im.size)

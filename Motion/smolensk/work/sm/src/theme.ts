@@ -9,5 +9,5 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // true — после загрузки файла в public/portraits и public/photos
-export const PORTRAITS: Record<string, boolean> = {zhukov: true, guderian: true, rokossovsky: false, halder: false};
-export const PHOTOS: Record<string, boolean> = {tanks: false, ruins: false, pontoon: false, yelnya: false};
+export const PORTRAITS: Record<string, boolean> = {zhukov: true, guderian: true, rokossovsky: true, halder: true};
+export const PHOTOS: Record<string, boolean> = {tanks: true, ruins: true, pontoon: true, yelnya: true};
