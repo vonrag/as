@@ -139,7 +139,7 @@ const Hook: Wg<WK> = ({c}) => {
   const t0 = T_OUT13 - 0.05, t1 = tw('вышли тринадцать', 0, 'e') - 0.1, u = cl((t - t0) / (t1 - t0)), e = 1 - Math.pow(1 - u, 2), gone = Math.round(27 * e), after = t >= t0;
   const v = after ? 40000 - 1000 * gone : 40000, lost = new Set(ORD.slice(0, gone));
   const D = (f: (i: number) => boolean) => MEN.filter((_, i) => f(i)).map(m => MAN(m.x, m.y)).join('');
-  return (<Panel y={c.y} s={Math.max(0.94, s)} o={o} label={after ? 'К СВОИМ ВЫШЛИ' : 'ЧЕЛОВЕК В КОЛЬЦЕ'}>
+  return (<Panel y={c.y} s={Math.max(0.94, s)} o={o} label={u >= 1 ? 'К СВОИМ ВЫШЛИ' : after ? 'ИЗ СОРОКА ТЫСЯЧ' : 'ЧЕЛОВЕК В КОЛЬЦЕ'}>
     <div style={big(136)}>{ru(v)}</div>
     <svg width={764} height={120} style={{display: 'block', margin: '10px auto 0'}}><path d={D(i => lost.has(i))} fill="#5A6478" fillOpacity={0.38} /><path d={D(i => !lost.has(i) && !(u >= 1 && LEFT.has(i)))} fill="#FFFFFF" />{u >= 1 && <path d={D(i => LEFT.has(i))} fill={C.accent} />}</svg>
   </Panel>);
@@ -172,7 +172,7 @@ const Cargo: Wg<WK> = ({c}) => {
     ['ХЛЕБ', T_BR, <g key="a"><path d="M14,96 Q4,40 60,34 L116,34 Q170,40 160,96 Q160,112 146,112 L28,112 Q14,112 14,96 Z" fill="#C98A45" stroke="#0B0F17" strokeWidth={4} /><path d="M52,50 L40,78 M88,48 L76,78 M124,50 L112,78" stroke="#7A4B1E" strokeWidth={8} strokeLinecap="round" /></g>],
     ['СНАРЯДЫ', T_SH, <g key="b">{[0, 1, 2].map(i => <g key={i} transform={`translate(${20 + i * 48},0)`}><path d="M0,52 Q2,16 18,4 Q34,16 36,52 Z" fill="#8C96A8" stroke="#0B0F17" strokeWidth={3} /><rect x={0} y={52} width={36} height={58} rx={3} fill="#E8BE55" stroke="#0B0F17" strokeWidth={3} /></g>)}</g>],
     ['РАНЕНЫЕ', T_WO, <g key="c"><rect x={34} y={8} width={106} height={106} rx={18} fill="#F4F6FA" stroke="#0B0F17" strokeWidth={4} /><path d="M87,28 L87,94 M54,61 L120,61" stroke="#D8322A" strokeWidth={24} /></g>]];
-  return (<Panel y={c.y} s={s} o={o} label="ЧЕРЕЗ ГОРЛОВИНУ"><div style={{display: 'flex', gap: 22, justifyContent: 'center', marginTop: 18}}>{it.map(([n, at, g]) => { const k = pop(f, fps, at - 0.06); return <div key={n} style={{width: 236, height: 206, borderRadius: 18, background: k > 0.02 ? 'rgba(255,197,49,.13)' : 'rgba(255,255,255,.05)', border: `3px solid ${k > 0.5 ? C.accent : 'rgba(255,255,255,.14)'}`, boxSizing: 'border-box', paddingTop: 16}}><div style={{opacity: cl(k), transform: `scale(${0.5 + 0.5 * k})`}}><svg width={174} height={120} style={{display: 'block', margin: '0 auto'}}>{g}</svg><div style={{...big(36, '#fff'), marginTop: 12}}>{n}</div></div></div>; })}</div></Panel>);
+  return (<Panel y={c.y} s={s} o={o} label="ЧЕРЕЗ ГОРЛОВИНУ"><div style={{display: 'flex', gap: 22, justifyContent: 'center', marginTop: 18}}>{it.map(([n, at, g]) => { const k = pop(f, fps, at - 0.06); return <div key={n} style={{width: 236, height: 206, borderRadius: 18, background: k > 0.02 ? 'rgba(255,197,49,.13)' : 'rgba(255,255,255,.05)', border: `3px solid ${k > 0.5 ? C.accent : 'rgba(255,255,255,.14)'}`, boxSizing: 'border-box', paddingTop: 16}}><div style={{opacity: Math.max(0.2, cl(k)), transform: `scale(${0.8 + 0.2 * k})`}}><svg width={174} height={120} style={{display: 'block', margin: '0 auto'}}>{g}</svg><div style={{...big(36, '#fff'), marginTop: 12}}>{n}</div></div></div>; })}</div></Panel>);
 };
 // паёк: 50 граммов сухарей, и то не каждый день (дни показаны условно)
 const Bread: Wg<WK> = ({c}) => {
