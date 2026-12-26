@@ -65,8 +65,13 @@ export const CAM: Cam[] = retime(CAM_RAW);
 
 // ── плашка даты; в начале дни войны бегут от 22 июня до 10 июля ──
 export const RUN_E = e_('километров') - 0.3;
-export const rushAt = (t: number) => { const u = Math.min(1, Math.max(0, (t + 0.25) / (RUN_E + 0.25))); return u * (1.35 - 0.35 * u); };   // чуть быстрее в начале
-export const dayAt = (t: number) => Math.max(1, Math.round(18 * rushAt(t)));
+const rushU = (t: number) => Math.min(1, Math.max(0, (t + 0.25) / (RUN_E + 0.25)));   // доля из 18 дней
+// путь по дням: 28 июня уже у Минска, дальше медленнее, к Березине и Днепру
+export const rushAt = (t: number) => {
+  const u = rushU(t), X = [0, 0.33, 1], Y = [0, 0.69, 1], M = [2.4, 0.95, 0.42], i = u < X[1] ? 0 : 1, h = X[i + 1] - X[i], v = (u - X[i]) / h, v2 = v * v, v3 = v2 * v;
+  return Y[i] * (2 * v3 - 3 * v2 + 1) + M[i] * h * (v3 - 2 * v2 + v) + Y[i + 1] * (3 * v2 - 2 * v3) + M[i + 1] * h * (v3 - v2);
+};
+export const dayAt = (t: number) => Math.max(1, Math.round(18 * rushU(t)));
 const PILL: [number, string, string, string][] = [
   [T_Q - 0.05, 'ИЮЛЬ – СЕНТЯБРЬ', '1941', 'СМОЛЕНСК'], [T_JUL - 0.1, '10 ИЮЛЯ', '1941', 'ДНЕПР'], [T_HAL - 0.05, '3 ИЮЛЯ', '1941', 'ДНЕВНИК'], [T_PI - 0.05, '10 ИЮЛЯ', '1941', 'НАСТУПЛЕНИЕ'], [T15 - 0.05, '15 ИЮЛЯ', '1941', 'СМОЛЕНСК'], [T_FI - 0.05, 'ИЮЛЬ', '1941', 'УЛИЧНЫЕ БОИ'],
   [T_YA - 0.05, '16 ИЮЛЯ', '1941', 'ЯРЦЕВО'], [T_3A - 0.05, 'ИЮЛЬ', '1941', 'ОКРУЖЕНИЕ'], [T_PO - 0.05, 'ИЮЛЬ', '1941', 'ПЕРЕПРАВА'], [T_OP - 0.05, 'ИЮЛЬ', '1941', 'К МОСКВЕ'], [T_NEW - 0.05, 'ИЮЛЬ', '1941', 'РЕЗЕРВЫ'], [T_5 - 0.05, 'КОНЕЦ ИЮЛЯ', '1941', 'КОНТРУДАР'], [T_KA - 0.05, 'ИЮЛЬ – АВГУСТ', '1941', 'РОСЛАВЛЬ'], [T_TN - 0.05, 'КОНЕЦ ИЮЛЯ', '1941', 'СТОП'],
@@ -74,7 +79,7 @@ const PILL: [number, string, string, string][] = [
   [T_PR - 0.05, 'ИЮЛЬ – СЕНТЯБРЬ', '1941', 'ЦЕНА'], [T_AU - 0.05, 'ОСЕНЬ', '1941', 'К МОСКВЕ'], [T_RAS - 0.05, 'ОКТЯБРЬ', '1941', 'РАСПУТИЦА'], [T_FR - 0.05, 'НОЯБРЬ', '1941', 'МОРОЗ'],
 ];
 export function dateAt(t: number) {
-  if (t < T_Q - 0.05) { const d = 22 + Math.round(18 * rushAt(t)); return {text: d <= 30 ? `${d} ИЮНЯ` : `${d - 30} ИЮЛЯ`, year: '1941', tag: 'ДЕНЬ ВОЙНЫ ' + dayAt(t)}; }
+  if (t < T_Q - 0.05) { const d = 22 + Math.round(18 * rushU(t)); return {text: d <= 30 ? `${d} ИЮНЯ` : `${d - 30} ИЮЛЯ`, year: '1941', tag: 'ДЕНЬ ВОЙНЫ ' + dayAt(t)}; }
   let v = PILL[0]; for (const p of PILL) if (t >= p[0]) v = p; return {text: v[1], year: v[2], tag: v[3]};
 }
 
@@ -146,7 +151,7 @@ export const LINES: Line[] = [
 
 // подписи на карте (постоянного размера)
 export const LABELS: {t: string; at: LL; z: [number, number]; sz?: number; hide?: [number, number][]; col?: string}[] = [
-  {t: 'ДНЕПР', at: [30.62, 53.55], z: [4.0, 5.6], sz: 26, col: '#A9D0FF'}, {t: 'ДНЕПР', at: [31.78, 54.722], z: [8.8, 13], sz: 24, col: '#A9D0FF'}, {t: 'ДНЕПР', at: [32.105, 54.792], z: [40, 90], sz: 28, col: '#BFE0FF'}, {t: 'ДНЕПР', at: [32.66, 54.905], z: [40, 90], sz: 28, col: '#BFE0FF', hide: [[T_BO - 0.3, T11 + 1]]}, {t: 'ДНЕПР', at: [32.95, 54.955], z: [16, 32], sz: 24, col: '#A9D0FF', hide: [[T_YE - 0.5, T_PR + 1]]}, {t: 'ВОПЬ', at: [32.735, 55.135], z: [14, 30], sz: 22, col: '#A9D0FF'}, {t: 'ДЕСНА', at: [33.345, 54.475], z: [16, 32], sz: 22, col: '#A9D0FF', hide: [[T_ZH, T_GV + 0.3]]},
+  {t: 'ДНЕПР', at: [30.8, 54.2], z: [4.0, 5.6], sz: 26, col: '#A9D0FF'}, {t: 'ДНЕПР', at: [31.78, 54.722], z: [8.8, 13], sz: 24, col: '#A9D0FF'}, {t: 'ДНЕПР', at: [32.105, 54.792], z: [40, 90], sz: 28, col: '#BFE0FF'}, {t: 'ДНЕПР', at: [32.66, 54.905], z: [40, 90], sz: 28, col: '#BFE0FF', hide: [[T_BO - 0.3, T11 + 1]]}, {t: 'ДНЕПР', at: [32.95, 54.955], z: [16, 32], sz: 24, col: '#A9D0FF', hide: [[T_YE - 0.5, T_PR + 1]]}, {t: 'ВОПЬ', at: [32.735, 55.135], z: [14, 30], sz: 22, col: '#A9D0FF'}, {t: 'ДЕСНА', at: [33.345, 54.475], z: [16, 32], sz: 22, col: '#A9D0FF', hide: [[T_ZH, T_GV + 0.3]]},
 ];
 export type Ruler = {from: number; to: number; a: LL; b: LL; label: string; left?: boolean};
 export const RULERS: Ruler[] = [{from: T_400 - 0.2, to: T_HAL + 0.4, a: [32.25, 54.25], b: [37.7, 55.2], label: '400 КМ'}];

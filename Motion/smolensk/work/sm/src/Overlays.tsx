@@ -132,11 +132,11 @@ const cl = (v: number) => Math.min(1, Math.max(0, v));
 const big = (sz: number, col = C.accent): React.CSSProperties => ({fontFamily: FONT, fontWeight: 900, fontSize: sz, color: col, lineHeight: 1.05, whiteSpace: 'nowrap'});
 // хук: от границы до Днепра за 18 дней
 const Hook: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), u = rushAt(t), d = dayAt(t), L = 760, x = 26 + (L - 60) * u;
+  const {t, s, o} = useW(c), u = rushAt(t), d = dayAt(t), q = Math.max(1, Math.round(18 * u)), L = 760, x = 26 + (L - 60) * u;
   return (<Panel y={c.y} s={Math.max(0.94, s)} o={o} label="НЕМЦЫ ПРОШЛИ">
     <div style={big(150)}>{Math.round(500 * u)} КМ</div>
     <svg width={L} height={118} style={{display: 'block', margin: '8px auto 0'}}>
-      {Array.from({length: 18}, (_, i) => <rect key={i} x={i * (L / 18) + 3} y={62} width={L / 18 - 6} height={20} rx={5} fill={i < d ? (i === d - 1 ? C.accent : '#A8342D') : 'rgba(255,255,255,.14)'} />)}
+      {Array.from({length: 18}, (_, i) => <rect key={i} x={i * (L / 18) + 3} y={62} width={L / 18 - 6} height={20} rx={5} fill={i < q ? (i === q - 1 ? C.accent : '#A8342D') : 'rgba(255,255,255,.14)'} />)}
       <g transform={`translate(${x},36)`}><rect x={-26} y={-9} width={52} height={20} rx={5} fill="#8C96A8" /><rect x={-14} y={-22} width={26} height={15} rx={4} fill="#C9CED8" /><path d="M10,-15 L40,-15" stroke="#C9CED8" strokeWidth={6} strokeLinecap="round" />{[-17, -6, 6, 17].map(k => <circle key={k} cx={k} cy={14} r={6.5} fill="#3A4356" stroke="#C9CED8" strokeWidth={2.4} />)}</g>
       <text x={4} y={112} fontFamily={FONT} fontWeight={800} fontSize={24} fill="rgba(255,255,255,.75)">ГРАНИЦА</text><text x={L / 2} y={112} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill="#fff">ДЕНЬ {d}</text><text x={L - 4} y={112} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={24} fill="rgba(255,255,255,.75)">ДНЕПР</text>
     </svg>
@@ -236,9 +236,12 @@ const Guards: Wg<WK> = ({c}) => {
 // потери: фигурка — десять тысяч человек
 const MAN = (x: number, y: number) => `M${x + 11},${y}a7.6,7.6 0 1,0 0.01,0ZM${x},${y + 42}L${x},${y + 25}Q${x},${y + 17} ${x + 11},${y + 17}Q${x + 22},${y + 17} ${x + 22},${y + 25}L${x + 22},${y + 42}Z`;
 const Loss: Wg<WK> = ({c}) => {
-  const {f, fps, t, s, o} = useW(c), u = cl((t - tw('семьсот') + 0.1) / 1.3), n = Math.round(76 * (1 - Math.pow(1 - u, 2))), g = pop(f, fps, T_N100 - 0.05), m = Math.round(10 * cl((t - tw('около ста')) / 0.7)), at = (i: number) => MAN((i % 26) * 32 + 4, Math.floor(i / 26) * 50 + 2);
+  const {f, fps, t, s, o} = useW(c), u = cl((t - tw('семьсот') + 0.1) / 1.3), n = Math.round(76 * (1 - Math.pow(1 - u, 2))), g = pop(f, fps, T_N100 + 0.1), w = pop(f, fps, tw('ранеными')), m = Math.round(10 * cl((t - tw('около ста')) / 0.7)), at = (i: number) => MAN((i % 26) * 32 + 4, Math.floor(i / 26) * 50 + 2);
   return (<Panel y={c.y} s={s} o={o} label="ПОТЕРИ КРАСНОЙ АРМИИ"><div style={big(108, '#FF6A5A')}>{ru(n * 10000)}</div>
-    <svg width={836} height={154} style={{display: 'block', margin: '6px auto 0'}}><path d={Array.from({length: 76}, (_, i) => i < n ? '' : at(i)).join('')} fill="rgba(255,255,255,.1)" /><path d={Array.from({length: n}, (_, i) => at(i)).join('')} fill="#FF6A5A" /></svg>
+    <svg width={836} height={154} style={{display: 'block', margin: '6px auto 0'}}><path d={Array.from({length: 76}, (_, i) => i < n ? '' : at(i)).join('')} fill="rgba(255,255,255,.1)" /><path d={Array.from({length: n}, (_, i) => at(i)).join('')} fill="#FF6A5A" /><path d={Array.from({length: Math.round(27 * w)}, (_, i) => at(49 + i)).join('')} fill="#FFB454" /></svg>
+    <div style={{position: 'absolute', left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 90, marginTop: 14, opacity: cl((T_N100 - 0.1 - t) / 0.25)}}>
+      {[['486 000', 'УБИТЫ И В ПЛЕНУ', '#FF6A5A', pop(f, fps, tw('убитыми'))], ['273 000', 'РАНЕНЫ', '#FFB454', w]].map(([a, b, col, k]) => <div key={a as string} style={{textAlign: 'center', opacity: cl(k as number), transform: `scale(${0.8 + 0.2 * (k as number)})`}}><div style={big(46, col as string)}>{a}</div><div style={{...big(24, '#fff'), marginTop: 4}}>{b}</div></div>)}
+    </div>
     <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, height: 76, borderTop: '2px solid rgba(255,255,255,.16)', marginTop: 8, paddingTop: 8, opacity: cl(g)}}><span style={big(34, '#C9CED8')}>НЕМЦЫ</span><svg width={330} height={46}><path d={Array.from({length: m}, (_, i) => MAN(i * 32 + 4, 2)).join('')} fill="#C9CED8" /></svg><span style={big(52, '#fff')}>≈100 000</span></div>
   </Panel>);
 };
