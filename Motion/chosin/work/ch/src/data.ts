@@ -222,7 +222,7 @@ const PLATES_RAW: Plate[] = [
   {from: T_W - 0.02, to: T_TOK + 0.35, img: 'column', cap: '1ST MARINE DIVISION · THE BREAKOUT, 1950', rot: -1.2},
   {from: T_FLY - 0.05, to: T_REF - 0.12, img: 'airlift', cap: 'LOADING THE WOUNDED · US AIR FORCE', rot: 1.2},
   {from: T_BLOWN - 0.65, to: BR_IN - 0.02, img: 'blown', cap: 'THE BLOWN BRIDGE · FUNCHILIN PASS', rot: -1.2},
-  {from: T_2D - 0.05, to: T_TRAC - 0.12, img: 'treadway', cap: 'THE NEW BRIDGE · FUNCHILIN PASS, DEC 9', rot: 1.2},
+  {from: T_2D - 0.05, to: T_TRAC - 0.12, img: 'treadway', cap: 'MARINES PAST THE NEW BRIDGE · DEC 9, 1950', rot: 1.2},
   {from: T_SHIPS + 0.1, to: T_LOSS - 0.12, img: 'refugees', cap: 'REFUGEES · SS MEREDITH VICTORY, DEC 1950', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.map((p, i, a) => (i < a.length - 1 ? {...p, to: Math.min(p.to, a[i + 1].from - 0.15)} : p));

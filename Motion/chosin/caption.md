@@ -14,7 +14,7 @@ About the numbers: 120,000 is the usual estimate for the Chinese 9th Army Group.
 
 Sources: US Marine Corps official history (Montross & Canzona, "The Chosin Reservoir Campaign"), National Museum of the US Air Force.
 
-Photos of General Smith and the Marine column: US Marine Corps, via Wikimedia Commons.
+Photos include images by the US Marine Corps and the US Navy (Naval History and Heritage Command, NH 95597).
 
 History on the map — battles that changed the world, in under 3 minutes.
 

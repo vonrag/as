@@ -4,6 +4,7 @@ import os, sys
 from PIL import Image, ImageFilter
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {
+    'treadway': (250, 118, 1054, 618), 'refugees': (52, 90, 1072, 724),
     'column': (200, 250, 2858, 1903),
     'chinese': (160, 140, 1125, 740), 'airlift': (160, 8, 1125, 608), 'blown': (160, 100, 1125, 700),
 }
