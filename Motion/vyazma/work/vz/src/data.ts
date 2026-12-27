@@ -222,7 +222,7 @@ export const MARKERS: Marker[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_OBH - 0.05, to: T_SEV - 0.12, img: 'tanks', cap: 'НЕМЕЦКИЕ ТАНКИ', rot: -1.2}, {from: T_5 - 0.05, to: T_KOL - 0.12, img: 'pilots', cap: 'СОВЕТСКИЕ ЛЁТЧИКИ', rot: 1.2}, {from: T_POL - 0.05, to: T_I - 0.12, img: 'prisoners', cap: 'КОЛОННА ПЛЕННЫХ', rot: -1.2}, {from: T_POD - 0.05, to: T_AK - 0.12, img: 'cadets', cap: 'ОБОРОНА ПОД МОСКВОЙ', rot: 1.2}, {from: T_AK - 0.05, to: T_14 - 0.12, img: 'works', cap: 'СТРОЯТ РУБЕЖИ ПОД МОСКВОЙ', rot: -1.2},
+  {from: T_OBH - 0.05, to: T_SEV - 0.12, img: 'tanks', cap: 'НЕМЕЦКАЯ КОЛОННА НА ДОРОГЕ', rot: -1.2}, {from: T_5 - 0.05, to: T_KOL - 0.12, img: 'pilots', cap: 'СОВЕТСКИЕ ИСТРЕБИТЕЛИ', rot: 1.2}, {from: T_POL - 0.05, to: T_I - 0.12, img: 'prisoners', cap: 'СОВЕТСКИЕ ПЛЕННЫЕ', rot: -1.2}, {from: T_POD - 0.05, to: T_AK - 0.12, img: 'cadets', cap: 'БОЙЦЫ В СТРОЮ', rot: 1.2}, {from: T_AK - 0.05, to: T_14 - 0.12, img: 'works', cap: 'ЖИТЕЛИ РОЮТ ПРОТИВОТАНКОВЫЙ РОВ', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.filter(p => PHOTOS[p.img]);
 const HGT: Record<string, number> = {counter: 260, stamp: 130, card: 190, title: 190, gen: 372, road: 330, typhoon: 330, sector: 330, pincer: 330, ratio: 400, wedge: 360, three: 330, column: 330, report: 360, days57: 372, order: 325, ring4: 310, div37: 380, phone: 385, police: 370, breach: 360, loss: 400, hold28: 380, reserve: 380};
