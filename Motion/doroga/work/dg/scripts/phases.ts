@@ -1,0 +1,7 @@
+import {PH, frontPoly, project, CITY, BIG, LOCAL, LAND_D, ISLES} from '../src/geo';
+import fs from 'fs';
+const ks = (process.argv[3] || Object.keys(PH).join(',')).split(','), v = (process.argv[4] || '130,250,760,640').split(',').map(Number), cols = Number(process.argv[5] || 6), w = 1860 / cols;
+const D = (P: [number, number][]) => 'M' + P.map(p => p.map(q => q.toFixed(2)).join(',')).join('L') + 'Z';
+const h = ks.map(k => { const [a, b, u] = k.split('>'); const [bb, uu] = b ? [b, Number(u ?? 0.5)] : [a, 1];
+  return `<div style="display:inline-block;margin:2px;font:14px sans-serif;color:#fff">${k}<br><svg width="${w}" height="${w * v[3] / v[2]}" viewBox="${v.join(' ')}" style="background:#1A4A8C"><path d="${LAND_D}" fill="#A8342D"/><path d="${D(frontPoly(a, bb, uu))}" fill="#4F5869" stroke="#FF8A4C" stroke-width="${v[2] / 250}"/>${[...BIG, ...LOCAL].map(r => `<path d="${r.d}" fill="none" stroke="#5aa0ff" stroke-width="${v[2] / 500}"/>`).join('')}${(process.env.ISL || '').split(',').filter(Boolean).map(q => { const [n, i] = q.split(':'); return `<path d="${D(ISLES[n][Number(i)])}" fill="#d33"/>`; }).join('')}${Object.entries(CITY).map(([n, c]) => { const [x, y] = project(c[0], c[1]); return `<circle cx="${x}" cy="${y}" r="${v[2] / 250}" fill="#fff"/><text x="${x + v[2] / 180}" y="${y}" font-size="${v[2] / 60}" fill="#ffd">${n}</text>`; }).join('')}</svg></div>`; }).join('');
+fs.writeFileSync(process.argv[2], `<body style="background:#000;margin:4px;width:1900px">${h}</body>`);
