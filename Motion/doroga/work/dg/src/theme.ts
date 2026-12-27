@@ -9,8 +9,8 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // true — после загрузки файла в public/portraits и public/photos
-export const PORTRAITS: Record<string, boolean> = {guderian: true, halder: true, zhukov: true, rokossovsky: true, stalin: true, kirponos: true, kleist: true, budyonny: true, belov: true, boldin: true, volnyansky: true, hoth: true, pavlov: true, lukin: false, brauchitsch: false};
+export const PORTRAITS: Record<string, boolean> = {guderian: true, halder: true, zhukov: true, rokossovsky: true, stalin: true, kirponos: true, kleist: true, budyonny: true, belov: true, boldin: true, volnyansky: true, hoth: true, pavlov: true, lukin: true, brauchitsch: false};
 export const PHOTOS: Record<string, boolean> = {
   gate: true, citadel: true, gavrilov: true, germans: true, tanks: true, ruins: true, yelnya: true, wreck: true, typhoon: true, prisoners: true, hedgehogs: true, mud: true, workers: true, zenitka: true, parade: true, winter: true, march: true, klin: true, frost: true, skiers: true, column: true, attack: true,
-  border: true, planes: true, buinichi: true, simonov: true, lights: true, militia: true, katukov: false, t34: false, cadets: false, pillbox: false, polosukhin: false, ditches: false, panfilov: false, abandoned: false,
+  border: true, planes: true, buinichi: true, simonov: true, lights: true, militia: true, katukov: true, t34: true, cadets: true, pillbox: false, polosukhin: false, ditches: false, panfilov: false, abandoned: false,
 };
