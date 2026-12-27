@@ -3,7 +3,7 @@ usage: python3 scripts/prep/newphotos.py ../../materials public [key …]"""
 import os, sys
 from PIL import Image, ImageFilter, ImageOps
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
-CROP = {'border': (160, 112, 1125, 680), 'planes': (160, 106, 1125, 674), 'buinichi': (160, 34, 1125, 602), 'simonov': (8, 64, 1116, 716)}
+CROP = {'border': (160, 112, 1125, 680), 'planes': (160, 106, 1125, 674), 'buinichi': (160, 34, 1125, 602), 'simonov': (8, 64, 1116, 716), 'lights': (160, 30, 1125, 598), 'militia': (92, 2, 1120, 607)}
 FACE = {'hoth': (85, 92, 665, 672), 'pavlov': (76, 66, 590, 713)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for d, box, W in (('photos', CROP, 1500), ('portraits', FACE, 520)):
