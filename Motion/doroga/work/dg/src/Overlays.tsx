@@ -80,12 +80,6 @@ export const Finale: React.FC = () => {
     {t > LAST_E + 0.2 && <div style={{display: 'inline-block', marginTop: 24, background: C.sov, borderRadius: 60, padding: '9px 32px', fontSize: 32, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', transform: `scale(${0.7 + 0.3 * d})`, transformOrigin: '0 50%', opacity: cl(d)}}>ОСТАНОВЛЕНЫ · ЗИМА 1941</div>}
   </div>);
 };
-// тонкая лента глав внизу
-export const Progress: React.FC = () => {
-  const {t} = useT(), o = cl((t - T1) / 0.5), ends = [...CH.slice(1).map(c => c.t), LAST_E]; if (o <= 0) return null;
-  return (<div style={{position: 'absolute', left: COL.x, right: COL.x, bottom: 24, display: 'flex', gap: 6, opacity: o}}>{CH.map((c, i) => <div key={i} style={{flex: ends[i] - c.t, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.2)', overflow: 'hidden'}}><div style={{width: `${cl((t - c.t) / (ends[i] - c.t)) * 100}%`, height: '100%', background: C.accent, borderRadius: 4}} /></div>)}</div>);
-};
-
 // ── снег и дождь ──
 type TLs = {t: number; f: number}[];
 const lin = (tl: TLs, t: number) => { let i = 0; while (i < tl.length - 1 && tl[i + 1].t <= t) i++; const a = tl[i], b = tl[Math.min(i + 1, tl.length - 1)]; return b.t === a.t ? a.f : a.f + (b.f - a.f) * cl((t - a.t) / (b.t - a.t)); };

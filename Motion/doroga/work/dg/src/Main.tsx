@@ -4,7 +4,7 @@ import {C} from './theme';
 import {MapLayer} from './MapLayer';
 import {CALLS} from './data';
 import {Callouts} from './Widgets';
-import {Pill, Subtitles, Hud, Finale, Plates, Weather, Chapters, Progress, Shade} from './Overlays';
+import {Pill, Subtitles, Hud, Finale, Plates, Weather, Chapters, Shade} from './Overlays';
 
 export const Main: React.FC = () => {
   const [h] = useState(() => delayRender('font'));
@@ -27,7 +27,6 @@ export const Main: React.FC = () => {
       <Finale />
       <Hud />
       <Pill />
-      <Progress />
       <Subtitles />
     </AbsoluteFill>
   );

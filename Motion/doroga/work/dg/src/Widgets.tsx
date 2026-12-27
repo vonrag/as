@@ -32,7 +32,7 @@ const Star: React.FC<{x: number; y: number; r: number; c?: string; rot?: number}
 // ── число, штамп, титр ──
 const Counter: WP = ({c}) => {
   const {t, f, fps} = useT();
-  const s = pop(f, fps, c.from), e = 1 - Math.pow(1 - cl((t - c.from) / Math.min(1.1, (c.to - c.from) * 0.45)), 3), n = ru(Math.max(1, Math.round(c.n * e))), full = (c.pre ?? '') + ru(c.n) + (c.suf ?? '');
+  const s = pop(f, fps, c.from), e = 1 - Math.pow(1 - cl((t - c.from) / Math.min(1.1, (c.to - c.from) * 0.45)), 3), e0 = c.pre || c.n <= 100 ? 0.6 : 0, n = ru(Math.max(1, Math.round(c.n * (e0 + (1 - e0) * e)))), full = (c.pre ?? '') + ru(c.n) + (c.suf ?? '');
   const tight = (c.y ?? 330) >= 690, fs = Math.min(tight ? 114 : 176, Math.floor(COL.w / (0.66 * full.length)));
   return (<Box y={(c.y ?? 330) - (tight ? 6 : 0)} o={cl((c.to - t) / 0.3)} tr={`scale(${0.6 + 0.4 * s})`}><div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 900, whiteSpace: 'nowrap'}}>
     <div style={{fontSize: fs, color: C.accent, lineHeight: 1.05, textShadow: '0 8px 40px rgba(0,0,0,.85), 0 0 30px rgba(255,197,49,.3), 0 0 4px #000', fontVariantNumeric: 'tabular-nums'}}>{c.pre ?? ''}{n}{c.suf ?? ''}</div>
