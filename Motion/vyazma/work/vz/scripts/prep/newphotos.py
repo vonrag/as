@@ -3,7 +3,7 @@ usage: python3 scripts/prep/newphotos.py MATERIALS PUBLIC [key …]"""
 import os, sys
 from PIL import Image, ImageFilter, ImageOps
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
-CROP = {'tanks': (160, 165, 1125, 765), 'pilots': (160, 2, 1123, 601)}
+CROP = {'tanks': (160, 165, 1125, 765), 'pilots': (160, 2, 1123, 601), 'prisoners': (162, 70, 1122, 667)}
 SOFT = {'tanks'}  # без растяжки контраста
 FACE = {}  # Лукин и Болдин — готовые портреты из «Дороги на Москву»
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
