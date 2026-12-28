@@ -41,7 +41,7 @@ function lineG(G: Ground, v: View, l: Line) {
   const pr = ease(Math.min(1, (v.t - l.from) / l.dur)), P = pjc(l.pts), tot = lenG(v, P), end = tot * pr, z = v.z, k = 0.8 + 0.5 * sstep(z, 40, 140);
   const R = (w: number, c: string, d?: [number, number]) => G.ribbon(P, w, c, d, 0, end);
   if (l.kind === 'rail') { const real = v.s * 0.085, w = Math.max(9 * k, real); // насыпь, шпалы, рельсы
-    R(w * 1.7, 'rgba(20,18,18,.72)'); R(w * 1.05, '#8E8478', [Math.max(3, w * 0.22), Math.max(5, w * 0.36)]); if (w > 10) { [-1, 1].forEach(q => { const Q = offset(P, q * w * 0.30 / v.s); G.ribbon(Q, w * 0.13, '#E9EDF4', undefined, 0, end); }); } else R(w * 0.34, '#E9EDF4'); }
+    R(w * 1.7, 'rgba(20,18,18,.72)'); R(w * 1.05, '#8E8478', [Math.max(3, w * 0.22), Math.max(5, w * 0.36)]); const f = sstep(w, 9, 17); [-1, 1].forEach(q => { const Q = offset(P, q * w * 0.30 * f / v.s); G.ribbon(Q, w * (0.34 - 0.21 * f), '#E9EDF4', undefined, 0, end); }); } // издали одна нитка, вблизи плавно расходится на две
   else if (l.kind === 'cut') { R(15, 'rgba(5,8,15,.7)', [26, 16]); R(8.5, '#FFC531', [26, 16]); }
   else if (l.kind === 'trench') { R(26 * k, 'rgba(5,8,15,.72)'); R(15 * k, '#C9CED8'); R(15 * k, '#2A303C', [4.5, 15]); }
   else { R(18, 'rgba(5,8,15,.7)'); R(10, '#F2DDA4'); }

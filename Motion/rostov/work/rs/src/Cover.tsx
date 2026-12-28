@@ -13,7 +13,7 @@ export const Cover: React.FC = () => {
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <Map3D cover at={0.62} view={{c: [39.7, 47.206], z: 104, tilt: 60, yaw: 9}} />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,12,22,.55) 0%, rgba(8,12,22,.50) 26%, rgba(8,12,22,0) 45%, rgba(8,12,22,0) 66%, rgba(8,12,22,.9) 90%, rgba(8,12,22,1) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,12,22,.10) 0%, rgba(8,12,22,.46) 16%, rgba(8,12,22,.50) 28%, rgba(8,12,22,0) 45%, rgba(8,12,22,0) 66%, rgba(8,12,22,.9) 90%, rgba(8,12,22,1) 100%)'}} />
       <div style={{position: 'absolute', top: 235, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 62, color: '#fff', textShadow: shadow, letterSpacing: 1, whiteSpace: 'nowrap', lineHeight: 1.05}}>РОСТОВ, НОЯБРЬ 1941</div>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: C.accent, textShadow: shadow, lineHeight: 0.98, letterSpacing: 1, whiteSpace: 'nowrap', marginTop: 14}}>КАК ВПЕРВЫЕ<br />ВЕРНУЛИ КРУПНЫЙ<br /><span style={{fontSize: 146}}>ГОРОД?</span></div>
