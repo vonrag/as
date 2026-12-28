@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {C, FONT} from './theme';
-import {MapLayer} from './MapLayer';
+import {Map3D} from './Map3D';
 
 export const Cover: React.FC = () => {
   const [h] = useState(() => delayRender('font'));
@@ -12,8 +12,8 @@ export const Cover: React.FC = () => {
   const shadow = '0 8px 40px rgba(0,0,0,.85), 0 0 4px #000';
   return (
     <AbsoluteFill style={{background: C.bg}}>
-      <MapLayer cover at={1.55} view={{c: [39.7, 47.228], z: 96}} />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,12,22,.92) 0%, rgba(8,12,22,.55) 26%, rgba(8,12,22,0) 46%, rgba(8,12,22,0) 66%, rgba(8,12,22,.9) 90%, rgba(8,12,22,1) 100%)'}} />
+      <Map3D cover at={0.62} view={{c: [39.7, 47.206], z: 104, tilt: 60, yaw: 9}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,12,22,.55) 0%, rgba(8,12,22,.50) 26%, rgba(8,12,22,0) 45%, rgba(8,12,22,0) 66%, rgba(8,12,22,.9) 90%, rgba(8,12,22,1) 100%)'}} />
       <div style={{position: 'absolute', top: 235, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 62, color: '#fff', textShadow: shadow, letterSpacing: 1, whiteSpace: 'nowrap', lineHeight: 1.05}}>РОСТОВ, НОЯБРЬ 1941</div>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, color: C.accent, textShadow: shadow, lineHeight: 0.98, letterSpacing: 1, whiteSpace: 'nowrap', marginTop: 14}}>КАК ВПЕРВЫЕ<br />ВЕРНУЛИ КРУПНЫЙ<br /><span style={{fontSize: 146}}>ГОРОД?</span></div>
