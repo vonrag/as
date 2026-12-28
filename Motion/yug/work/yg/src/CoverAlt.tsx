@@ -96,6 +96,11 @@ export const CoverAlt: React.FC<{v: number}> = ({v}) => {
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d="M960,0 L800,1080" stroke={C.accent} strokeWidth={12} /></svg>
         <Txt s={{left: 64, top: 62}}><T sz={138} c={C.accent}>ЦЕНА ЮГА</T><T sz={148} lh={1.1}>1941–1942</T></Txt>
       </>}
+      {v === 14 && <>
+        <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,12,22,.95) 0%, rgba(8,12,22,.84) 36%, rgba(8,12,22,0) 49%)'}} />
+        <Txt s={{left: 78, top: 62}}><T sz={136} c={C.accent}>ЦЕНА ЮГА</T><T sz={146} lh={1.1}>1941–1942</T></Txt>
+        <div style={{position: 'absolute', left: 62, bottom: 66, width: 820, height: 552, background: '#EDEBE4', padding: 13, boxSizing: 'border-box', borderRadius: 8, transform: 'rotate(-2deg)', boxShadow: '0 26px 80px rgba(0,0,0,.85)'}}><Img src={staticFile('covers/march-hq.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06) brightness(.98)'}} /></div>
+      </>}
     </AbsoluteFill>
   );
 };
