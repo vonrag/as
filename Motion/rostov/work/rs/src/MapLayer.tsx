@@ -9,7 +9,7 @@ import {C, W, H, CX, CY, FONT} from './theme';
 
 const BASE = W / MAP_W;
 export const Cam = createContext({s: BASE});
-const ease = Easing.bezier(0.45, 0, 0.15, 1);
+export const ease = Easing.bezier(0.45, 0, 0.15, 1);
 
 const FLY = CAM.map((c, i) => i ? fly(CAM[i - 1], c) : null);
 function camRaw(t: number) {
@@ -35,7 +35,7 @@ export function camAt(t: number) {
 }
 type PQ = {d: string; x: number; y: number; ang: number};
 const PXY = new WeakMap<object, {P: [number, number][]; L: number[]; tot: number}>();
-function pointAt(pts: number[][], p: number): PQ {
+export function pointAt(pts: number[][], p: number): PQ {
   let c = PXY.get(pts); if (!c) { const P = pts.map(q => project(q[0], q[1])), L = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])); c = {P, L, tot: L.reduce((a, v) => a + v, 0)}; PXY.set(pts, c); }
   const {P, L, tot} = c;
   let want = tot * p, d = `M${P[0][0]},${P[0][1]}`, x = P[0][0], y = P[0][1], ang = 0;
@@ -57,16 +57,16 @@ const seg = (tl: TL, t: number) => {
 };
 export const tlAt = (tl: TL, t: number) => { const q = seg(tl, t); return q.a.f + (q.b.f - q.a.f) * q.u; };
 const f2 = (v: number) => (Math.round(v * 10000) / 10000).toString();
-const sstep = (z: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (z - a) / (b - a))); return u * u * (3 - 2 * u); };
+export const sstep = (z: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (z - a) / (b - a))); return u * u * (3 - 2 * u); };
 const EDGE = '#05080F';
 const polyD = (P: [number, number][]) => 'M' + P.map(p => f2(p[0]) + ',' + f2(p[1])).join('L') + 'Z';
-const hash = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
-const win = (t: number, a: number, b: number, i = 0.4, o = 0.4) => Math.max(0, Math.min(1, (t - a) / i, (b - t) / o));
-const back = (u: number) => u <= 0 ? 0 : Easing.out(Easing.back(2))(Math.min(1, u));
+export const hash = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+export const win = (t: number, a: number, b: number, i = 0.4, o = 0.4) => Math.max(0, Math.min(1, (t - a) / i, (b - t) / o));
+export const back = (u: number) => u <= 0 ? 0 : Easing.out(Easing.back(2))(Math.min(1, u));
 
 // ── взрывы ──
 type Ev = {t: number; x: number; y: number; k: number; w: boolean};
-const EVS: Ev[] = (() => {
+export const EVS: Ev[] = (() => {
   const out: Ev[] = []; let n = 0;
   FIRES.forEach((z, zi) => {
     for (let t = z.from; t < z.to; t += 1 / 60) if (hash(n++, 7 + zi) < z.r / 60) { const id = out.length; const [x, y] = project(z.c[0] + (hash(id, 1) * 2 - 1) * z.d[0], z.c[1] + (hash(id, 2) * 2 - 1) * z.d[1]); out.push({t, x, y, k: (0.7 + hash(id, 4) * 0.6) * (z.k ?? 1), w: !!z.water}); }
@@ -98,7 +98,7 @@ const Arcs: React.FC<{t: number; s: number}> = ({t, s}) => (<g>{ARCS.map((A, ai)
 })}</g>);
 // ── дороги, рельсы, трубы ──
 const RailPath: React.FC<{d: string; s: number; w?: number; o?: number}> = ({d, s, w = 1, o = 1}) => (<g fill="none" strokeLinejoin="round" opacity={o}><path d={d} stroke={EDGE} strokeWidth={10 * w / s} /><path d={d} stroke="#F2F4F8" strokeWidth={6 * w / s} /><path d={d} stroke={EDGE} strokeWidth={6 * w / s} strokeDasharray={`${10 * w / s} ${10 * w / s}`} /></g>);
-const XMark: React.FC<{at: LL; k: number; s: number}> = ({at, k, s}) => { const [x, y] = project(at[0], at[1]); return k <= 0 ? null : <g transform={`translate(${x},${y}) scale(${Easing.out(Easing.back(2))(k) / s})`}><circle r={30} fill="rgba(5,8,15,.92)" stroke="#FF5A4D" strokeWidth={6} /><path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#FF5A4D" strokeWidth={8} strokeLinecap="round" /></g>; };
+export const XMark: React.FC<{at: LL; k: number; s: number}> = ({at, k, s}) => { const [x, y] = project(at[0], at[1]); return k <= 0 ? null : <g transform={`translate(${x},${y}) scale(${Easing.out(Easing.back(2))(k) / s})`}><circle r={30} fill="rgba(5,8,15,.92)" stroke="#FF5A4D" strokeWidth={6} /><path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#FF5A4D" strokeWidth={8} strokeLinecap="round" /></g>; };
 const Lines: React.FC<{t: number; s: number; z: number; hK: number}> = ({t, s, z, hK}) => { const k0 = 0.62 + 0.38 * sstep(z, 40, 110); return (<g>{LINES.map((l, i) => {
   if (t < l.from || t > l.to + 0.5) return null;
   const pr = Math.min(1, (t - l.from) / l.dur), o = Math.min(1, (l.to + 0.5 - t) / 0.5), q = pointAt(l.pts, ease(pr));
@@ -113,7 +113,7 @@ const Lines: React.FC<{t: number; s: number; z: number; hK: number}> = ({t, s, z
   </g>);
 })}</g>); };
 // ── машины, поезда, корабли, танки, трамваи ──
-const Icon: React.FC<{kind: string; load?: boolean; enemy?: boolean; t: number; i: number}> = ({kind, load, enemy, t, i}) => {
+export const Icon: React.FC<{kind: string; load?: boolean; enemy?: boolean; t: number; i: number}> = ({kind, load, enemy, t, i}) => {
   if (kind === 'ship' || kind === 'war' || kind === 'boat' || kind === 'sub') { const c = kind === 'boat' ? 0.62 : 1, w = Math.sin(t * 7 + i * 2), wk = <g fill="none" stroke="#EAF5FF" strokeLinecap="round"><path d={`M${-34 * c},0 Q${-54 * c},${-7 - w} ${-78 * c},${-15 * c} M${-34 * c},0 Q${-54 * c},${7 - w} ${-78 * c},${15 * c}`} strokeWidth={3} strokeOpacity={0.6} /><path d={`M${40 * c},0 Q${22 * c},${-15 * c} ${-8 * c},${-19 * c} M${40 * c},0 Q${22 * c},${15 * c} ${-8 * c},${19 * c}`} strokeWidth={2.2} strokeOpacity={0.45} /></g>;
     if (kind === 'sub') return <g>{wk}<path d="M40,0 Q30,-9 4,-9 L-26,-7 L-38,0 L-26,7 L4,9 Q30,9 40,0 Z" fill="#23405E" stroke="#BFE0FF" strokeWidth={2.6} strokeDasharray="8 5" /><ellipse cx={4} rx={9} ry={5} fill="#BFE0FF" /></g>;
     if (kind === 'boat') return <g>{wk}<path d="M25,0 Q17,-9 2,-9 L-20,-8 L-20,8 L2,9 Q17,9 25,0 Z" fill={enemy ? '#5A6476' : '#C93A30'} stroke={enemy ? '#E9EEF5' : '#FFE9A8'} strokeWidth={2.6} />{[-12, -4, 4].map(x => <circle key={x} cx={x} r={2.8} fill={enemy ? '#E9EEF5' : '#FFE9A8'} />)}</g>;
@@ -150,7 +150,7 @@ const Rings: React.FC<{t: number; s: number}> = ({t, s}) => (<g>{RINGS.map((r, i
   </g>);
 })}</g>);
 // ── городки и деревни: кварталы сереют, когда до них доходит фронт ──
-const inside = (P: [number, number][], x: number, y: number) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+export const inside = (P: [number, number][], x: number, y: number) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 const cellD = (c: (typeof CELLS)[number]) => `M${f2(c.x - c.w / 2)},${f2(c.y - c.h / 2)}h${f2(c.w)}v${f2(c.h)}h${f2(-c.w)}Z`;
 const Town: React.FC<{s: number; en: [number, number][]; bb: BB}> = ({s, en, bb}) => {
   const vis = CELLS.filter(c => c.S * s > 4 && c.x > bb[0] && c.x < bb[2] && c.y > bb[1] && c.y < bb[3]); if (!vis.length) return null;
@@ -170,7 +170,7 @@ const Bridge: React.FC<{t: number; s: number; z: number}> = ({t, s, z}) => {
     {fl > 0 && <circle r={(50 + 230 * (1 - fl)) / s} fill="#FFF4C2" fillOpacity={0.85 * fl} />}
   </g>); };
 // ── знаки на карте: батарея, шахта, «Дора», штольня, хлеб, уголь, нефть ──
-const SignG: React.FC<{k: string; t: number; a: number; i: number; ang: number; fire: boolean}> = ({k, t, a, i, ang, fire}) => {
+export const SignG: React.FC<{k: string; t: number; a: number; i: number; ang: number; fire: boolean}> = ({k, t, a, i, ang, fire}) => {
   const st = {stroke: EDGE, strokeWidth: 3.4, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
   if (k === 'turret') { const u = ((t + i * 0.31) * 1.25) % 1, r = fire && u < 0.24 ? 8 * (1 - u / 0.24) : 0; return <g><circle r={34} fill="#6B7180" {...st} /><circle r={26} fill="#8E95A5" stroke="#5B606E" strokeWidth={3} /><g transform={`rotate(${ang}) translate(${-r},0)`}><path d="M4,-9 L58,-9 M4,9 L58,9" stroke={EDGE} strokeWidth={12} strokeLinecap="butt" /><path d="M4,-9 L56,-9 M4,9 L56,9" stroke="#E9EEF5" strokeWidth={6.5} strokeLinecap="butt" /><rect x={-17} y={-18} width={32} height={36} rx={7} fill="#C93A30" {...st} />{r > 0 && [-9, 9].map(y => <g key={y}><path d={`M58,${y} L${74 + r * 3},${y - 10} L${70 + r * 2},${y - 2} L${94 + r * 5},${y} L${70 + r * 2},${y + 2} L${74 + r * 3},${y + 10} Z`} fill="#FFD36A" /><circle cx={60} cy={y} r={5 + r * 0.7} fill="#FFF4C2" /></g>)}</g></g>; }
   if (k === 'mine') { const sp = t * 90; return <g><path d="M-24,26 L-8,-24 L8,-24 L24,26 M-19,10 L19,10 M-14,-6 L14,-6" fill="none" stroke={EDGE} strokeWidth={11} strokeLinejoin="round" /><path d="M-24,26 L-8,-24 L8,-24 L24,26 M-19,10 L19,10 M-14,-6 L14,-6" fill="none" stroke="#E9EEF5" strokeWidth={5.5} strokeLinejoin="round" /><circle cy={-27} r={12} fill="#1A1E26" stroke="#FFC531" strokeWidth={4} /><path d="M-9,-27 L9,-27 M0,-36 L0,-18" stroke="#FFC531" strokeWidth={3} transform={`rotate(${sp} 0 -27)`} />{a > 1 && (() => { const f = Math.sin(t * 15 + i * 2) * 2; return <path d={`M-14,28 Q-16,8 -6,${2 - f} Q-3,10 2,${-6 - f} Q8,8 14,28 Z`} fill="#FF7A1A" />; })()}</g>; }
@@ -187,7 +187,7 @@ const Things: React.FC<{t: number; s: number; z: number}> = ({t, s, z}) => (<g>{
 const Lit: React.FC<{t: number; s: number}> = ({t, s}) => (<g>{LIT.map((g, i) => {
   if (t < g.from || t > g.to) return null; const [x, y] = project(g.at[0], g.at[1]), a = t - g.from, o = Math.min(1, (g.to - t) / 0.4), k = back(a / 0.4), pu = (a * 0.8) % 1, c = g.color ?? '#FFC531';
   return <g key={i} opacity={o} transform={`translate(${x},${y}) scale(${k / s})`}><circle r={120} fill={`url(#lit${c === '#FFC531' ? 'Y' : 'G'})`} /><circle r={22 + 70 * pu} fill="none" stroke={c} strokeWidth={5} strokeOpacity={0.8 * (1 - pu)} /><path d={star(20)} fill="#E2281E" stroke={c} strokeWidth={4.5} strokeLinejoin="round" /></g>; })}</g>);
-const star = (r: number) => Array.from({length: 10}, (_, j) => { const q = j % 2 ? r * 0.45 : r, a = -Math.PI / 2 + j * Math.PI / 5; return `${j ? 'L' : 'M'}${(Math.cos(a) * q).toFixed(2)},${(Math.sin(a) * q).toFixed(2)}`; }).join('') + 'Z';
+export const star = (r: number) => Array.from({length: 10}, (_, j) => { const q = j % 2 ? r * 0.45 : r, a = -Math.PI / 2 + j * Math.PI / 5; return `${j ? 'L' : 'M'}${(Math.cos(a) * q).toFixed(2)},${(Math.sin(a) * q).toFixed(2)}`; }).join('') + 'Z';
 // ── танковые колонны: головной может идти под красным флагом, подбитые горят, остальные отползают ──
 const TankG: React.FC<{hit: boolean; t: number; i: number; a: number; ang: number; k: number}> = ({hit, t, i, a, ang, k}) => { const fl = hit ? 0.75 + 0.25 * Math.sin(t * 17 + i * 2.1) : 0; return (<g transform={`scale(${k})`}><g transform={`rotate(${ang})`}><rect x={-18} y={-11} width={36} height={22} rx={4} fill={hit ? '#23262E' : '#8D98AB'} stroke="#10151F" strokeWidth={2.8} /><path d="M2,0 L30,0" stroke="#10151F" strokeWidth={7} strokeLinecap="round" /><path d="M2,0 L30,0" stroke={hit ? '#4A5261' : '#C9CED8'} strokeWidth={4} strokeLinecap="round" /><circle r={7} fill={hit ? '#3A3F4A' : '#E9EEF5'} stroke="#10151F" strokeWidth={2.2} /></g>
   {hit && <g><circle cx={-3} cy={-18 - 5 * fl} r={9 + 3 * fl} fill="#2A2A2E" fillOpacity={0.65} /><path d={`M-10,2 Q-12,-10 -4,${-14 * fl - 6} Q-1,-8 3,${-20 * fl - 4} Q7,-8 10,2 Z`} fill="#FF7A1A" /><path d={`M-5,2 Q-5,-5 0,${-9 * fl - 2} Q5,-4 5,2 Z`} fill="#FFE08A" />{a < 0.5 && <circle r={12 + 80 * a} fill="none" stroke="#FFE9A8" strokeWidth={6 * (1 - a / 0.5) + 1} strokeOpacity={1 - a / 0.5} />}</g>}</g>); };
