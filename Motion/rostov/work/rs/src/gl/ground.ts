@@ -25,7 +25,7 @@ export class Ground {
   line(pts: P2[], widths: [number, string][], min = 0, real = 0) {
     const {c} = this; c.lineJoin = 'round'; c.lineCap = 'round';
     const segs = this.clip(pts.map(p => toG(this.v, p[0], p[1]))).map(q => q.map(p => this.scr(p[0], p[1])));
-    for (const [w, col] of widths) { c.strokeStyle = col; for (const q of segs) { let i = 0; while (i < q.length - 1) { const lv = Math.round(Math.log(q[i][2]) * 9); c.beginPath(); c.moveTo(q[i][0], q[i][1]); let any = false; do { i++; c.lineTo(q[i][0], q[i][1]); any = any || (q[i][0] > -200 && q[i][0] < this.w + 200 && q[i][1] < this.h + 200); } while (i < q.length - 1 && Math.round(Math.log(q[i][2]) * 9) === lv); if (!any && i > 1) continue; c.lineWidth = Math.max(Math.max(w, real) * Math.exp(lv / 9), min) * this.kx; c.stroke(); } } }
+    for (const [w, col] of widths) { c.strokeStyle = col; for (const q of segs) { let i = 0; while (i < q.length - 1) { const lv = Math.round(Math.log(q[i][2]) * 26); c.beginPath(); c.moveTo(q[i][0], q[i][1]); let any = false; do { i++; c.lineTo(q[i][0], q[i][1]); any = any || (q[i][0] > -200 && q[i][0] < this.w + 200 && q[i][1] < this.h + 200); } while (i < q.length - 1 && Math.round(Math.log(q[i][2]) * 26) === lv); if (!any && i > 1) continue; c.lineWidth = Math.max(Math.max(w, real) * Math.exp(lv / 26), min) * this.kx; c.stroke(); } } }
   }
   // лента: лежит на земле в перспективе; a…b — участок по длине (px), dash — пунктир
   ribbon(pts: P2[], w: number, col: string, dash?: [number, number], a = 0, b = 1e9, w0 = w) {

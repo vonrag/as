@@ -1,7 +1,8 @@
 // Движок объёмной сцены: WebGL2, один кадр = функция времени
-import {LUT_FS, SKY_VS, SKY_FS, LAND_VS, GEO_FS, LAND_FS, BOX_VS, BOX_FS, SNOW_VS, SNOW_FS, FIRE_VS, FIRE_FS} from './shaders';
+import {LUT_FS, SKY_VS, SKY_FS, LAND_VS, GEO_FS, LAND_FS, BOX_VS, BOX_FS, SNOW_VS, SNOW_FS, FIRE_VS, FIRE_FS, RLAND_VS, RLAND_FS, RBOX_FS} from './shaders';
 import {GB, HGT, LAYERS, View} from './view';
-import {CX, CY} from '../theme';
+import {CX, CY, LOOK} from '../theme';
+const REL = LOOK === 'relief';
 import type {Sky} from './sky';
 
 export type Boxes = {n: number; d: Float32Array};   // по 15 чисел: место+вид, размер+зерно, цвет+окна, курс, тангаж, свечение
@@ -13,7 +14,7 @@ export class Engine {
   gl: WebGL2RenderingContext; pr: Record<string, {p: WebGLProgram; u: Record<string, WebGLUniformLocation | null>}> = {}; tx: Record<string, WebGLTexture> = {}; vGrid!: WebGLVertexArrayObject; nGrid = 0; vBox!: WebGLVertexArrayObject; bInst!: WebGLBuffer; vTree!: WebGLVertexArrayObject; nTree = 0; vFire!: WebGLVertexArrayObject; bFire!: WebGLBuffer; vNone!: WebGLVertexArrayObject; fbLut!: WebGLFramebuffer; fbG!: WebGLFramebuffer; ready = false; prof?: (k: string) => void;
   constructor(public cv: HTMLCanvasElement) {
     const gl = cv.getContext('webgl2', {antialias: true, alpha: false, preserveDrawingBuffer: true, premultipliedAlpha: true, powerPreference: 'high-performance'}); if (!gl) throw new Error('нет WebGL2'); this.gl = gl; if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('нет плавающих буферов');
-    const P: [string, string, string][] = [['lut', SKY_VS, LUT_FS], ['sky', SKY_VS, SKY_FS], ['geo', LAND_VS, GEO_FS], ['land', SKY_VS, LAND_FS], ['box', BOX_VS, BOX_FS], ['snow', SNOW_VS, SNOW_FS], ['fire', FIRE_VS, FIRE_FS]];
+    const P: [string, string, string][] = REL ? [['geo', RLAND_VS, GEO_FS], ['land', SKY_VS, RLAND_FS], ['box', BOX_VS, RBOX_FS]] : [['lut', SKY_VS, LUT_FS], ['sky', SKY_VS, SKY_FS], ['geo', LAND_VS, GEO_FS], ['land', SKY_VS, LAND_FS], ['box', BOX_VS, BOX_FS], ['snow', SNOW_VS, SNOW_FS], ['fire', FIRE_VS, FIRE_FS]];
     P.forEach(([k, v, f]) => this.pr[k] = this.prog(k, v, f)); this.geom();
   }
   prog(k: string, v: string, f: string) {
@@ -39,7 +40,7 @@ export class Engine {
     const T = (k: string, i: TexImageSource, rep: boolean, srgb = false, near = false) => { const x = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, near ? gl.LINEAR_MIPMAP_NEAREST : gl.LINEAR_MIPMAP_LINEAR); const m = rep ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, m); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, m); this.tx[k] = x; };
     await Promise.all([
       ...LAYERS.map(async k => { const [h, w] = await Promise.all([img(url(`gl/h_${k}.png`)), img(url(`gl/w_${k}.png`))]); T('w_' + k, w, false, false, true); this.height(k, h); }),
-      ...['m_steppe', 'm_rock', 'm_snow'].map(async k => T(k, await img(url(`gl/${k}.png`)), true, true)), ...['m_ice', 'noise'].map(async k => T(k, await img(url(`gl/${k}.png`)), true, false, k === 'noise')),
+      ...(REL ? [] : ['m_steppe', 'm_rock', 'm_snow']).map(async k => T(k, await img(url(`gl/${k}.png`)), true, true)), ...(REL ? ['noise'] : ['m_ice', 'noise']).map(async k => T(k, await img(url(`gl/${k}.png`)), true, false, k === 'noise')),
     ]);
     const lut = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, lut); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 96, 40, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); this.par(gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); this.tx.lut = lut; gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbLut); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, lut, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     // буфер геометрии: координаты точки и наклон
@@ -68,12 +69,13 @@ export class Engine {
   up(k: string, c: HTMLCanvasElement | null, pre: boolean) { const {gl} = this; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tx[k]); if (!c) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return; } gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, pre); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
   draw(S: Scene) {
     const {gl, cv} = this; this.up('mask', S.mask, false); this.up('decal', S.decal, true); this.prof?.('upload');
-    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(this.vNone); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbLut); gl.viewport(0, 0, 96, 40); this.use('lut', S); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); if (!REL) { gl.bindVertexArray(this.vNone); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbLut); gl.viewport(0, 0, 96, 40); this.use('lut', S); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearDepth(1); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbG); gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]); gl.clearBufferfv(gl.COLOR, 1, [0, 0, 0, 0]); gl.clear(gl.DEPTH_BUFFER_BIT); this.use('geo', S); gl.bindVertexArray(this.vGrid); gl.drawElements(gl.TRIANGLES, this.nGrid, gl.UNSIGNED_INT, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.prof?.('geo');
-    gl.clearColor(0.04, 0.07, 0.13, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.clearColor(0.043, 0.071, 0.125, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     this.use('land', S); gl.bindVertexArray(this.vNone); gl.drawArrays(gl.TRIANGLES, 0, 3); this.prof?.('land');
     if (S.boxes.n) { this.use('box', S); gl.bindVertexArray(this.vBox); gl.bindBuffer(gl.ARRAY_BUFFER, this.bInst); gl.bufferData(gl.ARRAY_BUFFER, S.boxes.d.subarray(0, S.boxes.n * BOXF), gl.DYNAMIC_DRAW); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, S.boxes.n); }
+    if (REL) { gl.bindVertexArray(null); gl.finish(); return; }
     this.prof?.('gboxes'); if (S.trees.n) { this.use('box', S); gl.bindVertexArray(this.vTree); gl.bindBuffer(gl.ARRAY_BUFFER, this.bInst); gl.bufferData(gl.ARRAY_BUFFER, S.trees.d.subarray(0, S.trees.n * BOXF), gl.DYNAMIC_DRAW); gl.drawArraysInstanced(gl.TRIANGLES, 0, this.nTree, S.trees.n); }
     this.prof?.('gtrees');
     if (S.view.hz > -60) { this.use('sky', S); gl.bindVertexArray(this.vNone); gl.drawArrays(gl.TRIANGLES, 0, 3); }

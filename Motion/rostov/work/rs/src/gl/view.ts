@@ -1,13 +1,13 @@
 // Камера объёмной сцены: точка на карте та же, что и у плоской, добавлены наклон, поворот и высоты.
 import {camAt, tlAt} from '../MapLayer';
-import {CX, CY, W} from '../theme';
+import {CX, CY, W, LOOK} from '../theme';
 import {BOX} from '../geo';
 import gb from './boxes.json';
 
 export const P0 = 1200;
 const st = (z: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (z - a) / (b - a))); return u * u * (3 - 2 * u); };
 const lerpZ = (z: number, K: [number, number][]) => { const l = Math.log(z); let i = 0; while (i < K.length - 2 && Math.log(K[i + 1][0]) < l) i++; const a = K[i], b = K[i + 1], u = Math.min(1, Math.max(0, (l - Math.log(a[0])) / (Math.log(b[0]) - Math.log(a[0])))), v = u * u * (3 - 2 * u); return a[1] + (b[1] - a[1]) * v; };
-const TILT: [number, number][] = [[2.2, 35], [3.4, 36], [6, 46], [14, 52.5], [40, 57], [100, 60], [180, 61.5]];
+const TILT: [number, number][] = LOOK === 'relief' ? [[2.2, 30], [3.4, 32], [6, 38], [14, 42], [40, 44], [180, 46]] : [[2.2, 35], [3.4, 36], [6, 46], [14, 52.5], [40, 57], [100, 60], [180, 61.5]];
 const EXAG: [number, number][] = [[2.2, 24], [6, 20], [14, 15], [40, 9.5], [100, 7], [200, 5.5]];
 const ZOOM: [number, number][] = [[2.2, 1.04], [8, 1.12], [20, 1.2], [80, 1.24], [200, 1.2]];
 export type LK = 'ov' | 'ue' | 'rb' | 'rc';

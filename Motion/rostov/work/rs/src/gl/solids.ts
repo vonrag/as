@@ -5,12 +5,13 @@ import {pointAt, sstep, hash, win, EVS, inside} from '../MapLayer';
 import {View, wpos, toG, heightPx} from './view';
 import {BOXF, Boxes} from './engine';
 import type {P2} from './ground';
+import {LOOK} from '../theme';
 
 type RGB = [number, number, number];
 const hx = (h: string): RGB => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 const mul = (c: RGB, k: number): RGB => [c[0] * k, c[1] * k, c[2] * k];
 const mixc = (a: RGB, b: RGB, u: number): RGB => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
-const SOVH = [hx('#D8503F'), hx('#C4402F'), hx('#E2705A'), hx('#B8463A')], GERH = [hx('#8C96A8'), hx('#727C8E'), hx('#A3ACBC'), hx('#5F6979')], STEEL = hx('#AEB8C8'), DARK = hx('#2A303C'), COAT = hx('#E0392B'), COATG = hx('#9AA5B8'), SKIN = hx('#F2D2B6'), GREY = hx('#8E99AC'), GREYL = hx('#C9D1DE');
+const SOVH = [hx('#D8503F'), hx('#C4402F'), hx('#E2705A'), hx('#B8463A')], GERH = [hx('#8C96A8'), hx('#727C8E'), hx('#A3ACBC'), hx('#5F6979')], STEEL = hx('#AEB8C8'), DARK = hx('#2A303C'), COAT = hx('#E0392B'), COATG = hx('#9AA5B8'), SKIN = hx('#F2D2B6'), LK = LOOK === 'relief', GREY = hx('#8E99AC'), GREYL = hx('#C9D1DE');
 class Bag { n = 0; d = new Float32Array(BOXF * 12000); add(p: number[], kind: number, s: number[], g: number, c: RGB, win_: number, yaw: number, pitch = 0, k = 0) { if (this.n >= 12000) return; this.d.set([p[0], p[1], p[2], kind, s[0], s[1], s[2], g, c[0], c[1], c[2], win_, yaw, pitch, k], this.n++ * BOXF); } }
 const inFrame = (v: View, x: number, y: number, m = 120) => { const g = toG(v, x, y), dep = g[1] * v.st + v.P; return dep > v.P * 0.25 && Math.abs(g[0]) / dep * v.P < 600 + m && dep < v.P * 14; };
 // когда квартал перешёл из рук в руки: цвет меняется плавно вместе с фронтом
@@ -53,7 +54,7 @@ const squad = (B: Bag, p: number[], y: number, k: number, enemy: boolean, i: num
   B.add(q, 0, [4.2 * k, 5.4 * k, 6.5 * k], 0, mul(DARK, 0.9), 0, y); B.add([q[0], q[1], z + 5.8 * k], 0, [5.4 * k, 7.4 * k, 8.6 * k], 0, mul(col, 0.9 + 0.2 * hash(j, i)), 0, y, 0, 0.42); B.add([q[0], q[1], z + 14.2 * k], 0, [4.6 * k, 4.6 * k, 4.6 * k], 0, SKIN, 0, y, 0, 0.2); B.add([q[0], q[1], z + 17.4 * k], 0, [5.8 * k, 5.8 * k, 3 * k], 0, enemy ? hx('#4A5364') : hx('#55643A'), 0, y, 0, 0.25); if (!enemy) B.add([q[0] - 3.8 * k * c, q[1] - 3.8 * k * s, z + 7.5 * k], 0, [2.8 * k, 5 * k, 5.6 * k], 0, hx('#7A4A2E'), 0, y, 0, 0.2); B.add([q[0] + 4 * k * c, q[1] + 4 * k * s, z + 10.5 * k], 1, [11 * k, 1.3 * k, 1.3 * k], 0, hx('#3A2A1C'), 0, y, 0.22, 0.1); }); };
 export function buildBoxes(v: View, en: P2[], night: number): Boxes {
   const B = new Bag(), t = v.t; town(B, v, en, night); bridge(B, v);
-  MOVERS.forEach(m => { if (t < m.from || t > m.to || m.kind === 'plane') return; const o = Math.min(1, (t - m.from) / 0.35, (m.to - t) / 0.35); for (let i = 0; i < m.n; i++) { const raw = (t - m.from) * m.v - (m.once ? i * (m.gap ?? 0.07) : 0) + (m.once ? 0 : i / m.n), u = m.f ? m.f(t) - 0.02 - (i + 0.6) * (m.gap ?? 0.07) : m.once ? raw : raw % 1; if (u <= 0 || u >= 1) continue; const q = pointAt(m.pts, u), fd = Math.min(1, u / 0.04, (1 - u) / 0.04) * o, k = (m.k ?? 1) * 1.34 * (0.25 + 0.75 * fd); if (!inFrame(v, q.x, q.y, 60) || fd < 0.05) continue; const p = wpos(v, q.x, q.y), y = -q.ang;
+  MOVERS.forEach(m => { if (t < m.from || t > m.to || m.kind === 'plane' || (LK && m.kind === 'foot')) return; const o = Math.min(1, (t - m.from) / 0.35, (m.to - t) / 0.35); for (let i = 0; i < m.n; i++) { const raw = (t - m.from) * m.v - (m.once ? i * (m.gap ?? 0.07) : 0) + (m.once ? 0 : i / m.n), u = m.f ? m.f(t) - 0.02 - (i + 0.6) * (m.gap ?? 0.07) : m.once ? raw : raw % 1; if (u <= 0 || u >= 1) continue; const q = pointAt(m.pts, u), fd = Math.min(1, u / 0.04, (1 - u) / 0.04) * o, k = (m.k ?? 1) * 1.34 * (0.25 + 0.75 * fd); if (!inFrame(v, q.x, q.y, 60) || fd < 0.05) continue; const p = wpos(v, q.x, q.y), y = -q.ang;
     if (m.kind === 'foot') squad(B, p, y, k * 1.02, !!m.enemy, i, t, v, q.x, q.y); else if (m.kind === 'tank') tank(B, p, y, k, !!m.enemy, false); else truck(B, p, y, k, !!m.enemy, i); } });
   WRECKS.forEach((w, i) => { if (t < w.t || t > w.to) return; const [x, y] = project(w.at[0], w.at[1]); if (inFrame(v, x, y, 60)) tank(B, wpos(v, x, y), ((i * 53) % 90 - 45) * Math.PI / 180, 1.4 * win(t, w.t, w.to, 0.1, 0.5), true, true); });
   return B;

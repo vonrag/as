@@ -163,3 +163,34 @@ void main(){ int id=gl_VertexID; float n=float(id)+iA.z*517.3,a=iA.x,R=iP.w,kind
   float d; gl_Position=toClip(p,d); float k=uP/max(d,uP*.1); gl_PointSize=min(sz*2.*k*uPx,900.); c.a*=iA.w; vC=vec4(c.rgb*c.a,c.a*(1.-add)); if(c.a<.004||sz<=0.) gl_Position=vec4(2.,2.,2.,1.); }`;
 export const FIRE_FS = HEAD + `uniform sampler2D uNoise; in vec4 vC; flat in float vR; flat in float vK; out vec4 o;
 void main(){ vec2 q=gl_PointCoord-.5; float r=length(q)*2.; if(r>1.) discard; float a=smoothstep(1.,.15,r); vec3 sh=vec3(1.); if(vK>.5){ float an=vR*6.28; vec2 u=mat2(cos(an),-sin(an),sin(an),cos(an))*q; vec3 n=texture(uNoise,u*.30+vR*7.+vec2(0.,uT*.03)).rgb,m=texture(uNoise,u*.85+vR*3.-vec2(uT*.02,0.)).rgb; float f=n.r*.62+m.r*.38; a=smoothstep(.40,.62,f*.75+.62*(1.-r)-.08); vec2 g=(n.gb-.5)*.9+(m.gb-.5)*.7; g=vec2(cos(an)*g.x+sin(an)*g.y,-sin(an)*g.x+cos(an)*g.y); float li=-q.y*1.1-q.x*.45-g.y*.55-g.x*.25; sh=vec3(clamp(.80+li*1.15,.34,1.75)); } vec3 c=vC.rgb*sh*uExpo*.85; c=c/(1.+c*.55); o=vec4(pow(max(c,0.),vec3(1./1.6)),vC.a)*a; }`;
+
+// ── вид «только рельеф»: чистые цвета сторон, форма видна по свету и теням; вода плоская, неба и дымки нет ──
+export const RLAND_VS = LAND_VS.replace('if(wat>.02&&dep<uP*5.)', 'if(false)');
+const RCOM = `
+const vec3 BG=vec3(.043,.071,.125),LD=vec3(-.6292,.5074,.5886);
+vec3 dark(vec3 c){ return mix(c,vec3(.020,.040,.110),.54*uNight); }
+float farK(float dep){ return smoothstep(2.3,5.4,dep/uP); }
+`;
+export const RLAND_FS = HEAD + HGT + WTR + OCT + RCOM + `
+uniform sampler2D uMask,uDecal; uniform float uIce,uFrontK; in vec2 vU; out vec4 o; uniform vec4 uEx; uniform highp sampler2D uG0,uG1;
+void main(){ ivec2 ip=ivec2(gl_FragCoord.xy); vec4 g0=texelFetch(uG0,ip,0); if(g0.a<.5) discard; vec3 vG=g0.xyz; vec2 vGr=texelFetch(uG1,ip,0).xy,vRel=vec2(vG.x,-vG.y)/uS;
+  vec2 gq=vec2(vG.x*uYaw.x-vG.y*uYaw.y,vG.x*uYaw.y+vG.y*uYaw.x); float vDep=max(gq.y*uTilt.y+uP,uP*.05); vec2 vM=(vec2(uC.x+uP*gq.x/vDep,uC.y-uP*gq.y*uTilt.x/vDep)-uEx.xy)/(uEx.zw-uEx.xy);
+  { float dz=gq.y*uTilt.y-vG.z*uTilt.x+uP,n=uP*.05,f=uP*60.; gl_FragDepth=clamp(((f+n)/(f-n)-2.*f*n/((f-n)*dz))*.5+.5,0.,1.); }
+  float se=uS*uP/vDep,foot=1.3/se; vec3 ms=texture(uMask,vM).rgb; vec4 dc=texture(uDecal,vM); vec2 ub=vRel*uB0.zw+uB0.xy,eb=max(-ub,ub-1.); float inn=1.-smoothstep(-.02,-.002,max(eb.x,eb.y)); vGr*=inn; vec3 w=wmap(vRel,foot); w.b=mix(.86,w.b,inn); float fw=max(fwidth(w.r),.015),sea=smoothstep(.5-fw,.5+fw,w.r),rw=clamp(fwidth(ms.b)*.75,.12,.45),riv=smoothstep(.5-rw,.5+rw,ms.b),enemy=smoothstep(.3,.7,ms.r);
+  // процедурный рельеф: октавы шума добавляют складки и овраги поверх настоящих высот
+  int i0; float r,f0; lev(se,i0,r,f0); vec2 gn=vec2(0.); float rough=.52+1.7*min(length(vGr),1.);
+  for(int j=0;j<4;j++){ float fr=f0*exp2(float(j)); vec3 n=textureLod(uNoise,vRel*fr+uNo[i0+j],float(j)*.7+.5+.3*(vDep/uP-1.)).rgb*2.-1.; gn+=vec2(n.y,-n.z)*oW(j,r)*(j==0?1.:(j==1?.9:(j==2?.42:.14))); }
+  vec2 gr=vGr*1.35+gn*.46*rough*(1.-riv); vec3 N=normalize(vec3(-gr,1.)); float li=max(dot(N,LD),0.)/LD.z*mix(1.,min(w.b*1.16,1.08),.9);
+  vec3 base=mix(vec3(.665,.208,.180),vec3(.325,.372,.442),enemy); base=mix(base,vec3(.228,.263,.345),smoothstep(.4,.6,w.g));
+  vec3 c=base*(.25+.75*min(li,1.)); c+=(base*.75+.10)*clamp(li-1.,0.,1.1)*.62;
+  // вода и лёд — ровная заливка с тёмной кромкой берега
+  vec3 sc=mix(vec3(.118,.322,.585),vec3(.092,.262,.500),smoothstep(.5,.95,w.r)),rc=mix(vec3(.172,.408,.722),vec3(.294,.561,.902),smoothstep(3.,14.,uS)); rc=mix(rc,vec3(.845,.905,.955),uIce);
+  float sv=sea*step(ms.b,.5); c*=1.-.42*smoothstep(.05,.35,ms.b)*(1.-riv); c=mix(c,sc,sv); c=mix(c,rc,riv); c*=1.-.38*exp(-pow((w.r-.5)/(fw*1.6),2.))*(1.-riv);
+  c=dark(c); float gl=ms.g*uFrontK*(1.-sea); c=mix(c,vec3(1.,.42,.16),gl*.42*(1.-dc.a)); c=mix(c,mix(vec3(1.,.44,.12),vec3(1.,.80,.50),smoothstep(.80,1.,ms.g)),smoothstep(.42,.86,ms.g)*uFrontK*(1.-sea));
+  vec3 dl=dc.rgb/max(dc.a,.001); c=mix(c,dl*(.86+.18*min(li,1.))*mix(1.,.90,uNight),dc.a*.97);
+  float fd=max(farK(vDep),smoothstep(-.01,.24,max(eb.x,eb.y))); o=vec4(mix(c,BG,fd),1.); }`;
+export const RBOX_FS = HEAD + RCOM + `
+in vec3 vN,vG,vL; in vec4 vC; flat in vec4 vS; flat in float vK; out vec4 o;
+void main(){ vec3 N=normalize(vN),c=vC.rgb; float em=0.; c*=.50+.62*max(dot(N,LD),0.)+.10*max(N.z,0.);
+  if(vC.a>.5&&1.-abs(N.z)>.6){ float u=(abs(vN.x)>abs(vN.y)?vL.y*vS.y:vL.x*vS.x),z=(vL.z+.5)*vS.z; vec2 q=vec2(u/5.2,z/6.4),f=fract(q),id=floor(q)+vS.w*97.; float h=fract(sin(dot(id,vec2(12.9,78.2)))*43758.5),win=step(.24,f.x)*step(f.x,.74)*step(.28,f.y)*step(f.y,.78); c*=mix(1.,.62,win); em=win*step(1.-vK,h)*uNight; c*=.78+.22*smoothstep(0.,.5,vL.z+.5); }
+  if(abs(vC.a)<.5) c+=vC.rgb*vK*.75; c=mix(mix(dark(c),c,min(1.,vK*1.7)),vec3(1.,.78,.42),em*.9); vec2 g=vec2(vG.x*uYaw.x-vG.y*uYaw.y,vG.x*uYaw.y+vG.y*uYaw.x); o=vec4(mix(c,BG,farK(g.y*uTilt.y-vG.z*uTilt.x+uP)),1.); }`;

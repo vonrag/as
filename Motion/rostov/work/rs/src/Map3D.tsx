@@ -2,13 +2,15 @@ import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {useCurrentFrame, useVideoConfig, staticFile, delayRender, continueRender, Easing} from 'remotion';
 import {project, LL} from './geo';
 import {ARCS, MOVERS, SIGNS, LIT, MARKERS, CHIPS, LABELS, RULERS, FIN_T} from './data';
-import {C, W, H, FONT} from './theme';
+import {C, W, H, FONT, LOOK} from './theme';
+import {Blasts, Squads} from './Blasts';
 import {pointAt, hash, sstep, win, back, star, SignG, Icon} from './MapLayer';
 import {viewAt, View, pt, gScr, toG, heightPx} from './gl/view';
 import {skyAt} from './gl/sky';
 import {Engine} from './gl/engine';
 import {paintMask, paintDecal, enemyPoly} from './gl/paint';
 import {buildBoxes, buildFires, buildTrees} from './gl/solids';
+const REL = LOOK === 'relief', NONE = {n: 0, d: new Float32Array(0)};
 
 type Over = {cx: number; cy: number; z: number; tilt?: number; yaw?: number};
 const mkCanvas = () => document.createElement('canvas');
@@ -22,8 +24,8 @@ export const Map3D: React.FC<{cover?: boolean; at?: number; view?: {c: LL; z: nu
   useLayoutEffect(() => {
     if (!ready) return; const e = eng.current!, q = Math.min(1, dpr) * 0.8, mw = Math.round((v.x1 - v.x0) * q), mh = Math.round((v.y1 - v.y0) * q);
     for (const c of [mk.current!, dk.current!]) if (c.width !== mw || c.height !== mh) { c.width = mw; c.height = mh; }
-    const en = enemyPoly(t), sky = skyAt(t); paintMask(mk.current!, v, en); const dec = !bare && paintDecal(dk.current!, v), B = buildBoxes(v, en, sky.night), F = buildFires(v);
-    e.draw({view: v, sky, mask: mk.current!, decal: dec ? dk.current! : null, boxes: B, trees: buildTrees(v, en), fires: F.f, lights: F.lights, tint: 0.80, front: 1, maskOn: true}); continueRender(h);
+    const en = enemyPoly(t), sky = skyAt(t); paintMask(mk.current!, v, en); const dec = !bare && paintDecal(dk.current!, v), B = buildBoxes(v, en, sky.night), F = REL ? {f: new Float32Array(0), lights: []} : buildFires(v);
+    e.draw({view: v, sky, mask: mk.current!, decal: dec ? dk.current! : null, boxes: B, trees: REL ? NONE : buildTrees(v, en), fires: F.f, lights: F.lights, tint: 0.80, front: 1, maskOn: true}); continueRender(h);
   });
   return (
     <div style={{position: 'absolute', inset: 0}}>
@@ -47,6 +49,7 @@ const Over3D: React.FC<{v: View; t: number; cover: boolean}> = ({v, t, cover}) =
   return (<>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>{[['litY', '#FFC531'], ['litG', '#B8BFCC']].map(([id, c]) => <radialGradient key={id} id={id}><stop offset="0" stopColor={c} stopOpacity={0.75} /><stop offset="0.35" stopColor={c} stopOpacity={0.3} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient>)}</defs>
+      {REL && <Squads v={v} t={t} />}{REL && <Blasts v={v} t={t} />}
       {/* снаряды: настоящие дуги над землёй */}
       {ARCS.map((A, ai) => { if (t < A.from || t > A.to + 1.2) return null; return <g key={ai} strokeLinecap="round" fill="none">{Array.from({length: A.n}, (_, i) => {
         const Pd = 1.1 + hash(i, ai) * 0.5, q = (t - A.from) / Pd + hash(i, ai + 9), cyc = Math.floor(q), u = q % 1; if (t - u * Pd > A.to || t - u * Pd < A.from) return null;
