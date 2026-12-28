@@ -210,7 +210,8 @@ const RELIEF = (Object.keys(BOX) as (keyof typeof BOX)[]);
 const KIDS: Partial<Record<keyof typeof BOX, (keyof typeof BOX)[]>> = {ov: ['uw', 'ue', 'od'], uw: ['db', 'ki', 'um'], ue: ['cr', 'kh', 'zp', 'ro'], cr: ['pk', 'sv', 'ke']};
 const DET: Record<keyof typeof BOX, [number, number]> = {ov: [0, 0], uw: [1.3, 2.4], ue: [1.3, 2.3], cr: [2.7, 4.4], kh: [4.6, 7.5], db: [7, 11.5], ki: [7, 12], um: [9, 16], od: [7, 12], zp: [20, 38], pk: [9, 16], sv: [18, 32], ke: [7, 11.5], ro: [7, 12]};
 const Yl = (la: number) => project(30, la)[1], Xl = (lo: number) => project(lo, 50)[0], SEA_Y = Yl(47.55), BAL_Y = Yl(54.15), NEU_X = Xl(29.95), TUR_Y = Yl(43.0);
-export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) => {
+// view и bare — только для обложек: своё место на карте и карта без стрелок и подписей
+export const MapLayer: React.FC<{cover?: boolean; at?: number; view?: {c: LL; z: number}; bare?: boolean}> = ({cover, at, view, bare}) => {
   const [hRelief] = useState(() => delayRender('relief'));
   useEffect(() => {
     let n = RELIEF.length;
@@ -219,7 +220,7 @@ export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) 
   }, [hRelief]);
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = at ?? frame / fps, cam = camAt(t), z = cam.z, s = BASE * z;
+  const t = at ?? frame / fps, vc = view ? project(view.c[0], view.c[1]) : null, cam = vc ? {cx: vc[0], cy: vc[1], z: view!.z} : camAt(t), z = cam.z, s = BASE * z;
   const vx0 = cam.cx - (CX + 60) / s, vx1 = cam.cx + (W - CX + 60) / s, vy0 = cam.cy - (CY + 60) / s, vy1 = cam.cy + (H - CY + 60) / s;
   const inView = (b: BB) => b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1;
   // какую долю кадра закрывает подробный растр: дальний под ним слабеет, только если тот его и вправду закрыл
@@ -273,7 +274,7 @@ export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) 
             <Town s={s} en={enP} bb={[vx0, vy0, vx1, vy1]} />
             <Dam t={t} s={s} z={z} />
             {night > 0.01 && <rect x={vx0} y={vy0} width={vx1 - vx0} height={vy1 - vy0} fill="#050A1C" fillOpacity={0.56 * night} />}
-            <Rings t={t} s={s} /><Lines t={t} s={s} z={z} hK={hK} />
+            {!bare && <><Rings t={t} s={s} /><Lines t={t} s={s} z={z} hK={hK} />
             {/* стрелки */}
             {PATHS.map((p, i) => {
               if (t < p.from || t > p.to + 0.6) return null;
@@ -296,9 +297,11 @@ export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) 
               return (<g key={i} opacity={a * mkO(m)} transform={`translate(${x},${y})`}>{ringA > 0 && <circle r={(10 + p1 * 44) / s} fill="none" stroke={col} strokeWidth={3 / s} opacity={ringA} />}<circle r={(m.big ? 11 : 9) / s} fill={col} stroke={C.bg} strokeWidth={2.6 / s} /></g>);
             })}
             {FIN_PTS.map((m, i) => { if (t < m.t) return null; const [x, y] = project(m.at[0], m.at[1]), k = back((t - m.t) / 0.45), pu = (t * 0.7 + i * 0.2) % 1; return <g key={'fp' + i} transform={`translate(${x},${y}) scale(${k / s})`}><circle r={16 + 34 * pu} fill="none" stroke="#FFC531" strokeWidth={4} strokeOpacity={0.7 * (1 - pu)} /><circle r={17} fill="#0B1220" stroke="#FFC531" strokeWidth={6} /><circle r={7} fill="#FF6A5A" /></g>; })}
+            </>}
           </g>
         </svg>
         {/* подписи постоянного размера */}
+        {!bare && <>
         {LABELS.map((l, i) => {
           const za = sstep(z, l.z[0] * 0.94, l.z[0]) * (1 - sstep(z, l.z[1], l.z[1] * 1.1)); if (za < 0.02) return null;
           const [X, Y] = XY(l.at), sz = l.sz || 24, hw = l.t.length * (sz * 0.74 + 4) / 2, eo = edgeO(X - hw, X + hw, Y - 16, Y + 16) * (l.hide ? l.hide.reduce((a, h) => a * (1 - win(t, h[0], h[1], 0.3, 0.3)), 1) : 1); if (eo < (cover ? 0.95 : 0.02)) return null;
@@ -326,6 +329,7 @@ export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) 
           return <div key={'m' + i} style={{position: 'absolute', left: X + (m.below ? 0 : right ? 14 : -14), top: y0, transform: m.below ? 'translateX(-50%)' : right ? 'none' : 'translateX(-100%)', height: h, lineHeight: h + 'px', padding: '0 13px', borderRadius: 8, background: 'rgba(5,8,15,.92)', fontFamily: FONT, fontWeight: 800, fontSize: sz, color: m.color || '#fff', whiteSpace: 'nowrap', opacity: a * eo, pointerEvents: 'none'}}>{m.label}</div>;
         })}
         {FIN_PTS.map((m, i) => { if (t < m.t) return null; const [X, Y] = XY(m.at), a = Math.min(1, (t - m.t) / 0.4), r = m.side === 'left'; return <div key={'fl' + i} style={{position: 'absolute', left: X + (m.side === 'below' ? 0 : r ? -34 : 34), top: Y + (m.dy ?? 0), transform: `translate(${m.side === 'below' ? '-50%' : r ? '-100%' : '0'},-50%) scale(${0.85 + 0.15 * a})`, transformOrigin: r ? '100% 50%' : '0 50%', opacity: a, background: 'rgba(5,8,15,.92)', border: '3px solid #FFC531', borderRadius: 14, padding: '8px 20px', fontFamily: FONT, whiteSpace: 'nowrap', textAlign: m.side === 'below' ? 'center' : 'left'}}><div style={{fontWeight: 900, fontSize: 27, color: '#fff', lineHeight: 1.1}}>{m.a}</div><div style={{fontWeight: 800, fontSize: 20, color: C.accent, marginTop: 3}}>{m.b}</div></div>; })}
+        </>}
       </div>
     </Cam.Provider>
   );
