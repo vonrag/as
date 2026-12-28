@@ -92,7 +92,7 @@ export const CoverAlt: React.FC<{v: number}> = ({v}) => {
         <Txt s={{left: 64, top: 62}}><T sz={138} c={C.accent}>ЦЕНА ЮГА</T><T sz={148} lh={1.1}>1941–1942</T></Txt>
       </>}
       {v === 13 && <>
-        <div style={{position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 960px 0, 800px 1080px, 0 1080px)'}}><AbsoluteFill style={{background: '#0A0F1B'}} /><Img src={staticFile('covers/march.jpg')} style={{position: 'absolute', left: 0, bottom: -10, width: 1262, height: 827, objectFit: 'cover', filter: 'contrast(1.08)'}} /><div style={{position: 'absolute', left: 0, top: 292, width: 1000, height: 460, background: 'linear-gradient(180deg, #0A0F1B 0%, rgba(10,15,27,.97) 12%, rgba(10,15,27,.8) 34%, rgba(10,15,27,.42) 62%, rgba(10,15,27,.12) 84%, rgba(10,15,27,0) 100%)'}} /></div>
+        <div style={{position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 960px 0, 800px 1080px, 0 1080px)'}}><AbsoluteFill style={{background: '#0A0F1B'}} /><Img src={staticFile('covers/march.jpg')} style={{position: 'absolute', left: 0, bottom: -10, width: 1262, height: 827, objectFit: 'cover', filter: 'contrast(1.08)'}} /><div style={{position: 'absolute', left: 0, top: 255, width: 1000, height: 500, background: 'linear-gradient(180deg, #0A0F1B 0%, rgba(10,15,27,.97) 12%, rgba(10,15,27,.8) 34%, rgba(10,15,27,.42) 62%, rgba(10,15,27,.12) 84%, rgba(10,15,27,0) 100%)'}} /></div>
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d="M960,0 L800,1080" stroke={C.accent} strokeWidth={12} /></svg>
         <Txt s={{left: 64, top: 62}}><T sz={138} c={C.accent}>ЦЕНА ЮГА</T><T sz={148} lh={1.1}>1941–1942</T></Txt>
       </>}
