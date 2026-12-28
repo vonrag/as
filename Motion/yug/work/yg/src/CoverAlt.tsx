@@ -69,7 +69,7 @@ export const CoverAlt: React.FC<{v: number}> = ({v}) => {
         <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(150,24,14,.45) 0%, rgba(150,24,14,0) 30%)'}} />
         <Txt s={{left: 80, bottom: 60}}><T sz={224} c={C.accent} lh={0.98}>250 ДНЕЙ</T><T sz={150}>ПОД ОГНЁМ</T></Txt>
       </>}
-      {v >= 8 && <South view={{c: [v === 9 ? 33.35 : 33.7, 48.0], z: 0.98}} at={253} labs={[{n: 'КИЕВ', at: CITY.kiev}, {n: 'ОДЕССА', at: CITY.odessa}, {n: 'СЕВАСТОПОЛЬ', at: CITY.sevast}, {n: 'РОСТОВ', at: CITY.rostov, s: 'b'}]}
+      {v >= 8 && <South view={{c: [v === 9 || v === 12 ? 33.35 : 33.7, 48.0], z: 0.98}} at={253} labs={[{n: 'КИЕВ', at: CITY.kiev}, {n: 'ОДЕССА', at: CITY.odessa}, {n: 'СЕВАСТОПОЛЬ', at: CITY.sevast}, {n: 'РОСТОВ', at: CITY.rostov, s: 'b'}]}
         arr={[[[32.9, 53.6], [34.9, 52.2], [34.0, 50.6]], [[33.4, 48.35], [35.8, 48.2], [38.7, 47.6]], [[33.5, 47.75], [35.3, 46.9], [34.35, 45.4]]]} />}
       {(v === 8 || v === 10) && <>
         <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,12,22,.95) 0%, rgba(8,12,22,.84) 36%, rgba(8,12,22,0) 49%)'}} />
@@ -80,6 +80,16 @@ export const CoverAlt: React.FC<{v: number}> = ({v}) => {
         <div style={{position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 920px 0, 780px 1080px, 0 1080px)'}}><div style={{position: 'absolute', left: 0, top: 0, width: 960, height: 1080, overflow: 'hidden'}}><Full src="photos/rostov.jpg" pos="6% 50%" f="grayscale(1) contrast(1.1)" /></div><AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,8,15,.94) 0%, rgba(5,8,15,.82) 26%, rgba(5,8,15,0) 48%)'}} /></div>
         <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d="M920,0 L780,1080" stroke={C.accent} strokeWidth={12} /></svg>
         <Txt s={{left: 64, top: 62}}><T sz={138} c={C.accent}>378 ДНЕЙ</T><T sz={104} lh={1.18}>БИТВА ЗА ЮГ</T></Txt>
+      </>}
+      {v === 11 && <>
+        <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(8,12,22,.95) 0%, rgba(8,12,22,.84) 36%, rgba(8,12,22,0) 49%)'}} />
+        <Txt s={{left: 78, top: 62}}><T sz={136} c={C.accent}>ЦЕНА ЮГА</T><T sz={146} lh={1.1}>1941–1942</T></Txt>
+        <div style={{position: 'absolute', left: 70, bottom: 62, width: 800, height: 576, background: '#EDEBE4', padding: 13, boxSizing: 'border-box', borderRadius: 8, transform: 'rotate(-2deg)', boxShadow: '0 26px 80px rgba(0,0,0,.85)'}}><Img src={staticFile('covers/column.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '8% 50%', filter: 'contrast(1.08)'}} /></div>
+      </>}
+      {v === 12 && <>
+        <div style={{position: 'absolute', inset: 0, clipPath: 'polygon(0 0, 960px 0, 800px 1080px, 0 1080px)'}}><AbsoluteFill style={{background: '#0A0F1B'}} /><div style={{position: 'absolute', left: 0, bottom: 0, width: 1260, height: 760, overflow: 'hidden'}}><Img src={staticFile('covers/column.jpg')} style={{width: 1402, height: 760, objectFit: 'cover', filter: 'contrast(1.08)'}} /></div><div style={{position: 'absolute', left: 0, top: 312, width: 1000, height: 460, background: 'linear-gradient(180deg, #0A0F1B 0%, rgba(10,15,27,.97) 12%, rgba(10,15,27,.8) 34%, rgba(10,15,27,.42) 62%, rgba(10,15,27,.12) 84%, rgba(10,15,27,0) 100%)'}} /></div>
+        <svg width={W} height={H} style={{position: 'absolute', inset: 0}}><path d="M960,0 L800,1080" stroke={C.accent} strokeWidth={12} /></svg>
+        <Txt s={{left: 64, top: 62}}><T sz={138} c={C.accent}>ЦЕНА ЮГА</T><T sz={148} lh={1.1}>1941–1942</T></Txt>
       </>}
     </AbsoluteFill>
   );
