@@ -1,9 +1,8 @@
 import React from 'react';
 import {spring, staticFile, Img} from 'remotion';
 import {C, FONT, PHOTOS, W, H, COL} from './theme';
-import {dateAt, PLATES, FIN_T, SNOW_TL, RAIN_TL, CH, CHD, T1, HUD_ON, sevDay, LAST_E} from './data';
+import {dateAt, PLATES, FIN_T, SNOW_TL, RAIN_TL, CH, CHD, HUD_ON, sevDay, LAST_E} from './data';
 import {useT, pop, rnd, cl, SH} from './Widgets';
-import words from './audio-words.json';
 
 // ── шапка: дата, день войны, глава ──
 export const Pill: React.FC = () => {
@@ -33,40 +32,9 @@ export const Chapters: React.FC = () => {
 export const Hud: React.FC = () => {
   const {t} = useT(); if (t < HUD_ON[0] || t > HUD_ON[1]) return null;
   const o = Math.min(cl((t - HUD_ON[0]) / 0.5), cl((HUD_ON[1] - t) / 0.5)), n = sevDay(t);
-  return (<div style={{position: 'absolute', top: 46, right: 80, width: 520, opacity: o, background: 'rgba(8,12,22,.88)', borderRadius: 22, padding: '10px 22px 14px', boxSizing: 'border-box', boxShadow: '0 10px 40px rgba(0,0,0,.5)', fontFamily: FONT}}>
-    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}><span style={{fontWeight: 800, fontSize: 23, color: 'rgba(255,255,255,.85)', letterSpacing: 0.5, lineHeight: 1.15}}>СЕВАСТОПОЛЬ<br />ДЕРЖИТСЯ</span><span style={{fontWeight: 900, fontSize: 54, lineHeight: 1.05, color: C.accent, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}><span style={{fontSize: 24, color: '#fff'}}>ДЕНЬ </span>{n}<span style={{fontSize: 24, color: 'rgba(255,255,255,.6)'}}> ИЗ 250</span></span></div>
+  return (<div style={{position: 'absolute', top: 46, right: 80, width: 580, opacity: o, background: 'rgba(8,12,22,.88)', borderRadius: 22, padding: '10px 22px 14px', boxSizing: 'border-box', boxShadow: '0 10px 40px rgba(0,0,0,.5)', fontFamily: FONT}}>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20}}><span style={{fontWeight: 800, fontSize: 23, color: 'rgba(255,255,255,.85)', letterSpacing: 0.5, lineHeight: 1.15}}>СЕВАСТОПОЛЬ<br />ДЕРЖИТСЯ</span><span style={{fontWeight: 900, fontSize: 54, lineHeight: 1.05, color: C.accent, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}><span style={{fontSize: 24, color: '#fff'}}>ДЕНЬ </span>{n}<span style={{fontSize: 24, color: 'rgba(255,255,255,.6)'}}> ИЗ 250</span></span></div>
     <div style={{height: 10, borderRadius: 5, background: 'rgba(255,255,255,.16)', marginTop: 8}}><div style={{width: `${n / 250 * 100}%`, height: '100%', borderRadius: 5, background: n > 245 ? '#FF5A4D' : C.accent}} /></div>
-  </div>);
-};
-
-// ── субтитры: одна строка, активное слово жёлтое с подчёркиванием ──
-type Wd = {w: string; s: number; e: number};
-const WORDS = words as Wd[];
-const bare = (w: string) => w.replace(/[.,:?!»"]+$/, m => (m.includes('»') ? '»' : '')).replace(/^["]+/, '');
-const CHUNKS: Wd[][] = (() => {
-  const out: Wd[][] = []; let cur: Wd[] = [];
-  WORDS.forEach((w, i) => {
-    cur.push(w);
-    const len = cur.reduce((a, c) => a + bare(c.w).length + 1, 0), stop = /[.?!:]»?$/.test(w.w), comma = /,»?$/.test(w.w), nx = WORDS[i + 1];
-    const short = bare(w.w).replace(/[«»]/g, '').length <= 3 && !stop && !comma, nl = nx ? bare(nx.w).length + 1 : 99;
-    if (stop || (comma && len >= 9) || (!short && (len >= 24 || len + nl > 30)) || len + nl > 36) { out.push(cur); cur = []; }
-  });
-  if (cur.length) out.push(cur);
-  return out;
-})();
-const CHUNK_OF = CHUNKS.flatMap((c, ci) => c.map((_, wi) => [ci, wi]));
-export const Subtitles: React.FC = () => {
-  const {t} = useT();
-  let gi = -1;
-  for (let i = WORDS.length - 1; i >= 0; i--) { if (t >= WORDS[i].s) { gi = i; break; } }
-  const nx = WORDS[gi + 1], hold = gi >= 0 && nx && nx.s - WORDS[gi].e < 0.5 ? nx.s : gi >= 0 ? WORDS[gi].e + 0.25 : 0;
-  if (gi < 0 || t >= hold) return null;
-  const [ci, wi] = CHUNK_OF[gi], ch = CHUNKS[ci];
-  return (<div style={{position: 'absolute', top: 898, left: 40, right: 40, display: 'flex', justifyContent: 'center', gap: 18}}>
-    {ch.map((w, i) => {
-      const active = i === wi || (bare(w.w).length <= 3 && i + 1 === wi);
-      return <span key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: 58, textTransform: 'uppercase', whiteSpace: 'nowrap', color: active ? C.accent : '#fff', textShadow: '0 4px 18px rgba(0,0,0,.95), 0 0 4px #000, 0 0 2px #000', borderBottom: `6px solid ${active ? C.accent : 'transparent'}`, lineHeight: 1.12}}>{bare(w.w)}</span>;
-    })}
   </div>);
 };
 
@@ -117,4 +85,4 @@ export const Plates: React.FC = () => {
     </div></>);
 };
 // левая сторона чуть темнее — чтобы виджеты читались на любой карте; в финале карта открыта целиком
-export const Shade: React.FC = () => { const {t} = useT(), k = 1 - 0.75 * cl((t - FIN_T + 0.4) / 0.8); return <><div style={{position: 'absolute', inset: 0, pointerEvents: 'none', opacity: k, background: 'linear-gradient(90deg, rgba(5,8,15,.62) 0%, rgba(5,8,15,.5) 30%, rgba(5,8,15,0) 50%)'}} /><div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(5,8,15,.72) 0%, rgba(5,8,15,.45) 14%, rgba(5,8,15,0) 27%)'}} /></>; };
+export const Shade: React.FC = () => { const {t} = useT(), k = 1 - 0.75 * cl((t - FIN_T + 0.4) / 0.8); return <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', opacity: k, background: 'linear-gradient(90deg, rgba(5,8,15,.62) 0%, rgba(5,8,15,.5) 30%, rgba(5,8,15,0) 50%)'}} />; };

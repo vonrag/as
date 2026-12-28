@@ -406,7 +406,7 @@ export const stampFit = (c: Call) => {
 // габариты виджетов (px) — для проверки наложений
 export const WH: Record<string, number> = {counter: 185, stamp: 105, title: 200, hook: 520, msk: 372, vs: 420, water: 352, days: 420, under: 500, dora: 440, few: 500, tash: 400, dn: 340, decoy: 340, candle: 390, duo: 400, pincer: 480, grid: 440, ring: 330, loss: 450, gen: 390, diary: 400, doc: 330, bars: 320, fork: 400, duel: 430, late: 330, cal: 500, metro: 400, rumor: 330};
 // высота по содержимому: фигурок и строк бывает по-разному
-export const whOf = (c: Call) => c.k === 'loss' ? 232 + Math.ceil(c.n / 26) * 46 + (c.foot ? 60 : 0) : c.k === 'days' && c.foot ? 446 : c.k === 'days' && !c.foot && c.n <= 12 ? 330 : c.k === 'days' && c.n > 100 && !c.foot ? 430 : WH[c.k] ?? 300;
+export const whOf = (c: Call) => c.k === 'loss' ? 232 + Math.ceil(c.n / 26) * 46 + (c.foot ? 60 : 0) : c.k === 'grid' && c.n <= c.cols ? 312 : c.k === 'days' && c.foot ? 446 : c.k === 'days' && !c.foot && c.n <= 12 ? 330 : c.k === 'days' && c.n > 100 && !c.foot ? 474 : WH[c.k] ?? 300;
 export const boxOf = (c: Call): [number, number, number, number] => {
   const y = c.y ?? (c.k === 'stamp' ? 380 : 270), x = 80, w = 720;
   if (c.k === 'stamp') { const q = stampFit(c); return [x, y, w, q.lines.length * q.fs * 1.12 + 38]; }

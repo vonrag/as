@@ -229,8 +229,8 @@ export const MapLayer: React.FC<{cover?: boolean; at?: number}> = ({cover, at}) 
   const T = `translate(${CX},${CY}) scale(${s}) translate(${-cam.cx},${-cam.cy})`;
   const XY = (ll: LL): [number, number] => { const [x, y] = project(ll[0], ll[1]); return [CX + (x - cam.cx) * s, CY + (y - cam.cy) * s]; };
   const fin = sstep(t, FIN_T - 0.6, FIN_T + 0.4), hud = t > HUD_ON[0] && t < HUD_ON[1];
-  // прозрачность подписи по её рамке: левая колонка, верхние плашки, субтитры, края
-  const edgeO = (x0: number, x1: number, y0: number, y1: number) => (sstep(x0, 772, 836) * (1 - fin) + sstep(x0, -30, 12) * fin) * (1 - sstep(x1, W - 12, W + 30)) * sstep(y0, 6, 30) * (1 - sstep(y1, 868, 896)) * (hud ? 1 - sstep(x1, 1380, 1440) * (1 - sstep(y0, 168, 196)) : 1);
+  // прозрачность подписи по её рамке: левая колонка, верхние плашки, края
+  const edgeO = (x0: number, x1: number, y0: number, y1: number) => (sstep(x0, 772, 836) * (1 - fin) + sstep(x0, -30, 12) * fin) * (1 - sstep(x1, W - 12, W + 30)) * sstep(y0, 6, 30) * (1 - sstep(y1, 1006, 1040)) * (hud ? 1 - sstep(x1, 1320, 1380) * (1 - sstep(y0, 168, 196)) : 1);
 
   // значок города гаснет вместе со своей подписью
   const mkO = (m: (typeof MARKERS)[number]) => { const sz = m.big ? 32 : 26, h = m.big ? 48 : 40, [X, Y] = XY(m.at), right = m.side !== 'left', w = m.label.length * sz * 0.76 + 26, x0 = m.below ? X - w / 2 : right ? X + 14 : X - 14 - w, y0 = m.below ? Y + 16 : Y - h - 12; return edgeO(x0, x0 + w, y0, y0 + h); };

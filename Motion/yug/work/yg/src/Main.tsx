@@ -1,10 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {Audio, AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, interpolate} from 'remotion';
-import {C} from './theme';
+import {C, DY} from './theme';
 import {MapLayer} from './MapLayer';
 import {CALLS} from './data';
 import {Callouts} from './Widgets';
-import {Pill, Subtitles, Hud, Finale, Plates, Weather, Chapters, Shade} from './Overlays';
+import {Pill, Hud, Finale, Plates, Weather, Chapters, Shade} from './Overlays';
 
 export const Main: React.FC = () => {
   const [h] = useState(() => delayRender('font'));
@@ -21,13 +21,14 @@ export const Main: React.FC = () => {
       <Shade />
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,${vig}) 100%)`, pointerEvents: 'none'}} />
       <Weather />
-      <Plates />
-      <Chapters />
-      <Callouts list={CALLS} />
-      <Finale />
+      <AbsoluteFill style={{top: DY}}>
+        <Plates />
+        <Chapters />
+        <Callouts list={CALLS} />
+        <Finale />
+      </AbsoluteFill>
       <Hud />
       <Pill />
-      <Subtitles />
     </AbsoluteFill>
   );
 };
