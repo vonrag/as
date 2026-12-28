@@ -9,8 +9,8 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // true — после загрузки файла в public/portraits и public/photos
-export const PORTRAITS: Record<string, boolean> = {guderian: true, halder: true, zhukov: true, stalin: true, kirponos: true, kleist: true, budyonny: true, rundstedt: false, manstein: false, petrov: false, pavlichenko: false, timoshenko: false, smirnov: false};
+export const PORTRAITS: Record<string, boolean> = {guderian: true, halder: true, zhukov: true, stalin: true, kirponos: true, kleist: true, budyonny: true, rundstedt: true, manstein: false, petrov: false, pavlichenko: false, timoshenko: false, smirnov: false};
 export const PHOTOS: Record<string, boolean> = {
   border: true, ditch: true, loading: true, train: true, barricade: true, ni1: true, wreck: true, sailors: true, stairs: true, t34: true, assembly: true, parade: true, ruins: true,
-  dubno: false, uman: false, dam: false, odport: false, armenia: false, rostov: false, landing: false, galleries: false, adzh: false, dora: false, b30: false, tashkent: false, sev42: false,
+  dubno: true, uman: false, dam: false, odport: false, armenia: false, rostov: false, landing: false, galleries: false, adzh: false, dora: false, b30: false, tashkent: false, sev42: false,
 };
