@@ -200,7 +200,7 @@ export const MARKERS: Marker[] = [
 // ── фото-плашки ──
 export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_AGE - 0.05, to: T_ZAD - 0.12, img: 'cadets', cap: 'БОЙЦЫ В СТРОЮ', rot: -1.2}, {from: T_RUB - 0.05, to: T_DV - 0.12, img: 'pillbox', cap: 'ДОТ С ОРУДИЕМ · НАШИ ДНИ', rot: 1.2}, {from: T_ZP - 0.05, to: T_BORT + 1.4, img: 'tanks', cap: 'ПОДБИТЫЕ ТАНКИ · ИЛЬИНСКИЙ РУБЕЖ', rot: -1.2}, {from: T_RYA - 0.05, to: T_312 - 0.12, img: 'flak', cap: 'ЗЕНИТНОЕ ОРУДИЕ', rot: 1.2}, {from: T_CH - 0.05, to: T_25 - 0.12, img: 'memorial', cap: 'ПАМЯТНИК КУРСАНТАМ', rot: -1.2},
+  {from: T_AGE - 0.05, to: T_ZAD - 0.12, img: 'cadets', cap: 'БОЙЦЫ В СТРОЮ', rot: -1.2}, {from: T_RUB - 0.05, to: T_DV - 0.12, img: 'pillbox', cap: 'ДОТ С ОРУДИЕМ · НАШИ ДНИ', rot: 1.2}, {from: T_ZP - 0.05, to: T_BORT + 1.4, img: 'tanks', cap: 'ПОДБИТЫЕ ТАНКИ · ИЛЬИНСКИЙ РУБЕЖ', rot: -1.2}, {from: T_RYA - 0.05, to: T_312 - 0.12, img: 'flak', cap: 'ЗЕНИТНОЕ ОРУДИЕ', rot: 1.2}, {from: T_CH - 0.05, to: T_25 - 0.12, img: 'memorial', cap: 'ПАМЯТНИК КУРСАНТАМ · ПОДОЛЬСК', rot: -1.2},
 ];
 export const PLATES: Plate[] = PLATES_RAW.filter(p => PHOTOS[p.img]);
 const HGT: Record<string, number> = {counter: 260, stamp: 130, title: 190, gen: 372, hook: 330, corps: 390, schools: 360, age: 350, task: 372, forward: 350, bridges: 300, twenty: 360, pillbox: 400, allies: 350, assault: 350, flank: 350, flag: 370, ambush: 380, guns5: 330, report: 390, barn: 400, loss: 390, compare: 370};
