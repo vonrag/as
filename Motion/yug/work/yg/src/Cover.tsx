@@ -19,7 +19,7 @@ export const Cover: React.FC = () => {
       </div>
       <div style={{position: 'absolute', top: 78, left: 84, fontFamily: FONT, fontWeight: 900, textShadow: shadow, whiteSpace: 'nowrap'}}>
         <div style={{fontSize: 172, color: C.accent, lineHeight: 1.0}}>378 ДНЕЙ</div>
-        <div style={{fontSize: 118, color: '#fff', lineHeight: 1.16}}>ЮГ ДЕРЖИТСЯ</div>
+        <div style={{fontSize: 108, color: '#fff', lineHeight: 1.2}}>ЮГ ДЕРЖИТСЯ</div>
       </div>
     </AbsoluteFill>
   );
