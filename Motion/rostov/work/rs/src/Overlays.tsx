@@ -127,8 +127,9 @@ const Face: React.FC<{k: string; col: string; z: number; w?: number; h?: number}
 // портрет + строки вслед за голосом
 const Gen: React.FC<{c: Extract<Call, {k: 'gen'}>}> = ({c}) => {
   const {f, fps, t, s, o} = useW(c), z = 1.02 + 0.05 * cl((t - c.from) / (c.to - c.from));
-  return (<Frame y={c.y} s={s} o={o} h={372}><Face k={c.p} col={C.accent} z={z} w={300} h={316} /><div style={{flex: 1}}><div style={big(32, 'rgba(255,255,255,.75)')}>{c.rank}</div><div style={big(Math.min(76, 490 / (0.8 * c.name.length)), '#fff')}>{c.name}</div>
-    <div style={{height: 5, width: 180 * cl((t - c.from) / 0.8), background: C.accent, borderRadius: 3, margin: '16px 0 14px'}} />
+  const fc = PORTRAITS[c.p]; // нет портрета — карточка только с текстом, по центру
+  return (<Frame y={c.y} s={s} o={o} h={372}>{fc && <Face k={c.p} col={C.accent} z={z} w={300} h={316} />}<div style={{flex: 1, textAlign: fc ? 'left' : 'center'}}><div style={big(32, 'rgba(255,255,255,.75)')}>{c.rank}</div><div style={big(fc ? Math.min(76, 490 / (0.8 * c.name.length)) : Math.min(104, 800 / (0.8 * c.name.length)), '#fff')}>{c.name}</div>
+    <div style={{height: 5, width: 180 * cl((t - c.from) / 0.8), background: C.accent, borderRadius: 3, margin: fc ? '16px 0 14px' : '16px auto 14px'}} />
     {c.lines.map((l, i) => { const k = pop(f, fps, l.at - 0.05); return <div key={i} style={{...big(Math.min(44, 500 / (0.79 * l.t.length)), l.col ?? '#fff'), marginTop: i ? 10 : 0, opacity: cl(k), transform: `translateX(${(1 - cl(k)) * 34}px)`}}>{l.t}</div>; })}</div></Frame>);
 };
 const CAD = '#C93A30';

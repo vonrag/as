@@ -10,8 +10,9 @@ export const C = {
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // субтитры: false — убрать одной правкой
 export const SUBS = true;
-// 'relief' — карта с объёмным рельефом и чистыми цветами; 'full' — со всеми эффектами (текстуры, волны, отражения, частицы, небо)
-export const LOOK: 'relief' | 'full' = 'relief';
+// 'flat' — плоская карта, основной вариант; 'relief' — объёмный рельеф и чистые цвета; 'full' — со всеми эффектами (текстуры, волны, отражения, частицы, небо)
+export type Look = 'flat' | 'relief' | 'full';
+export const LOOK = 'flat' as Look;
 // true — после загрузки файла в public/portraits и public/photos
 export const PORTRAITS: Record<string, boolean> = {kleist: true, rundstedt: true, reichenau: false};
 export const PHOTOS: Record<string, boolean> = {tanks: false, blood: false, icemen: false, militia: false, street: false, free: false};
