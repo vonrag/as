@@ -4,7 +4,7 @@ import os, sys
 from PIL import Image, ImageFilter, ImageOps
 # прямоугольник обрезки (left, top, right, bottom) в пикселях исходника
 CROP = {'tanks': (4, 262, 1118, 955)}
-FACE = {'starchak': (60, 16, 920, 922)}
+FACE = {'starchak': (60, 16, 920, 922), 'smirnov': (108, 2, 712, 740)}
 src, out, keys = sys.argv[1], sys.argv[2], sys.argv[3:]
 for d, box, W in (('photos', CROP, 1500), ('portraits', FACE, 640)):
     for k, b in box.items():
