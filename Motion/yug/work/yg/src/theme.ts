@@ -12,5 +12,5 @@ export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 export const PORTRAITS: Record<string, boolean> = {guderian: true, halder: true, zhukov: true, stalin: true, kirponos: true, kleist: true, budyonny: true, rundstedt: true, manstein: true, petrov: false, pavlichenko: false, timoshenko: false, smirnov: false};
 export const PHOTOS: Record<string, boolean> = {
   border: true, ditch: true, loading: true, train: true, barricade: true, ni1: true, wreck: true, sailors: true, stairs: true, t34: true, assembly: true, parade: true, ruins: true,
-  dubno: true, uman: true, dam: true, odport: true, armenia: true, rostov: false, landing: false, galleries: false, adzh: false, dora: false, b30: false, tashkent: false, sev42: false,
+  dubno: true, uman: true, dam: true, odport: true, armenia: true, rostov: true, landing: true, galleries: false, adzh: false, dora: false, b30: false, tashkent: false, sev42: false,
 };
