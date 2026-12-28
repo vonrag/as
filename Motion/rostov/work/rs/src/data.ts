@@ -83,7 +83,7 @@ export function dateAt(t: number) { let v = PILL[0]; for (const p of PILL) if (t
 export const NIGHT_TL: TLs = [ph(0, 0), ph(T_RAS - 0.3, 0), ph(T_RAS + 1.2, 1.0), ph(T_56 - 0.5, 1.05), ph(T_56 + 0.8, 0), ph(T_28 - 0.3, 0), ph(T_28 + 1.0, 0.95), ph(T_VEN + 0.4, 0.95), ph(T_29 + 0.6, 0), ph(9999, 0)];
 export const SNOW_TL: TLs = [ph(0, 0.35), ph(T_NOV, 0.35), ph(T_NOV + 1, 0), ph(T_17, 0), ph(T_17 + 1.5, 0.4), ph(T_RAS, 0.4), ph(T_RAS + 1, 0.2), ph(T_56, 0.3), ph(T_ICE + 0.8, 0.95), ph(T_PEH, 0.7), ph(T_8, 0.5), ph(T_RUN, 0.4), ph(T_DEC, 0.5), ph(T_KA, 0.9), ph(T_LET, 0.8), ph(T_LET + 0.7, 0), ph(FIN_T, 0), ph(FIN_T + 1.4, 0.6), ph(9999, 0.6)];
 export const RAIN_TL: TLs = [ph(0, 0), ph(9999, 0)];
-export const ON = {ice: [T_ICE + 0.1, T_RUN + 0.5], blast: T_BOOM} as const;
+export const ON = {ice: [T_ICE + 0.1, T_RUN + 0.5], blast: T_BOOM, hook: T_NOV - 0.5} as const;
 export const CUT: {at: LL; from: number; to: number}[] = [];
 
 export type Ring = {from: number; to: number; pts: LL[]; dur: number; color: string; fill?: boolean; dash?: boolean};

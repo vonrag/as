@@ -175,7 +175,7 @@ const ArrowH: React.FC<{x0: number; x1: number; y: number; col: string; w?: numb
 
 // хук: дома один за другим становятся своими
 const Hook: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), u = EO((t - 0.55) / (T_VG + 0.2)), done = t >= T_VG - 0.03, k = done ? 1 + 0.12 * Math.max(0, 1 - (t - T_VG) / 0.3) : 1;
+  const {t, s, o} = useW(c), u = cl((t - 0.45) / (T_VG - 0.45)), done = t >= T_VG - 0.03, k = done ? 1 + 0.12 * Math.max(0, 1 - (t - T_VG) / 0.3) : 1;
   return (<Panel y={c.y} s={Math.max(0.95, s)} o={o} label="РОСТОВ-НА-ДОНУ"><div style={{...big(done ? 80 : 74, done ? C.accent : '#fff'), transform: `scale(${k})`}}>{done ? 'ВЕРНУЛИ ГОРОД' : 'ГОРОД ПОД НЕМЦАМИ'}</div>
     <Sv h={206}><City y={200} u={u} />{u > 0.02 && u < 0.9 && [0, 1, 2].map(i => <Burst key={i} x={860 * u + 14 + i * 24} y={160 - i * 34} u={(t * 2.2 + i * 0.33) % 1} r={34} />)}{done && <g transform={`translate(430,60) scale(${Easing2(cl((t - T_VG) / 0.35))})`}><circle r={58 + 40 * ((t * 0.9) % 1)} fill="none" stroke={C.accent} strokeWidth={5} strokeOpacity={1 - ((t * 0.9) % 1)} /><path d={star(56)} fill="#E2281E" stroke={C.accent} strokeWidth={7} strokeLinejoin="round" /></g>}</Sv></Panel>);
 };
