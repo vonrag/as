@@ -164,7 +164,7 @@ const SackW: Wg<WK> = ({c}) => {
 };
 const Force: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), a = EO((t - T_LUD + 0.35) / 1.1), b = EO((t - T_TNK + 0.1) / 0.8), N = 22;
-  return (<Panel y={c.y} s={s} o={o} label="У ТИМОШЕНКО"><div style={{...big(74), marginTop: 6}}>{'> '}{ru(Math.round(600 * a) * 1000)} <span style={{fontSize: 42, color: '#fff'}}>ЧЕЛОВЕК</span></div><Sv h={84} mt={8}>{Array.from({length: N}, (_, i) => <path key={i} d={MAN(0, 0)} transform={`translate(${8 + i * 38.6},${4 - 8 * Math.sin(cl(a * N - i) * Math.PI)}) scale(1.4,1.75)`} fill={i % 3 ? '#FF8A7A' : '#E9EEF5'} opacity={0.14 + 0.86 * cl(a * N - i)} />)}</Sv>
+  return (<Panel y={c.y} s={s} o={o} label="У ТИМОШЕНКО"><div style={{...big(74), marginTop: 6}}>{a > 0 ? `> ${ru(Math.round(600 * a) * 1000)}` : <span style={{color: 'rgba(255,255,255,.35)'}}>…</span>} <span style={{fontSize: 42, color: '#fff'}}>ЧЕЛОВЕК</span></div><Sv h={84} mt={8}>{Array.from({length: N}, (_, i) => <path key={i} d={MAN(0, 0)} transform={`translate(${8 + i * 38.6},${4 - 8 * Math.sin(cl(a * N - i) * Math.PI)}) scale(1.4,1.75)`} fill={i % 3 ? '#FF8A7A' : '#E9EEF5'} opacity={0.14 + 0.86 * cl(a * N - i)} />)}</Sv>
     <div style={{...big(74), marginTop: 12, opacity: 0.2 + 0.8 * cl(b * 3)}}>{ru(Math.round(1200 * b))} <span style={{fontSize: 42, color: '#fff'}}>ТАНКОВ</span></div><Sv h={62} mt={10}>{Array.from({length: 9}, (_, i) => <TankI key={i} x={42 + i * 96} y={32 + 1.3 * Math.sin(t * 18 + i)} k={1.42} red o={0.14 + 0.86 * cl(b * 9 - i)} />)}</Sv></Panel>);
 };
 // немецкий план: срезать выступ с двух сторон
@@ -227,13 +227,13 @@ const Order: Wg<WK> = ({c}) => {
 };
 // от горловины остаётся двадцать километров
 const Neck20: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), u = EO((t - c.from) / (T_OST + 0.2 - c.from)), n = t >= T_OST - 0.05, G = 118 - 74 * u;
+  const {t, s, o} = useW(c), u = EO((t - c.from) / (T_OST + 0.2 - c.from)), n = t >= T_OST - 0.05, G = 78 - 34 * u;
   return (<Panel y={c.y} s={s} o={o} label="ОТ ГОРЛОВИНЫ ОСТАЁТСЯ"><div style={big(100, n ? C.accent : 'rgba(255,255,255,.35)')}>{n ? '≈ 20 КМ' : '…'}</div><Sv h={222} mt={6}>{[-1, 1].map(q => <g key={q}>{[0, 1, 2, 3].map(i => <TankI key={i} x={250 + i * 120} y={111 + q * (G + 22) + 1.3 * Math.sin(t * 18 + i)} k={1.45} />)}</g>)}<rect x={0} y={111 - G + 8} width={860} height={2 * G - 16} fill="#A8342D" fillOpacity={0.55} /><path d="M0,111 L860,111" stroke="#F2DDA4" strokeWidth={5} strokeDasharray="26 18" strokeDashoffset={-t * 70} />{[0, 1, 2].map(i => <Cad key={i} x={70 + i * 46} y={107 - 3 * Math.abs(Math.sin(t * 9 + i))} k={0.95} />)}
     <g stroke={C.accent} strokeWidth={8} strokeLinecap="round"><path d={`M790,${111 - G + 10} L790,${111 + G - 10} M768,${111 - G + 10} L812,${111 - G + 10} M768,${111 + G - 10} L812,${111 + G - 10}`} /></g></Sv></Panel>);
 };
 // танки Клейста встречаются с танками Паулюса
 const Meet: Wg<WK> = ({c}) => {
-  const {t, s, o} = useW(c), u = IO((t - c.from - 0.2) / (T_RING - c.from - 0.2)), hit = t - T_RING, a = t >= tw('танки Клейста') - 0.05, b = t >= tw('Паулюса') - 0.05;
+  const {t, s, o} = useW(c), u = IO((t - c.from - 0.2) / (T_RING - c.from - 0.2)), hit = t - T_RING, a = t >= tw('танки Клейста') - 0.05, b = t >= T_RING - 0.05;
   const F = (p: string, x: number, n: string, on: boolean) => <div style={{position: 'absolute', left: x, top: 0, width: 190, textAlign: 'center', opacity: on ? 1 : 0.35}}><Face k={p} col={GREY} z={1.03} w={190} h={190} /><div style={{...big(34, on ? C.accent : '#fff'), marginTop: 8}}>{n}</div></div>;
   return (<Panel y={c.y} s={s} o={o} label="ТАНКИ КЛЕЙСТА И ТАНКИ ПАУЛЮСА"><div style={big(78, hit > -0.05 ? '#FF5A4D' : '#fff')}>{hit > -0.05 ? 'ВСТРЕТИЛИСЬ' : 'НАВСТРЕЧУ'}</div><div style={{position: 'relative', width: 860, height: 238, marginTop: 12}}>{F('kleist', 0, 'КЛЕЙСТ', a)}{F('paulus', 670, 'ПАУЛЮС', b)}<svg width={480} height={238} style={{position: 'absolute', left: 190, top: 0, overflow: 'visible'}}><Road y={142} w={480} h={60} />{[0, 1, 2].map(i => <TankI key={i} x={34 + 136 * u - i * 92} y={112 + 1.4 * Math.sin(t * 19 + i) * (hit > 0 ? 0 : 1)} k={1.45} o={34 + 136 * u - i * 92 < 20 ? 0 : 1} />)}{[0, 1, 2].map(i => <g key={'p' + i} transform={`translate(${446 - 136 * u + i * 92},112) scale(-1,1)`} opacity={446 - 136 * u + i * 92 > 460 ? 0 : 1}><TankI x={0} y={1.4 * Math.sin(t * 17 + i) * (hit > 0 ? 0 : 1)} k={1.45} /></g>)}
     {hit > 0 && hit < 1.2 && [0, 1, 2].map(i => { const v = cl(hit / 1.0 - i * 0.12); return v <= 0 ? null : <circle key={i} cx={240} cy={108} r={20 + 170 * v} fill="none" stroke={i === 1 ? C.accent : '#fff'} strokeWidth={12 * (1 - v) + 0.5} strokeOpacity={1 - v} />; })}{hit > 0 && <path d={star(30)} transform={`translate(240,52) scale(${Easing2(cl(hit / 0.35))})`} fill={C.accent} stroke="#0B0F17" strokeWidth={4} />}</svg></div></Panel>);
@@ -244,7 +244,7 @@ const Tied: Wg<WK> = ({c}) => {
 };
 const In200: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), u = EO((t - T_200 + 0.5) / 1.1), n = Math.round(200 * u), N = 39;
-  return (<Panel y={c.y} s={s} o={o} label="ВНУТРИ КОТЛА"><div style={big(94)}>{'> '}{n ? `${n} 000` : '0'} <span style={{fontSize: 46, color: '#fff'}}>ЧЕЛОВЕК</span></div><Sv h={238} mt={8}><SackG x={40} y={116} w={690} h={106} m={7} tie={1}>{Array.from({length: N}, (_, i) => { const q = i % 13, r = Math.floor(i / 13), k = cl(u * N - i); return <path key={i} d={MAN(0, 0)} transform={`translate(${56 + q * 38},${-84 + r * 56 - 6 * Math.sin(k * Math.PI)}) scale(1.2,1.15)`} fill={(q + r) % 3 ? '#FF8A7A' : '#E9EEF5'} opacity={0.12 + 0.88 * k} />; })}</SackG></Sv></Panel>);
+  return (<Panel y={c.y} s={s} o={o} label="ВНУТРИ КОТЛА"><div style={big(94)}>{n ? `> ${n} 000` : <span style={{color: 'rgba(255,255,255,.35)'}}>…</span>} <span style={{fontSize: 46, color: '#fff'}}>ЧЕЛОВЕК</span></div><Sv h={238} mt={8}><SackG x={40} y={116} w={690} h={106} m={7} tie={1}>{Array.from({length: N}, (_, i) => { const q = i % 13, r = Math.floor(i / 13), k = cl(u * N - i); return <path key={i} d={MAN(0, 0)} transform={`translate(${56 + q * 38},${-84 + r * 56 - 6 * Math.sin(k * Math.PI)}) scale(1.2,1.15)`} fill={(q + r) % 3 ? '#FF8A7A' : '#E9EEF5'} opacity={0.12 + 0.88 * k} />; })}</SackG></Sv></Panel>);
 };
 // прорыв к Донцу под пулемётами и танками
 const Rush: Wg<WK> = ({c}) => {
@@ -272,13 +272,13 @@ const Four: Wg<WK> = ({c}) => {
 // потери: 270 тысяч, из них 170 — безвозвратно
 const Loss: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), a = EO((t - T_270 + 0.7) / 1.4), h = t >= T_170 - 0.03, b = EO((t - T_170) / 1.1), n = Math.round(270 * a), N = 27;
-  return (<Panel y={c.y} s={s} o={o} label={h ? 'ИЗ НИХ ПОГИБЛИ, ПРОПАЛИ, В ПЛЕНУ' : 'ПОТЕРИ КРАСНОЙ АРМИИ'}><div style={big(100, h ? '#FF5A4D' : C.accent)}>{h ? `${Math.round(170 * Math.max(0.02, b))} 000` : <>{'> '}{n ? `${n} 000` : '0'}</>}</div><Sv h={210} mt={12}>{Array.from({length: N}, (_, i) => { const k = cl(a * N - i), r = i < 17 ? cl(b * 17 - i) : 0, x = 16 + (i % 14) * 60 + (i > 13 ? 30 : 0), y = i > 13 ? 108 : 4; return <path key={i} d={MAN(0, 0)} transform={`translate(${x},${y}) scale(1.8,2.05)`} fill={r > 0.5 ? '#FF5A4D' : '#E9EEF5'} opacity={h ? (i < 17 ? 1 : 0.28) : 0.12 + 0.88 * k} />; })}</Sv><div style={{...big(26, 'rgba(255,255,255,.7)'), marginTop: 4}}>ОДНА ФИГУРА = 10 000 ЧЕЛОВЕК</div></Panel>);
+  return (<Panel y={c.y} s={s} o={o} label={h ? 'ИЗ НИХ ПОГИБЛИ, ПРОПАЛИ, В ПЛЕНУ' : 'ПОТЕРИ КРАСНОЙ АРМИИ'}><div style={big(100, h ? '#FF5A4D' : C.accent)}>{h ? `${Math.round(170 * Math.max(0.02, b))} 000` : n ? `> ${n} 000` : <span style={{color: 'rgba(255,255,255,.35)'}}>…</span>}</div><Sv h={210} mt={12}>{Array.from({length: N}, (_, i) => { const k = cl(a * N - i), r = i < 17 ? cl(b * 17 - i) : 0, x = 16 + (i % 14) * 60 + (i > 13 ? 30 : 0), y = i > 13 ? 108 : 4; return <path key={i} d={MAN(0, 0)} transform={`translate(${x},${y}) scale(1.8,2.05)`} fill={r > 0.5 ? '#FF5A4D' : '#E9EEF5'} opacity={h ? (i < 17 ? 1 : 0.28) : 0.12 + 0.88 * k} />; })}</Sv><div style={{...big(26, 'rgba(255,255,255,.7)'), marginTop: 4}}>ОДНА ФИГУРА = 10 000 ЧЕЛОВЕК</div></Panel>);
 };
 // дыра в обороне: через месяц в неё ударят
 const Gap: Wg<WK> = ({c}) => {
   const {t, s, o} = useW(c), hole = t >= T_DY2 - 0.05, at = t >= T_CHM - 0.03, u = EO((t - T_DY2 + 0.35) / 0.7), m = Math.max(0, t - T_UDA + 0.7) * 330;
   return (<Panel y={c.y} s={s} o={o} label={at ? 'ЧЕРЕЗ МЕСЯЦ НЕМЦЫ УДАРЯТ' : 'НА ЮГЕ, В ОБОРОНЕ'}><div style={big(at ? 82 : 104, at ? '#fff' : hole ? '#FF5A4D' : 'rgba(255,255,255,.35)')}>{at ? 'ВСЕЙ СИЛОЙ' : hole ? 'ДЫРА' : '…'}</div><Sv h={214} mt={8}>{Array.from({length: 48}, (_, i) => { const r = Math.floor(i / 12), q = i % 12, x = q * 74 - (r % 2 ? 37 : 0), y = r * 50, d = Math.abs(x + 35 - 430) / 200 + Math.abs(y - 100) / 260, out = d < 0.98 ? u : 0, w = x < 0 ? 33 : Math.min(70, 860 - x); return w < 8 ? null : <rect key={i} x={Math.max(0, x) + (x < 430 ? -1 : 1) * out * 40 * rnd(i, 3)} y={y + 190 * out * out} width={w} height={46} rx={5} fill="#A8342D" stroke="#0B0F17" strokeWidth={3} opacity={1 - out} />; })}<path d="M0,206 L860,206" stroke="rgba(255,255,255,.3)" strokeWidth={5} />
-    {t > T_UDA - 0.7 && [0, 1, 2, 3, 4, 5].map(i => { const x = -40 + m - i * 116; return x < -40 || x > 900 ? null : <TankI key={i} x={x} y={174 + 1.4 * Math.sin(t * 19 + i)} k={1.6} />; })}</Sv></Panel>);
+    {t > T_UDA - 0.7 && [0, 1, 2, 3, 4, 5].map(i => { const x = -40 + m - i * 116; return x < 6 || x > 860 ? null : <TankI key={i} x={x} y={174 + 1.4 * Math.sin(t * 19 + i)} k={1.6} o={Math.min(cl((x - 6) / 40), cl((860 - x) / 40))} />; })}</Sv></Panel>);
 };
 const Steps: Wg<WK> = ({c}) => {
   const {f, fps, t, s, o} = useW(c), a = pop(f, fps, T_ROS - 0.1), b = pop(f, fps, tw('августе') - 0.05);
