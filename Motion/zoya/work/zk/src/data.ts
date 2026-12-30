@@ -46,7 +46,7 @@ const CAM_RAW: Cam[] = [
   c_(T_HOZ, [36.295, 55.5003], 316), c_(T_HV2 + 0.6, [36.298, 55.499], 262), c_(T_DOP + 1.0, PT, 215), c_(T_NEN + 0.4, PT, 185), c_(T_KAZ, PT, 135), c_(T_Q1, PT, 74), c_(T_Q3 + 1.0, PT, 52),
   c_(T_6D + 1.6, [36.75, 55.72], 5.6), c_(T_KON + 1.4, [36.6, 55.72], 5.3), c_(T_SYD + 0.7, [36.35, 55.47], 13.5), c_(T_19 + 0.8, [36.36, 55.4], 16.5), c_(T_OSV + 1.4, [36.27, 55.37], 21), c_(T_PUS + 1.2, CITY.push, 54), c_(T_OLD, CITY.push, 60), c_(T_REC + 0.8, CITY.push, 70), c_(T_PES + 0.2, [36.2, 55.488], 62), c_(T_DOR, [36.222, 55.489], 64),
   c_(T_LS2 + 0.8, [36.243, 55.4915], 92), c_(T_TAN, [36.246, 55.492], 112), c_(T_ETO + 0.4, [36.262, 55.493], 96), c_(T_27 - 0.2, [36.28, 55.494], 78), c_(T_OCH + 0.35, [37.45, 55.72], 12), c_(T_RAD + 1.5, WIDE, 1.75, 230), c_(T_STR + 0.8, WIDE, 1.5, 230), c_(T_NIK + 0.8, WIDE, 1.42, 230),
-  c_(T_3W + 1.4, [36.9, 55.62], 9), c_(T_16 - 0.1, [36.7, 55.6], 10), c_(T_GER - 0.6, PT, 58), c_(T_PER + 0.6, PT, 66), c_(T_18F - 0.2, PT, 60), c_(T_IM2 + 0.8, [37.3, 55.7], 12), c_(FIN_T - 0.2, [37.45, 55.72], 13), c_(T_VER, [37.3, 55.68], 9.5, 260), c_(FIN2_T - 0.3, [37.2, 55.66], 8.8, 260), c_(T_NES, [36.9, 55.6], 9.6, 260), c_(FIN3_T + 0.6, WIDE, 1.7, 300), c_(LAST_E + 1.2, WIDE, 1.62, 300), c_(END, WIDE, 1.56, 300),
+  c_(T_3W + 1.4, [36.9, 55.62], 9), c_(T_16 - 0.1, [36.7, 55.6], 10), c_(T_GER - 0.6, PT, 58), c_(T_PER + 0.6, PT, 66), c_(T_18F - 0.2, PT, 60), c_(T_IM2 + 0.8, [37.3, 55.7], 12), c_(FIN_T - 0.2, [37.45, 55.72], 13), c_(T_VER, [37.3, 55.68], 9.5, 260), c_(FIN2_T - 0.3, [37.2, 55.66], 8.8, 260), c_(T_NES, [36.9, 55.6], 9.6, 260), c_(FIN3_T + 0.6, [37.62, 55.75], 2.16, 262), c_(LAST_E + 1.2, [37.62, 55.75], 2.08, 262), c_(END, [37.62, 55.75], 2.04, 262),
 ];
 const RATE = 1.75, MIN_GAP = 0.15;
 function retime(src: Cam[]): Cam[] {
@@ -173,7 +173,7 @@ const wg = (k: WK, from: number, to: number, y = Y): Call => ({k, from, to, y});
 const gen = (from: number, to: number, p: string, name: string, rank: string, lines: Ln[]): Call => ({k: 'gen', from, to, y: Y, p, name, rank, lines});
 // начало виджета, если часть фразы отдана фото: есть снимок — виджет начинается после плашки
 const af = (img: string, a: number, b: number) => PHOTOS[img] ? b : a;
-const P_KOL = T_2K - 0.55, P_FOR = T_PDG - 0.05, P_GER = T_POD + 1.75, P_PET = T_NES - 1.0;
+const P_KOL = T_2K + 0.3, P_FOR = T_PDG - 0.05, P_GER = T_POD + 1.75, P_PET = T_NES - 1.0;
 export const CALLS: Call[] = [
   wg('hook', -0.6, T_OCT - g), ti(T_OCT - 0.05, af('german', T_KOL, T_POD) - g, 'КОНЕЦ ОКТЯБРЯ', 'НЕМЦЫ У МОСКВЫ'), wg('vol', af('kolizey', T_KOL - 0.05, P_KOL), T_ZOY - g), wg('zoya', T_ZOY - 0.05, T_DIV - g), wg('three', af('forest', T_DIV - 0.05, P_FOR), T_ORD - g), wg('order', T_ORD - 0.05, T_LET - g), wg('letter', T_LET - 0.05, T_GRP - g),
   wg('cross', T_GRP - 0.05, T_TSK - g), wg('ten', T_TSK - 0.05, T_DOH - g), wg('trio', T_DOH - 0.05, T_N27 - g, 420), wg('fire3', T_N27 - 0.05, T_TER - g), wg('split', T_TER - 0.05, T_MOG - g), wg('choice', T_MOG - 0.05, T_PRB - g), wg('barn', T_PRB - 0.05, T_DOP - g), wg('silent', T_DOP - 0.05, T_29 - g), wg('day29', T_29 - 0.05, T_6D - g),
