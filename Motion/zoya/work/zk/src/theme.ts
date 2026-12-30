@@ -12,4 +12,4 @@ export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 export const SUBS = true;
 // true — после загрузки файла в public/portraits и public/photos
 export const PORTRAITS: Record<string, boolean> = {zoya: true, kraynov: true, klubkov: false, lidov: true, efremov: true};
-export const PHOTOS: Record<string, boolean> = {kolizey: true, forest: false, german: false, petr: false};
+export const PHOTOS: Record<string, boolean> = {kolizey: true, forest: true, german: true, petr: true};

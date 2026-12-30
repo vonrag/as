@@ -46,7 +46,7 @@ const CAM_RAW: Cam[] = [
   c_(T_HOZ, [36.295, 55.5003], 316), c_(T_HV2 + 0.6, [36.298, 55.499], 262), c_(T_DOP + 1.0, PT, 215), c_(T_NEN + 0.4, PT, 185), c_(T_KAZ, PT, 135), c_(T_Q1, PT, 74), c_(T_Q3 + 1.0, PT, 52),
   c_(T_6D + 1.6, [36.75, 55.72], 5.6), c_(T_KON + 1.4, [36.6, 55.72], 5.3), c_(T_SYD + 0.7, [36.35, 55.47], 13.5), c_(T_19 + 0.8, [36.36, 55.4], 16.5), c_(T_OSV + 1.4, [36.27, 55.37], 21), c_(T_PUS + 1.2, CITY.push, 54), c_(T_OLD, CITY.push, 60), c_(T_REC + 0.8, CITY.push, 70), c_(T_PES + 0.2, [36.2, 55.488], 62), c_(T_DOR, [36.222, 55.489], 64),
   c_(T_LS2 + 0.8, [36.243, 55.4915], 92), c_(T_TAN, [36.246, 55.492], 112), c_(T_ETO + 0.4, [36.262, 55.493], 96), c_(T_27 - 0.2, [36.28, 55.494], 78), c_(T_OCH + 0.35, [37.45, 55.72], 12), c_(T_RAD + 1.5, WIDE, 1.75, 230), c_(T_STR + 0.8, WIDE, 1.5, 230), c_(T_NIK + 0.8, WIDE, 1.42, 230),
-  c_(T_3W + 1.4, [36.9, 55.62], 9), c_(T_16 - 0.1, [36.7, 55.6], 10), c_(T_GER - 0.6, PT, 58), c_(T_PER + 0.6, PT, 66), c_(T_18F - 0.2, PT, 60), c_(T_IM2 + 0.8, [37.3, 55.7], 12), c_(FIN_T - 0.2, [37.45, 55.72], 13), c_(T_VER, [37.3, 55.68], 9.5, 260), c_(FIN2_T - 0.3, [37.2, 55.66], 8.8, 260), c_(T_NES, [36.9, 55.6], 9.6, 260), c_(FIN3_T + 0.6, [37.62, 55.75], 2.16, 262), c_(LAST_E + 1.2, [37.62, 55.75], 2.08, 262), c_(END, [37.62, 55.75], 2.04, 262),
+  c_(T_3W + 1.4, [36.9, 55.62], 9), c_(T_16 - 0.1, [36.7, 55.6], 10), c_(T_GER - 0.6, PT, 58), c_(T_PER + 0.6, PT, 66), c_(T_18F - 0.2, PT, 60), c_(T_IM2 + 0.8, [37.3, 55.7], 12), c_(FIN_T - 0.2, [37.45, 55.72], 13), c_(T_VER, [37.3, 55.68], 9.5, 260), c_(T_DOM - 0.2, [37.1, 55.65], 9.8, 240), c_(T_NES + 0.3, PT, 26, 170), c_(T_81 - 0.2, PT, 27, 170), c_(FIN3_T + 0.6, [37.62, 55.75], 2.16, 262), c_(LAST_E + 1.2, [37.62, 55.75], 2.08, 262), c_(END, [37.62, 55.75], 2.04, 262),
 ];
 const RATE = 1.75, MIN_GAP = 0.15;
 function retime(src: Cam[]): Cam[] {
@@ -141,7 +141,7 @@ export const PATHS: Path[] = [
 // ── подписи на карте ──
 const WAT = 'rgba(150,196,255,.92)', TWN = 'rgba(236,240,250,.9)';
 export const LABELS: {t: string; at: LL; z: [number, number]; sz?: number; col?: string; hide?: [number, number][]}[] = [
-  {t: 'МОСКВА-РЕКА', at: [36.55, 55.69], z: [8, 17], sz: 21, col: WAT}, {t: 'р. НАРА', at: [36.88, 55.3], z: [9, 26], sz: 21, col: WAT}, {t: 'р. ПРОТВА', at: [36.34, 55.265], z: [9, 26], sz: 21, col: WAT}, {t: 'МИНСКОЕ ШОССЕ', at: [37.02, 55.598], z: [11, 24], sz: 21, col: '#F2DDA4', hide: [[-9, T_ORD + 1], [T_PET - 0.4, 9999]]},
+  {t: 'МОСКВА-РЕКА', at: [36.55, 55.69], z: [8, 17], sz: 21, col: WAT}, {t: 'р. НАРА', at: [36.88, 55.3], z: [9, 26], sz: 21, col: WAT}, {t: 'р. ПРОТВА', at: [36.34, 55.265], z: [9, 26], sz: 21, col: WAT}, {t: 'МИНСКОЕ ШОССЕ', at: [37.22, 55.612], z: [11, 24], sz: 21, col: '#F2DDA4', hide: [[-9, T_ORD + 1], [T_PET - 0.4, 9999]]},
   {t: 'МОЖАЙСК', at: [36.03, 55.525], z: [5.2, 48], sz: 22, col: TWN}, {t: 'НАРО-ФОМИНСК', at: [36.79, 55.365], z: [5.2, 40], sz: 22, col: TWN, hide: [[T_GRP, T_PET]]}, {t: 'КУБИНКА', at: [36.72, 55.59], z: [11, 40], sz: 20, col: TWN}, {t: 'ДОРОХОВО', at: [36.375, 55.562], z: [19, 60], sz: 20, col: TWN}, {t: 'БОРОВСК', at: [36.49, 55.19], z: [6.5, 40], sz: 20, col: TWN}, {t: 'ВЕРЕЯ', at: [36.183, 55.318], z: [8, 40], sz: 21, col: TWN, hide: [[T_19 - 0.3, T_PUS + 0.6]]},
   {t: 'ЛЕНИНГРАД', at: [30.33, 60.35], z: [1.2, 3], sz: 20, col: TWN}, {t: 'ГОРЬКИЙ', at: [43.6, 56.75], z: [1.2, 3], sz: 20, col: TWN}, {t: 'СТАЛИНГРАД', at: [43.7, 49.2], z: [1.2, 3], sz: 20, col: TWN}, {t: 'РОСТОВ', at: [40.3, 47.6], z: [1.2, 3], sz: 20, col: TWN}, {t: 'САРАТОВ', at: [44.9, 51.95], z: [1.2, 3], sz: 20, col: TWN}, {t: 'ВОЛОГДА', at: [39.89, 59.6], z: [1.2, 3], sz: 20, col: TWN}, {t: 'ВОРОНЕЖ', at: [39.2, 51.3], z: [1.2, 3], sz: 20, col: TWN},
 ];
@@ -150,7 +150,7 @@ export const MARKERS: Marker[] = [
   {from: -0.6, to: T_KOL + 0.3, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true}, {from: T_KOL + 0.4, to: T_DIV + 0.4, at: CITY.kolizey, label: '«КОЛИЗЕЙ»', color: YL, big: true}, {from: T_ORD - 0.4, to: T_GRP + 1.6, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true, side: 'left'},
   {from: T_GRP, to: T_ODN, at: CITY.naro, label: 'НАРО-ФОМИНСК', color: WH, side: 'right'}, {from: T_ODN - 0.05, to: T_N27 + 0.5, at: PT, label: 'ПЕТРИЩЕВО', color: YL, big: true, below: true}, {from: T_TSK + 0.8, to: T_KRA + 0.6, at: CITY.golov, label: 'ГОЛОВКОВО', color: WH, below: true},
   {from: T_6D + 0.7, to: T_SYD, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true, side: 'left'}, {from: T_SYD - 0.2, to: T_PUS + 0.4, at: PT, label: 'ПЕТРИЩЕВО', color: YL}, {from: T_19, to: T_PUS + 0.3, at: CITY.vereya, label: 'ВЕРЕЯ', color: YL, big: true, side: 'left'}, {from: T_PUS + 0.3, to: T_DOR + 0.6, at: CITY.push, label: 'ПУШКИНО', color: YL, big: true, below: true}, {from: T_PES + 0.6, to: T_27 + 0.4, at: PT, label: 'ПЕТРИЩЕВО', color: WH, below: true},
-  {from: T_27 + 0.7, to: T_3W + 0.8, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true}, {from: T_16 + 0.6, to: T_18F + 0.6, at: PT, label: 'ПЕТРИЩЕВО', color: YL, big: true, below: true}, {from: T_18F + 0.8, to: END, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true},
+  {from: T_27 + 0.7, to: T_3W + 0.8, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true}, {from: T_16 + 0.6, to: T_18F + 0.6, at: PT, label: 'ПЕТРИЩЕВО', color: YL, big: true, below: true}, {from: T_18F + 0.8, to: END, at: CITY.moscow, label: 'МОСКВА', color: YL, big: true}, {from: FIN2_T - 0.2, to: T_81 + 0.6, at: PT, label: 'ПЕТРИЩЕВО', color: YL, big: true},
 ];
 export type Chip = {n: string; at: LL; from: number; to: number; ours: boolean};
 export const CHIPS: Chip[] = [
@@ -173,20 +173,21 @@ const wg = (k: WK, from: number, to: number, y = Y): Call => ({k, from, to, y});
 const gen = (from: number, to: number, p: string, name: string, rank: string, lines: Ln[]): Call => ({k: 'gen', from, to, y: Y, p, name, rank, lines});
 // начало виджета, если часть фразы отдана фото: есть снимок — виджет начинается после плашки
 const af = (img: string, a: number, b: number) => PHOTOS[img] ? b : a;
-const P_KOL = T_2K + 0.3, P_FOR = T_PDG - 0.05, P_GER = T_POD + 1.75, P_PET = T_NES - 1.0;
+const P_KOL = T_2K + 0.3, P_FOR = T_PDG - 0.05, P_GER = tw('где стоят') - 0.05;
 export const CALLS: Call[] = [
-  wg('hook', -0.6, T_OCT - g), ti(T_OCT - 0.05, af('german', T_KOL, T_POD) - g, 'КОНЕЦ ОКТЯБРЯ', 'НЕМЦЫ У МОСКВЫ'), wg('vol', af('kolizey', T_KOL - 0.05, P_KOL), T_ZOY - g), wg('zoya', T_ZOY - 0.05, T_DIV - g), wg('three', af('forest', T_DIV - 0.05, P_FOR), T_ORD - g), wg('order', T_ORD - 0.05, T_LET - g), wg('letter', T_LET - 0.05, T_GRP - g),
+  wg('hook', -0.6, T_OCT - g), ti(T_OCT - 0.05, T_KOL - g, 'КОНЕЦ ОКТЯБРЯ', 'НЕМЦЫ У МОСКВЫ'), wg('vol', af('kolizey', T_KOL - 0.05, P_KOL), T_ZOY - g), wg('zoya', T_ZOY - 0.05, T_DIV - g), wg('three', af('forest', T_DIV - 0.05, P_FOR), T_ORD - g), wg('order', T_ORD - 0.05, af('german', T_LET, P_GER) - g), wg('letter', T_LET - 0.05, T_GRP - g),
   wg('cross', T_GRP - 0.05, T_TSK - g), wg('ten', T_TSK - 0.05, T_DOH - g), wg('trio', T_DOH - 0.05, T_N27 - g, 420), wg('fire3', T_N27 - 0.05, T_TER - g), wg('split', T_TER - 0.05, T_MOG - g), wg('choice', T_MOG - 0.05, T_PRB - g), wg('barn', T_PRB - 0.05, T_DOP - g), wg('silent', T_DOP - 0.05, T_29 - g), wg('day29', T_29 - 0.05, T_6D - g),
   wg('six', T_6D - 0.05, T_JAN - g), ti(T_JAN - 0.05, T_19 - g, 'ЯНВАРЬ 1942', 'ФРОНТ ДОХОДИТ СЮДА'), gen(T_19 - 0.05, T_PUS - g, 'efremov', 'ЕФРЕМОВ', '33-я АРМИЯ', [{t: '19 ЯНВАРЯ', at: T_19 + 0.4}, {t: 'ВЕРЕЯ СВОБОДНА', at: T_OSV, col: YL}]), gen(T_PUS - 0.05, T_OLD - g, 'lidov', 'ЛИДОВ', 'ПЁТР', [{t: 'ВОЕНКОР «ПРАВДЫ»', at: T_VOE, col: YL}, {t: 'ДЕРЕВНЯ ПУШКИНО', at: T_LID}]),
   wg('old', T_OLD - 0.05, T_NOC - g), wg('walk', T_NOC - 0.05, T_DOR - g), wg('meet', T_DOR - 0.05, T_BLK - g), wg('note', T_BLK - 0.05, T_27 - g), wg('paper', T_27 - 0.05, T_RAD - g), wg('radio', T_RAD - 0.05, T_KTO - g), wg('who', T_KTO - 0.05, T_3W - g), wg('weeks', T_3W - 0.05, T_16 - g), wg('hero', T_16 - 0.05, T_18F - g), wg('paper2', T_18F - 0.05, FIN_T - g),
 ];
 
 // ── фото-плашки: появятся, когда придут снимки ──
-export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number};
+export type Plate = {pos?: string; fit?: 'contain'; from: number; to: number; img: string; cap: string; rot: number; shift?: number; y?: number};
 const PLATES_RAW: Plate[] = [
-  {from: T_POD - 0.05, to: T_KOL - 0.12, img: 'german', cap: 'НЕМЕЦКИЕ СОЛДАТЫ ПОД МОСКВОЙ', rot: -1.2}, {from: T_KOL - 0.05, to: P_KOL - 0.07, img: 'kolizey', cap: 'КИНОТЕАТР «КОЛИЗЕЙ»', rot: 1.2}, {from: T_DIV - 0.05, to: P_FOR - 0.07, img: 'forest', cap: 'БОЙЦЫ В ЗИМНЕМ ЛЕСУ', rot: -1.2},
+  {from: T_KOL - 0.05, to: P_KOL - 0.07, img: 'kolizey', cap: 'КИНОТЕАТР «КОЛИЗЕЙ»', rot: 1.2}, {from: T_DIV - 0.05, to: P_FOR - 0.07, img: 'forest', cap: 'БОЙЦЫ В ЗИМНЕМ ЛЕСУ', rot: -1.2, pos: '50% 50%'},
+  {from: P_GER, to: T_LET - 0.12, img: 'german', cap: 'НЕМЕЦКИЕ СОЛДАТЫ ЗИМОЙ', rot: 1.2, pos: '50% 50%'}, {from: FIN2_T - 0.02, to: T_81 - 0.12, img: 'petr', cap: 'ПАМЯТНИК ЗОЕ В ПЕТРИЩЕВЕ', rot: -1.0, pos: '50% 0%', y: 300},
 ];
-void P_GER; void P_PET; void project; void FIN4_T;
+void project; void FIN4_T;
 export const PLATES: Plate[] = PLATES_RAW.filter(p => PHOTOS[p.img]);
 const HGT: Record<string, number> = {title: 190, gen: 372, hook: 356, vol: 392, zoya: 372, three: 390, order: 350, letter: 340, cross: 390, ten: 380, trio: 440, fire3: 390, split: 400, choice: 390, barn: 390, silent: 350, day29: 400, six: 380, old: 390, walk: 380, meet: 390, note: 370, paper: 400, radio: 390, who: 380, weeks: 380, hero: 400, paper2: 400};
 export const CALL_H = (c: Call) => HGT[c.k];
