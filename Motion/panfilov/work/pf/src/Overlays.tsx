@@ -157,11 +157,11 @@ const LP = {letterSpacing: 0, whiteSpace: 'nowrap' as const};
 
 // хук: одни и те же двенадцать бойцов на 41 километре и на 12
 const Hook: Wg<WK> = ({c}) => {
-  const {t, f, fps, s, o} = useW(c), u = EO((t + 0.35) / 1.1), p = pop(f, fps, D.T_41 - 0.05), a = pop(f, fps, D.T_KOG - 0.05), v = EO((t - D.T_NEB + 0.1) / 0.6), k12 = pop(f, fps, D.T_12 - 0.3), N = 12;
+  const {t, f, fps, s, o} = useW(c), u = 0.2 + 0.8 * IO((t + 0.15) / (D.T_41 + 0.3)), p = pop(f, fps, D.T_41 - 0.05), a = pop(f, fps, D.T_KOG - 0.05), v = EO((t - D.T_NEB + 0.1) / 0.6), k12 = pop(f, fps, D.T_12 - 0.3), N = 12;
   const men = (w: number, y: number, on: number, col: string) => Array.from({length: N}, (_, i) => { const x = 14 + (w - 28) * (i + 0.5) / N, q = cl(on * (N + 2) - i); return <path key={i} d={MAN(-11, 0)} transform={`translate(${x},${y}) scale(${w < 400 ? 0.92 : 1.25})`} fill={col} opacity={q} />; });
   return (<Panel y={c.y} s={Math.max(0.97, s)} o={o} label="ФРОНТ ОДНОЙ ДИВИЗИИ"><svg width={860} height={330} style={{display: 'block', overflow: 'visible', marginTop: 8}}>
-    <g transform={`translate(0,96) scale(${1 + 0.1 * (p > 0 ? Math.max(0, 1 - Math.abs(t - D.T_41 - 0.25) / 0.45) : 0)})`}><text x={0} y={0} {...tx(116, C.accent)}>41 КМ</text></g><text x={860} y={-2 + 90} textAnchor="end" {...tx(34, '#fff')} opacity={0.9}>НА ДЕЛЕ</text>
-    <rect x={0} y={172} width={860} height={18} rx={9} fill="rgba(255,255,255,.1)" /><rect x={0} y={172} width={860 * u} height={18} rx={9} fill="#FF5A4D" />{men(860, 116, u, '#FF8A7A')}
+    <g transform={`translate(0,96) scale(${1 + 0.1 * (p > 0 ? Math.max(0, 1 - Math.abs(t - D.T_41 - 0.25) / 0.45) : 0)})`}><text x={0} y={0} {...tx(116, C.accent)}>{Math.round(41 * u)} КМ</text></g><text x={860} y={-2 + 90} textAnchor="end" {...tx(34, '#fff')} opacity={0.9}>НА ДЕЛЕ</text>
+    <rect x={0} y={172} width={860} height={18} rx={9} fill="rgba(255,255,255,.1)" /><rect x={0} y={172} width={860 * u} height={18} rx={9} fill="#FF5A4D" />{men(Math.max(260, 860 * u), 116, 9, '#FF8A7A')}{u >= 0.99 && Array.from({length: N}, (_, i) => { const q = (t * 1.1 + rnd(i, 81)) % 1, x = 14 + 832 * (i + 0.5) / N; return q < 0.14 ? <g key={i}><circle cx={x + 20} cy={128} r={10 * (1 - q / 0.14) + 3} fill="#FFE9A8" /><path d={`M${x + 28},128 L${x + 28 + 150 * q},128`} stroke="#FFC531" strokeWidth={3} strokeLinecap="round" /></g> : null; })}
     <g opacity={0.34 + 0.66 * cl(a)}><rect x={0} y={302} width={860} height={18} rx={9} fill="rgba(255,255,255,.1)" /><rect x={0} y={302} width={252 * (a > 0 ? Math.max(0.02, v) : 0)} height={18} rx={9} fill="#7FE08A" />{men(252, 252, v, '#BFF2C6')}<g transform={`translate(290,298) scale(${0.8 + 0.2 * cl(k12)})`} opacity={cl(k12)}><text {...tx(92, '#7FE08A')}>12 КМ</text></g>{a <= 0 && <text x={0} y={284} {...tx(60, 'rgba(255,255,255,.75)')}>? КМ</text>}<text x={860} y={292} textAnchor="end" {...tx(34, '#fff')} opacity={0.9}>ПО УСТАВУ</text></g>
   </svg></Panel>);
 };
