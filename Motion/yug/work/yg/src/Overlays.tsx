@@ -1,0 +1,88 @@
+import React from 'react';
+import {spring, staticFile, Img} from 'remotion';
+import {C, FONT, PHOTOS, W, H, COL} from './theme';
+import {dateAt, PLATES, FIN_T, SNOW_TL, RAIN_TL, CH, CHD, HUD_ON, sevDay, LAST_E} from './data';
+import {useT, pop, rnd, cl, SH} from './Widgets';
+
+// ── шапка: дата, день войны, глава ──
+export const Pill: React.FC = () => {
+  const {t} = useT();
+  if (t >= FIN_T) return null;
+  const d = dateAt(t), ci = CH.filter(c => t >= c.t).length, o = ci ? cl((t - CH[ci - 1].t - CHD) / 0.4) : 0;
+  return (<div style={{position: 'absolute', top: 54, left: COL.x, display: 'flex', alignItems: 'center', gap: 18, opacity: cl((FIN_T - t) / 0.4)}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 16, background: '#E9ECF2', borderRadius: 50, padding: '10px 32px', boxShadow: '0 10px 40px rgba(0,0,0,.5)', minWidth: 350, justifyContent: 'center'}}>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 46, color: '#0B1220', whiteSpace: 'nowrap'}}>{d.text}</span>
+      <span style={{display: 'flex', flexDirection: 'column', lineHeight: 1.08}}><span style={{fontFamily: FONT, fontWeight: 800, fontSize: 20, color: '#0B1220', whiteSpace: 'nowrap'}}>{d.year}</span><span style={{fontFamily: FONT, fontWeight: 800, fontSize: 20, color: C.south, whiteSpace: 'nowrap'}}>{d.tag}</span></span>
+    </div>
+    {ci > 0 && <div style={{opacity: o, fontFamily: FONT, fontWeight: 800, fontSize: 24, color: '#fff', background: 'rgba(8,12,22,.82)', borderRadius: 30, padding: '10px 24px', whiteSpace: 'nowrap'}}><span style={{color: C.accent}}>{ci}</span> · {CH[ci - 1].n}</div>}
+  </div>);
+};
+// ── титул главы в левой колонке ──
+export const Chapters: React.FC = () => {
+  const {t, f, fps} = useT();
+  const i = CH.findIndex(c => t >= c.t - 0.05 && t < c.t + CHD); if (i < 0) return null;
+  const c = CH[i], a = pop(f, fps, c.t), b = pop(f, fps, c.t + 0.15), o = cl((c.t + CHD - t) / 0.3), long = Math.max(...c.n.split(' ').map(x => x.length));
+  return (<div style={{position: 'absolute', left: COL.x, top: 300, width: 820, opacity: o, fontFamily: FONT, fontWeight: 900, textShadow: SH}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 22, opacity: cl(a), transform: `translateX(${(1 - a) * -50}px)`}}><div style={{width: 90 * cl(a), height: 8, background: C.accent, borderRadius: 4}} /><span style={{fontSize: 40, color: C.accent, letterSpacing: 4}}>ГЛАВА {i + 1}</span></div>
+    <div style={{fontSize: Math.min(92, Math.floor(760 / (0.8 * long))), color: '#fff', lineHeight: 1.02, marginTop: 18, opacity: cl(b), transform: `translateX(${(1 - b) * -70}px)`}}>{c.n}</div>
+    <div style={{fontSize: 34, color: '#C9CED8', marginTop: 18, letterSpacing: 3, opacity: cl(b)}}>{c.d}</div>
+  </div>);
+};
+// ── «Севастополь держится»: счётчик дней вверху справа ──
+export const Hud: React.FC = () => {
+  const {t} = useT(); if (t < HUD_ON[0] || t > HUD_ON[1]) return null;
+  const o = Math.min(cl((t - HUD_ON[0]) / 0.5), cl((HUD_ON[1] - t) / 0.5)), n = sevDay(t);
+  return (<div style={{position: 'absolute', top: 46, right: 80, width: 580, opacity: o, background: 'rgba(8,12,22,.88)', borderRadius: 22, padding: '10px 22px 14px', boxSizing: 'border-box', boxShadow: '0 10px 40px rgba(0,0,0,.5)', fontFamily: FONT}}>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 20}}><span style={{fontWeight: 800, fontSize: 23, color: 'rgba(255,255,255,.85)', letterSpacing: 0.5, lineHeight: 1.15}}>СЕВАСТОПОЛЬ<br />ДЕРЖИТСЯ</span><span style={{fontWeight: 900, fontSize: 54, lineHeight: 1.05, color: C.accent, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'}}><span style={{fontSize: 24, color: '#fff'}}>ДЕНЬ </span>{n}<span style={{fontSize: 24, color: 'rgba(255,255,255,.6)'}}> ИЗ 250</span></span></div>
+    <div style={{height: 10, borderRadius: 5, background: 'rgba(255,255,255,.16)', marginTop: 8}}><div style={{width: `${n / 250 * 100}%`, height: '100%', borderRadius: 5, background: n > 245 ? '#FF5A4D' : C.accent}} /></div>
+  </div>);
+};
+
+// ── финал: титр ──
+export const Finale: React.FC = () => {
+  const {t, f, fps} = useT(); if (t < FIN_T) return null;
+  const a = pop(f, fps, FIN_T + 0.5), b = pop(f, fps, FIN_T + 0.75), d = pop(f, fps, LAST_E + 0.2);
+  return (<div style={{position: 'absolute', top: 320, left: 96, fontFamily: FONT, fontWeight: 900, textShadow: SH, whiteSpace: 'nowrap'}}>
+    <div style={{fontSize: 98, color: '#fff', lineHeight: 1.0, opacity: cl(a), transform: `translateX(${(1 - a) * -60}px)`}}>ЮГ</div><div style={{fontSize: 98, color: C.accent, lineHeight: 1.02, opacity: cl(b), transform: `translateX(${(1 - b) * -60}px)`}}>1941–1942</div>
+    {t > LAST_E + 0.2 && <div style={{display: 'inline-block', marginTop: 24, background: C.sov, borderRadius: 60, padding: '9px 32px', fontSize: 32, color: '#fff', boxShadow: '0 10px 40px rgba(0,0,0,.6)', textShadow: 'none', transform: `scale(${0.7 + 0.3 * d})`, transformOrigin: '0 50%', opacity: cl(d)}}>ВРЕМЯ, КОТОРОЕ ДАЛ ЮГ</div>}
+  </div>);
+};
+// ── снег и дождь ──
+type TLs = {t: number; f: number}[];
+const lin = (tl: TLs, t: number) => { let i = 0; while (i < tl.length - 1 && tl[i + 1].t <= t) i++; const a = tl[i], b = tl[Math.min(i + 1, tl.length - 1)]; return b.t === a.t ? a.f : a.f + (b.f - a.f) * cl((t - a.t) / (b.t - a.t)); };
+const FLAKES = Array.from({length: 150}, (_, i) => ({x: rnd(i, 1) * W, sp: 80 + rnd(i, 2) * 150, ph: rnd(i, 3) * (H + 80), r: 1.5 + rnd(i, 4) * 3.2, amp: 14 + rnd(i, 5) * 36, fq: 0.5 + rnd(i, 6) * 1.2, ph2: rnd(i, 7) * 6.28}));
+const DROPS = Array.from({length: 190}, (_, i) => ({x: rnd(i, 11) * (W + 300), sp: 1300 + rnd(i, 12) * 700, ph: rnd(i, 13) * (H + 200), l: 28 + rnd(i, 14) * 34}));
+export const Weather: React.FC = () => {
+  const {t} = useT(), sn = lin(SNOW_TL, t) * 0.6, rn = lin(RAIN_TL, t);
+  if (sn <= 0.005 && rn <= 0.005) return null;
+  return (<div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+    {sn > 0.005 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 50% 48%, rgba(120,170,230,0) 52%, rgba(120,175,235,${(0.2 * sn).toFixed(3)}) 100%)`}} />}
+    <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+      {rn > 0.005 && <path stroke="#BFD6F2" strokeWidth={2.2} strokeLinecap="round" strokeOpacity={0.42 * rn} fill="none" d={DROPS.map(q => { const y = ((t * q.sp + q.ph) % (H + 200)) - 100, x = q.x - y * 0.16; return `M${x.toFixed(1)},${y.toFixed(1)}l${(-q.l * 0.16).toFixed(1)},${q.l.toFixed(1)}`; }).join('')} />}
+      {sn > 0.005 && [0, 1, 2].map(b => <path key={'s' + b} fill="#F3F8FF" fillOpacity={Math.min(1, (0.42 + b * 0.17) * sn)} d={FLAKES.filter((_, i) => i % 3 === b).map(fl => {
+        const y = ((t * fl.sp + fl.ph) % (H + 80)) - 40, x = (((fl.x + Math.sin(t * fl.fq + fl.ph2) * fl.amp + t * 26) % W) + W) % W, r = fl.r;
+        return `M${(x - r).toFixed(1)},${y.toFixed(1)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`; }).join('')} />)}</svg>
+  </div>);
+};
+
+// ── фото-плашки ──
+export const Plates: React.FC = () => {
+  const {t, f, fps} = useT();
+  const p = PLATES.find(x => t >= x.from && t < x.to);
+  if (!p) return null;
+  const sp = spring({frame: f - p.from * fps, fps, config: {damping: 14, stiffness: 140, mass: 0.8}}), out = cl((p.to - t) / 0.25), k = (t - p.from) / (p.to - p.from), zoom = p.fit === 'contain' && p.big ? 0.97 + 0.03 * k : 1.03 + 0.07 * k;
+  const iw = p.big ? 1152 : p.tall ? 440 : 692, ih = p.big ? 594 : p.tall ? 630 : 420, src = staticFile(`photos/${p.img}.jpg`), full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
+  return (<>
+    {p.big && <div style={{position: 'absolute', inset: 0, background: 'rgba(5,8,15,.62)', opacity: cl(sp * 2) * out}} />}
+    <div style={{position: 'absolute', top: p.big ? 158 : 180, left: p.big ? (W - iw - 28) / 2 : COL.x, opacity: cl(sp * 3) * out, transform: `translate(${p.big ? 0 : (1 - sp) * -70}px,${p.big ? (1 - sp) * 50 : 0}px) scale(${0.92 + 0.08 * Math.min(1, sp)})`, transformOrigin: '50% 30%'}}>
+      <div style={{background: '#EDEBE4', padding: '14px 14px 0', borderRadius: 6, boxShadow: '0 24px 70px rgba(0,0,0,.65)', width: iw + 28, boxSizing: 'border-box'}}>
+        <div style={{width: iw, height: ih, overflow: 'hidden', background: '#000', position: 'relative'}}>
+          {PHOTOS[p.img] ? (p.fit === 'contain' ? <><Img src={src} style={{...full, objectFit: 'cover', filter: 'blur(28px) brightness(.55)', transform: 'scale(1.3)'}} /><Img src={src} style={{...full, objectFit: 'contain', transform: `scale(${zoom})`}} /></> : <Img src={src} style={{...full, objectFit: 'cover', objectPosition: p.pos || '50% 40%', transform: `scale(${zoom})`}} />)
+            : <div style={{...full, background: 'linear-gradient(135deg,#3a3f4a,#1b1f27)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, color: 'rgba(255,255,255,.55)', textAlign: 'center'}}><div style={{fontSize: 120, lineHeight: 1, color: C.accent, opacity: 0.8}}>№ {p.no}</div><div style={{fontSize: 34, marginTop: 14}}>ЗДЕСЬ БУДЕТ ФОТО</div></div>}
+        </div>
+        <div style={{padding: '9px 4px 11px', fontFamily: FONT, fontWeight: 800, fontSize: p.big ? 28 : 23, color: '#1B2233', letterSpacing: 0.4, whiteSpace: 'nowrap', overflow: 'hidden'}}>{p.cap}</div>
+      </div>
+    </div></>);
+};
+// левая сторона чуть темнее — чтобы виджеты читались на любой карте; в финале карта открыта целиком
+export const Shade: React.FC = () => { const {t} = useT(), k = 1 - 0.75 * cl((t - FIN_T + 0.4) / 0.8); return <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', opacity: k, background: 'linear-gradient(90deg, rgba(5,8,15,.62) 0%, rgba(5,8,15,.5) 30%, rgba(5,8,15,0) 50%)'}} />; };
