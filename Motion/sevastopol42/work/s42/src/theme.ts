@@ -9,5 +9,5 @@ export const C = {
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // субтитры: false — убрать одной правкой
 export const SUBS = true;
-export const PORTRAITS: Record<string, boolean> = {manstein: true, petrov: true, pyanzin: false};
-export const PHOTOS: Record<string, boolean> = {sailors: true, b30: true, dora: true, landing: true, ruins: true, barrel: false, train: false, shtolni: false, khersones: false, cruiser: false};
+export const PORTRAITS: Record<string, boolean> = {manstein: true, petrov: true, pyanzin: true};
+export const PHOTOS: Record<string, boolean> = {sailors: true, b30: true, dora: true, landing: true, ruins: true, b30now: true, train: true, shtolni: true, khersones: true, cruiser: true};
