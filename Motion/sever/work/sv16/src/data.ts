@@ -125,7 +125,7 @@ export const lin = (tl: TLs, t: number) => { let i = 0; while (i < tl.length - 1
 // ── «до Ленинграда»: счётчик километров вверху справа ──
 export const KM_TL: TLs = [ph(0, 800), ph(C2 + 0.4, 800), ph(C2 + 2.4, 660), ph(T_4D + 0.2, 660), ph(T_500 + 1.0, 500), ph(T_RIG, 500), ph(T_PSK + 1.4, 280), ph(T_14, 280), ph(T_100 + 1.2, 110), ph(T_40, 110), ph(T_40 + 1.2, 40), ph(T_DUD, 40), ph(T_KZ + 1.4, 4), ph(9999, 4)];
 export const HUD_WIN: [number, number][] = [[T_800 + 0.3, C4 - 0.2], [T_RIG, T_KAR - 0.1], [T_300 + 0.2, C7 - 0.2], [C9 + 0.4, C11 - 0.2], [C12 + 0.4, C13 - 0.1], [T_TAK, C14 - 0.1]];
-export const HOLD: [number, number][] = [[T_3W, C7], [C9, T_40 - 0.1], [T_KZ + 1.6, C14]];      // «стоят»
+export const HOLD: [number, number][] = [[T_3W, C7], [T_KZ + 1.6, C14]];      // «стоят»
 export const kmAt = (t: number) => Math.round(lin(KM_TL, t));
 
 // ── фронт: [начало перехода, конец, фаза] ──
