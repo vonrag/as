@@ -9,7 +9,7 @@ export const C = {
 };
 export const FONT = "'Montserrat', 'Arial Black', sans-serif";
 // true — после загрузки файла в public/portraits и public/photos
-export const PORTRAITS: Record<string, boolean> = {leeb: false, gepner: false, vatutin: false, kolobanov: false, bock: false, manstein: true, meretskov: true, zhukov: true, rundstedt: true};
+export const PORTRAITS: Record<string, boolean> = {leeb: true, gepner: true, vatutin: false, kolobanov: false, bock: false, manstein: true, meretskov: true, zhukov: true, rundstedt: true};
 export const PHOTOS: Record<string, boolean> = {
   kv: false, bridge: false, liepaja: false, pskov: false, diggers: false, opolch: false, lychkovo: false, db3: false, kirov: false, marat: false, desant: false, hanko: false,
   border: true, marines: true, kronstadt: true, tikhvin: true, card: true, trucks: true,
